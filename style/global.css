@@ -1,0 +1,53 @@
+nav {
+    display: flex;
+    align-items: center;             /* aligne verticalement */
+    background-color: #e3e3e3;
+    height: 60px;
+    padding: 10px 20px;
+}
+
+/* Bloc du logo et recherche */
+nav .logo {
+    display: flex;
+    gap: 10px; /* espace entre bouton et champ */
+    flex: 1;   /* occupe tout l’espace restant pour centrer plus facilement */
+    justify-content: left; /* centre le contenu horizontalement */
+}
+
+/* Style du champ de recherche */
+nav input[type="search"] {
+    width: 200px;
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.logo button {
+    padding: 10px 20px;       /* augmente la taille du bouton */
+    font-size: 1.2rem;        /* texte plus gros */
+    font-weight: bold;         /* texte plus visible */
+    border: none;
+    background-color: #1d51a3;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+
+    /* Ajustement automatique selon le texte */
+    display: inline-block;     /* nécessaire si ce n’est pas déjà */
+    width: auto;               /* taille dépend du texte */
+}
+/* Bloc de droite (connexion / inscription) */
+nav .auth {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+nav a {
+    color: black;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
