@@ -47,7 +47,7 @@ $start = ($current_page - 1) * $articles_per_page;
 // Découpage des articles pour cette page
 $articles_to_show = array_slice($articles, $start, $articles_per_page);
 $page_title = "Accueil";
-$css_file = "../style/index.css";
+$css_file = "../../style/index.css";
 require_once '..\Components\header.php';
 ?>
 
