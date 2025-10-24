@@ -3,7 +3,8 @@ html, body {
     padding: 0;
     font-family: Arial, sans-serif;
     min-height: 100vh;
-    background: linear-gradient( to right, #1d51a3, #000000);
+    /* background: linear-gradient( to right, #1d51a3, #000000) */
+    background: linear-gradient(135deg, #0d1f3f, #2a5298);
 }
 
 
@@ -43,6 +44,14 @@ article {
     color: #ffffff;
     text-decoration: none;
     margin: 0 10px;
+}
+
+.pagination a:first-of-type, .pagination a:last-of-type {
+    font-weight: bold;
+}
+
+.current-page{
+    font-size:x-large;
     font-weight: bold;
 }
 
@@ -50,4 +59,29 @@ article {
     color: #ffffff;
     text-align: center;
     margin: 30px 0;
+}
+
+.pagination a:hover {
+    text-decoration: underline;
+}
+
+.createArticle{
+    display: flex;
+    justify-content: flex-end; 
+}
+
+.createArticle button {
+    color: aliceblue;
+    font-weight: bold;
+    align-items: center;
+    justify-content: center;
+    height: 4rem ;
+    border-radius: 50px;
+    padding: 8px 15px;
+    width: 300px;
+    border:none;
+    background: blue;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+
 }

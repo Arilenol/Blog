@@ -52,6 +52,10 @@ require_once '..\Components\header.php';
 ?>
 
     <h1>Bienvenue sur Cinéphilement Vôtre</h1>
+    <div class="createArticle">
+        <button  link onclick=window.location.href='creationArticle.php';> Créer Article</button>
+    </div>
+
     <div class = container>
         <?php
         foreach ($articles_to_show as $article) {
