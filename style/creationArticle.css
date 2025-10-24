@@ -23,6 +23,12 @@ body {
     display: flex;
     flex-direction: column;
     gap: 20px;
+    transition: all 0.3s ease;
+}
+
+.createArticle:hover{
+    transform: translateY(-10px) scale(1.07);
+    background: rgb(43, 105, 126);
 }
 
 .createArticle h1 {
@@ -51,6 +57,12 @@ body {
     background: rgba(255, 255, 255, 0.35);
     box-shadow: 0 0 8px rgba(0, 170, 255, 0.8);
 }
+
+.createArticle input::placeholder,
+.createArticle textarea::placeholder{
+    color: lightgray;
+}
+
 
 .createArticle textarea {
     resize: vertical;
