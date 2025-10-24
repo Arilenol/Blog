@@ -1,7 +1,7 @@
 <?php
 $page_title = "Connexion";
 $css_file = "../../style/connexion.css";
-require_once("../Components/header.php");
+require_once '../Components/header.php';
 ?>
 
     <fieldset>

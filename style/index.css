@@ -16,14 +16,38 @@ h1 {
     text-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
     margin: 40px 0;
 }
+.container:has(article:hover) article:not(:hover) {
+  filter: blur(8px);
+  opacity: 0.5;
+}
+
+article:hover{
+    transform: translateY(-10px) scale(1.06);
+}
 
 
 article {
-    background-color: rgba(255, 255, 255, 0.85);
-    padding: 20px;
-    margin: 20px auto;
-    border-radius: 10px;
-    max-width: 800px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  background-color: rgba(255, 255, 255, 0.85);
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 10px;
+  max-width: 800px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  filter: none;
+  opacity: 1;
+  cursor: pointer;
 }
 
+.pagination a {
+    color: #ffffff;
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: bold;
+}
+
+.pagination {
+    color: #ffffff;
+    text-align: center;
+    margin: 30px 0;
+}

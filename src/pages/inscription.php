@@ -1,7 +1,7 @@
 <?php
 $page_title = "Inscription";
 $css_file = "../../style/connexion.css";
-require_once("../Components/header.php");
+require_once '../Components/header.php';
 ?>
 <fieldset>
     <h1>Page d'inscription</h1>
@@ -15,7 +15,5 @@ require_once("../Components/header.php");
         <input type="submit" value="S'inscrire" name="register">
     </form>
 </fieldset>
-
-    
 </body>
 </html>
