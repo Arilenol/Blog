@@ -23,7 +23,7 @@ session_start();
         
         <section class="auth">
             <input type="search" placeholder="Rechercher...">
-            <a href="connexion.php">Connexion</a> |
+            <a href="login.php">Connexion</a> |
             <a href="inscription.php">Inscription</a>
         </section>
     </nav>

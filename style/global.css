@@ -16,10 +16,17 @@ nav .logo {
 
 /* Style du champ de recherche */
 nav input[type="search"] {
+    color: black;
     width: 200px;
     padding: 5px 10px;
     border: 1px solid #ccc;
     border-radius: 5px;
+}
+
+nav input[type="search"]:focus {
+    outline: none;
+    border-color: #1d51a3;
+    box-shadow: 0 0 5px rgba(29, 81, 163, 0.5);
 }
 
 .logo button {
