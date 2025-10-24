@@ -1,0 +1,75 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Conteneur du formulaire */
+.createArticle {
+    margin: 50px auto;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 30px 40px;
+    width: 800px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.createArticle h1 {
+    text-align: center;
+    color: white;
+    margin-bottom: 10px;
+}
+
+/* Champs du formulaire */
+.createArticle input,
+.createArticle textarea {
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.25);
+    color: white;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+}
+
+.createArticle input:focus,
+.createArticle textarea:focus {
+    background: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 0 8px rgba(0, 170, 255, 0.8);
+}
+
+.createArticle textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* Bouton */
+.createArticle button {
+    padding: 12px 20px;
+    border-radius: 50px;
+    border: none;
+    background: linear-gradient(135deg, #00aaff, #0066ff);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    align-self: flex-end; /* colle le bouton à droite */
+}
+
+.createArticle button:hover {
+    box-shadow: 0 0 12px #00aaff;
+}
