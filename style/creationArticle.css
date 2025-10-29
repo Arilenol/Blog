@@ -14,7 +14,7 @@ body {
 /* Conteneur du formulaire */
 .createArticle {
     margin: 50px auto;
-    background: rgba(255, 255, 255, 0.15);
+    background: #255faa;
     backdrop-filter: blur(15px);
     border-radius: 20px;
     padding: 30px 40px;

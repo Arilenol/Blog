@@ -1,24 +1,22 @@
-html, body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-    background: linear-gradient(to right, #1d51a3, #000000);
-}
-
-
 h1 {
-    font-family: 'French Script MT', 'Lucida Handwriting', cursive;
+    font-family: 'Typewell', 'sans-serif', cursive;
     font-style: italic;
+    font-weight: bold;
     font-size: 3.5rem;
     text-align: center;
     margin-top: 50px;
-    color: #333;
-    
+    color: #ffffff;
+}
+
+h2{
+    font-size: large;
+    color: #ffffff;
+    text-align: center;
 }
 
 p {
-    text-align: center;
+    padding-left: 2.5rem;
+    text-align: left;
     color: white;
 }
 
@@ -88,4 +86,9 @@ input[type="submit"] {
     color: white;
     border: none;
     cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background-color: #001b6d;
+    box-shadow: 0 0 12px #001b6d;
 }
