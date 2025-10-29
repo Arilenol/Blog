@@ -23,7 +23,12 @@ session_start();
         
         <section class="auth">
             <input type="search" placeholder="Rechercher un article...">
+
+            <?php if (isset($_SESSION['username'])):?>
+                 <a href="compte.php"><?= htmlspecialchars($_SESSION['username']) ?></a>
+            <?php else : ?>
             <a href="connexion.php">Connexion</a> |
+            <?php endif; ?>
         </section>
     </nav>
 </header>
