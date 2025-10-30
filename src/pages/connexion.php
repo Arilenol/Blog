@@ -8,6 +8,7 @@ $compte = false;
 $message = '';
 $utilisateurs = ['alice', 'bob', 'charlie'];
 $username ='';
+
 // Vérification POST
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['checkAccount'])) {
     $username = trim($_POST['username']);
