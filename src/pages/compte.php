@@ -25,6 +25,7 @@ require_once '../Components/header.php';
     
     ?>
     <p>Nombres d'articles</p>
+    <a href = "deconnexion.php">déconnexion</a>
 </div>
 </body>
 </html>
