@@ -1,30 +1,49 @@
 <?php
 // Nombre d’articles par page
 $articles_per_page = 6;
-
 $articles = [
-    "Article 1 - Découverte du PHP",
-    "Article 2 - Introduction à MySQL",
-    "Article 3 - Structurer un site web",
-    "Article 4 - Créer un système de connexion",
-    "Article 5 - Upload d’images",
-    "Article 6 - Pagination dynamique",
-    "Article 7 - Projet complet",
-    "Article 3 - Structurer un site web",
-    "Article 4 - Créer un système de connexion",
-    "Article 5 - Upload d’images",
-    "Article 6 - Pagination dynamique",
-    "Article 7 - Projet complet",
-    "Article 3 - Structurer un site web",
-    "Article 4 - Créer un système de connexion",
-    "Article 5 - Upload d’images",
-    "Article 6 - Pagination dynamique",
-    "Article 7 - Projet complet", 
-    "Article 3 - Structurer un site web",
-    "Article 4 - Créer un système de connexion",
-    "Article 5 - Upload d’images",
-    "Article 6 - Pagination dynamique",
-    "Article 7 - Projet complet"
+    [
+        "id" => 1,
+        "auteur" => "Alice",
+        "titre" => "Découverte du PHP",
+        "description" => "Une introduction aux bases du langage PHP et à son fonctionnement côté serveur."
+    ],
+    [
+        "id" => 2,
+        "auteur" => "Bob",
+        "titre" => "Introduction à MySQL",
+        "description" => "Découvrez comment utiliser MySQL pour stocker et interroger vos données web."
+    ],
+    [
+        "id" => 3,
+        "auteur" => "Charlie",
+        "titre" => "Structurer un site web",
+        "description" => "Apprenez à organiser les fichiers, les pages et la navigation d’un site web."
+    ],
+    [
+        "id" => 4,
+        "auteur" => "Alice",
+        "titre" => "Créer un système de connexion",
+        "description" => "Mise en place d’un système d’authentification sécurisé avec PHP et MySQL."
+    ],
+    [
+        "id" => 5,
+        "auteur" => "Bob",
+        "titre" => "Upload d’images",
+        "description" => "Comment permettre à vos utilisateurs de téléverser des images sur votre site."
+    ],
+    [
+        "id" => 6,
+        "auteur" => "Charlie",
+        "titre" => "Pagination dynamique",
+        "description" => "Implémenter une pagination efficace pour vos listes d’articles."
+    ],
+    [
+        "id" => 7,
+        "auteur" => "Alice",
+        "titre" => "Projet complet",
+        "description" => "Mettez en pratique tout ce que vous avez appris à travers un projet complet."
+    ]
 ];
 
 // ---------- PAGINATION ----------
@@ -59,7 +78,7 @@ require_once '..\Components\header.php';
     <div class = container>
         <?php
         foreach ($articles_to_show as $article) {
-            echo "<article>$article</article>";
+            echo "<article onclick=\"window.location.href='article.php?id={$article['id']}'\">{$article['titre']}<br>{$article['auteur']}</article>";
         }
         ?>
     </div>

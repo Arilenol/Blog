@@ -16,6 +16,7 @@ session_start();
 <header>
     <nav>
         <section class="logo">
+            <a href="index.php"><button>Accueil</button></a>
             <a href="index.php"><button>Films</button></a>
             <a href="index.php"><button>Series</button></a>
             <a href="index.php"><button>Tout</button></a>
