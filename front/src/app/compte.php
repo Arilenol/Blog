@@ -1,6 +1,6 @@
-<?php 
+<?php
 $page_title = "Compte";
-$css_file = "../../style/compte.css";
+$css_file = "../style/compte.css";
 require_once '../Components/header.php';
 
 ?>
