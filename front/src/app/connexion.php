@@ -1,8 +1,8 @@
 <?php
 $page_title = "Connexion";
-$css_file = "../../style/connexion.css";
+$css_file = "../style/connexion.css";
 require_once '../Components/header.php';
-// require_once 'sql.php'; 
+// require_once 'sql.php';
 
 $compte = false;
 $message = '';

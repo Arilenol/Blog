@@ -1,6 +1,6 @@
 <?php
 $page_title = "Inscription";
-$css_file = "../../style/connexion.css";
+$css_file = "../style/connexion.css";
 require_once '../Components/header.php';
 ?>
 <fieldset>

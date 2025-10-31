@@ -1,0 +1,107 @@
+[
+    {
+        "id": 1,
+        "auteur": "Alice",
+        "titre": "Inception",
+        "description": "Un thriller de science-fiction où un voleur spécialisé dans l'infiltration des rêves doit réaliser l'impossible : implanter une idée dans l'esprit d'une cible.",
+        "type": "Film"
+    },
+    {
+        "id": 2,
+        "auteur": "Bob",
+        "titre": "Stranger Things",
+        "description": "Une série qui suit un groupe d'enfants dans les années 80 confrontés à des phénomènes paranormaux dans leur petite ville, mêlant suspense, horreur et aventures.",
+        "type": "Série"
+    },
+    {
+        "id": 3,
+        "auteur": "Charlie",
+        "titre": "Le Seigneur des Anneaux : La Communauté de l'Anneau",
+        "description": "Le début d'une épopée fantastique où un jeune hobbit doit détruire un anneau maléfique tout en affrontant des forces obscures.",
+        "type": "Film"
+    },
+    {
+        "id": 4,
+        "auteur": "Alice",
+        "titre": "Breaking Bad",
+        "description": "Un professeur de chimie se transforme en fabricant de méthamphétamine pour assurer l'avenir de sa famille, plongeant dans le monde dangereux de la drogue et de la criminalité.",
+        "type": "Série"
+    },
+    {
+        "id": 5,
+        "auteur": "Bob",
+        "titre": "Avatar",
+        "description": "Sur Pandora, une planète lointaine, un humain plongé dans un corps d’avatar doit choisir entre servir les intérêts humains ou protéger le peuple indigène Na'vi.",
+        "type": "Film"
+    },
+    {
+        "id": 6,
+        "auteur": "Charlie",
+        "titre": "Game of Thrones",
+        "description": "Une série épique où plusieurs familles nobles se disputent le Trône de Fer dans un monde médiéval brutal et plein de complots, de batailles et de magie.",
+        "type": "Série"
+    },
+    {
+        "id": 7,
+        "auteur": "Alice",
+        "titre": "Interstellar",
+        "description": "Dans un futur où la Terre devient inhabitable, un groupe d'explorateurs spatiaux part chercher une nouvelle planète habitable, mêlant émotion, science et aventures spatiales.",
+        "type": "Film"
+    },
+    {
+        "id": 8,
+        "auteur": "David",
+        "titre": "The Mandalorian",
+        "description": "Une série située dans l'univers Star Wars, suivant un chasseur de primes solitaire et ses aventures à travers la galaxie avec un mystérieux enfant à ses côtés.",
+        "type": "Série"
+    },
+    {
+        "id": 9,
+        "auteur": "Eve",
+        "titre": "Parasite",
+        "description": "Un film coréen sur une famille pauvre qui s'immisce dans la vie d'une famille riche, explorant les inégalités sociales avec suspense, humour noir et retournements inattendus.",
+        "type": "Film"
+    },
+    {
+        "id": 10,
+        "auteur": "Frank",
+        "titre": "The Witcher",
+        "description": "Une série fantastique centrée sur Geralt de Riv, un chasseur de monstres solitaire, mêlant magie, monstres et intrigues politiques complexes.",
+        "type": "Série"
+    },
+    {
+        "id": 11,
+        "auteur": "Grace",
+        "titre": "Joker",
+        "description": "Un film dramatique explorant l'origine du célèbre personnage de Batman, offrant un portrait sombre et intense d'un homme en marge de la société.",
+        "type": "Film"
+    },
+    {
+        "id": 12,
+        "auteur": "Henry",
+        "titre": "Westworld",
+        "description": "Une série de science-fiction où un parc d'attractions peuplé d'androïdes permet aux visiteurs de vivre des fantasmes, mais des secrets et révoltes bouleversent le système.",
+        "type": "Série"
+    },
+    {
+        "id": 13,
+        "auteur": "Isabelle",
+        "titre": "Titanic",
+        "description": "Une romance tragique à bord du célèbre paquebot, combinant amour interdit et catastrophe historique dans un film dramatique et émotionnel.",
+        "type": "Film"
+    },
+    {
+        "id": 14,
+        "auteur": "Jack",
+        "titre": "The Crown",
+        "description": "Une série retraçant la vie de la reine Élisabeth II et les événements politiques et personnels qui ont marqué son règne à travers les décennies.",
+        "type": "Série"
+    },
+    {
+        "id": 15,
+        "auteur": "Alice",
+        "titre": "Avengers : Endgame",
+        "description": "Le film épique concluant l’histoire des Avengers, où les super-héros se battent pour inverser les actions de Thanos et sauver l’univers.",
+        "type": "Film"
+    }
+]

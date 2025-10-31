@@ -7,7 +7,7 @@ session_start();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $page_title ?? "Blog" ?></title>
-    <link rel="stylesheet" href="../../style/global.css">
+    <link rel="stylesheet" href="../style/global.css">
     <?php if(isset($css_file)): ?>
         <link rel="stylesheet" href="<?= $css_file ?>">
     <?php endif; ?>
@@ -16,10 +16,9 @@ session_start();
 <header>
     <nav>
         <section class="logo">
-            <a href="index.php"><button>Accueil</button></a>
-            <a href="index.php"><button>Films</button></a>
-            <a href="index.php"><button>Series</button></a>
-            <a href="index.php"><button>Tout</button></a>
+            <button link onclick=window.location.href='index.php'>Accueil</button>
+            <button link onclick=window.location.href='catalogue.php?categorie=Film'>Films</button>
+            <button link onclick=window.location.href='catalogue.php?categorie=série'>Séries</button>
         </section>
         
         <section class="auth">
