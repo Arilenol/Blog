@@ -1,0 +1,100 @@
+
+<?php
+    $page_title = "CRUD_accueil";
+    $css_file = "../style/CRUD_accueil.css";
+    require_once '../Components/header.php';
+    require_once '../lib/fonction.php';
+    ?>
+<?php
+/* à mettre pour vérifier que la personne est bien l'administrateur
+    if($_SESSION['username'] != 'admin'){
+        header("Location: index.php");
+    }
+*/
+?>
+<?php
+
+    if(!empty($_GET['modifierArticle'])){
+        $_SESSION['option'] = 'modifier';
+        header("Location: CRUD_article.php?id={$_GET['modifierArticle']}");
+    }
+    if (!empty($_GET['supprimerArticle'])){
+        $_SESSION['option'] = 'supprimer';
+        header("Location: CRUD_article.php?id={$_GET['supprimerArticle']}");
+    }
+    if(!empty($_GET['modifierUser'])){
+        $_SESSION['option'] = 'modifier';
+        header("Location: CRUD_user.php?id={$_GET['modifierUser']}");
+    }
+    if( !empty($_GET['supprimerUser'])){
+        $_SESSION['option'] = 'supprimer';
+        header("Location: CRUD_user.php?id={$_GET['supprimerUser']}");
+    }
+
+    if (empty($_SESSION['nomChoix'])) {
+        $_SESSION['nomChoix'] = 'article';
+    }
+
+    if (!empty($_GET['type'])) {
+        if ($_GET['type'] === 'utilisateur') {
+            $_SESSION['nomChoix'] = 'utilisateur';
+        } else if ($_GET['type'] === 'article') {
+            $_SESSION['nomChoix'] = 'article';
+        }
+    }
+?>
+
+<h1>Cinéphilement Vôtre / espace administrateur</h1>
+<div class="createArticle">
+    <button  link onclick=window.location.href='creationArticle.php';> Créer Article</button>
+</div>
+<div class="createUser">
+    <button  link onclick=window.location.href='CRUD_createUser.php';> Créer un utilisateur</button>
+</div>
+
+<form method = "GET">
+    
+    <button type="submit" name="type" value="article">Article</button>
+    <button type="submit" name="type" value="utilisateur">Utilisateur</button>
+</form>
+<form method = "GET">
+    <input type="hidden" name="type" value="<?= htmlspecialchars($_SESSION['nomChoix']) ?>">
+    <?php
+        echo '<input type="search" name ="recherche" placeholder="Rechercher un '.$_SESSION['nomChoix'].'">';
+    ?>
+</form>
+
+<?php
+    if (!empty($_GET['recherche'])){
+        $recherche = htmlspecialchars($_GET['recherche']);
+        if ($_SESSION['nomChoix'] === 'article') {
+            $resultats = search($recherche);//$resultats = search($conn,$recherche); avec la base de données
+            foreach($resultats as $ligne){
+                echo "<article onclick=window.location.href='CRUD_article.php?id={$ligne['id']}'>".$ligne['titre'].
+                ' <br>'.$ligne['auteur'].'<br>'.$ligne['type'].'<br>';
+                echo '<form method = "GET">';
+                echo '<button type = "submit" onclick = "event.stopPropagation()" name = "modifierArticle" value="'.
+                $ligne['id'].'">Modifier</button>';
+                echo '<button type = "submit" onclick = "event.stopPropagation()" name = "supprimerArticle" value="'.
+                $ligne['id'].'">Supprimer</button>';
+                echo '</article>';
+            }
+        } else {
+            $resultats = searchUser($recherche);//$resultats = searchUser($conn,$recherche); pour la base de données
+            foreach($resultats as $ligne){
+                echo "<article onclick=\"window.location.href='CRUD_user.php?id={$ligne['id']}'\">".$ligne['auteur'].'<br>'
+                .'nombre d\'articles : '.$ligne['nbArticles'].'<br>';
+                echo '<form method="GET">';
+                echo '<button onclick = "event.stopPropagation()" type = "submit" name = "modifierUser" value="'.
+                $ligne['id'].'">Modifier</button>';
+                echo '<button onclick = "event.stopPropagation()" type = "submit" name = "supprimerUser" value="'.
+                $ligne['id'].'">Supprimer</button>';
+                echo '</form>';
+                echo '</article><br>';
+                
+            }  
+        }
+    }
+?>
+</body>
+</html>
