@@ -1,6 +1,5 @@
 h1 {
     font-size: 2.5rem;
-    text-align: center;
     margin-bottom: 10px;
     color: #ffffff;
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
@@ -9,14 +8,13 @@ h1 {
 /* Nom de l’auteur */
 h2 {
     font-size: 1.2rem;
-    text-align: center;
     font-weight: normal;
     color: #a5baff;
     margin-bottom: 30px;
 }
 
 /* Bloc de description */
-.description {
+.description, .comment {
     background-color: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 12px;
@@ -24,13 +22,17 @@ h2 {
     max-width: 800px;
     margin: 0 auto;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    margin-bottom: 30px;
+}
+
+.article {
+    text-align: center;
 }
 
 /* Texte de description */
 .description p {
     font-size: 1.05rem;
     color: #f8f8f8;
-    text-align: justify;
     margin: 0;
 }
 
@@ -43,6 +45,69 @@ h2 {
     margin-top: 50px;
 }
 
+/* Conteneur global des commentaires */
+.comments {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* par défaut 2 colonnes */
+    gap: 1rem; /* espace entre les cases */
+    border-top: 12px solid #060153;
+    margin: 2rem auto;       
+    padding: 1rem 2rem;      
+    max-width: 800px;        
+    background-color: #1a1a1a;
+    border-radius: 8px;
+}
+
+/* Titre des commentaires */
+.comments h1 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: #f0f0f0;
+    text-align: left;
+}
+
+
+.comments button {
+    justify-self: end;
+    align-self: center; 
+    cursor: pointer;
+    border: none;
+    padding: 12px 20px;
+    color: #cccccc;
+    background-color: #060153;
+    font-size: 16px;
+    border-radius: 8px;
+}
+
+.comments button:hover {
+    background-color: #1100ff;
+}
+
+.comment{
+    grid-column: span 2;
+}
+
+/* Auteur du commentaire */
+.comment .author {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+}
+
+/* Texte du commentaire */
+.comment .text {
+    font-size: 1rem;
+    color: #cccccc;
+    line-height: 1.5;
+}
+
+/* Date du commentaire */
+.comment .date {
+    font-size: 0.85rem;
+    color: #999999;
+    margin-top: 0.5rem;
+}
 
 @media (max-width: 768px) {
     body {

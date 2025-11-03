@@ -70,8 +70,12 @@ article {
     padding: 8px 15px;
     width: 300px;
     border:none;
-    background: blue;
+    background: rgb(0, 0, 125);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
     cursor: pointer;
 
+}
+
+.createArticle button:hover {
+    background-color: blue;
 }

@@ -82,7 +82,7 @@
         } else {
             $resultats = searchUser($recherche);//$resultats = searchUser($conn,$recherche); pour la base de données
             foreach($resultats as $ligne){
-                echo "<article onclick=\"window.location.href='CRUD_user.php?id={$ligne['id']}'\">".$ligne['auteur'].'<br>'
+                echo "<article onclick=window.location.href='CRUD_user.php?id={$ligne['id']}'   >".$ligne['auteur'].'<br>'
                 .'nombre d\'articles : '.$ligne['nbArticles'].'<br>';
                 echo '<form method="GET">';
                 echo '<button onclick = "event.stopPropagation()" type = "submit" name = "modifierUser" value="'.
@@ -92,7 +92,7 @@
                 echo '</form>';
                 echo '</article><br>';
                 
-            }  
+            }
         }
     }
 ?>
