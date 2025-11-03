@@ -1,8 +1,7 @@
 <?php
-function lireHistorique() : array {
-    $fichier = '../../testbdd.json';
-    if (file_exists($fichier)) {
-        $contenu = file_get_contents($fichier);
+function lireHistorique($chemin) : array {
+    if (file_exists($chemin)) {
+        $contenu = file_get_contents($chemin);
         return json_decode($contenu, true) ?? [];
     }
     return [];

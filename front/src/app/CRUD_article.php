@@ -1,6 +1,6 @@
 <?php
     $page_title = "CRUD_article";
-    $css_file = "../style/CRUD_article.css";
+    $css_file = "../style/article.css";
     require_once '../Components/header.php';
     require_once '../lib/fonction.php';
     ?>

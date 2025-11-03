@@ -21,7 +21,7 @@ if(!isset($_SESSION['option'])){
         if ($_POST['option'] === 'modifier'){
             $_SESSION['option'] = 'modifier';
 
-        } else if ($_POST['option'] === 'validerModif'){
+        } elseif ($_POST['option'] === 'validerModif'){
             $nouvAuteur = htmlspecialchars($_POST['Auteur']);
             $nouvEmail = htmlspecialchars($_POST['email']);
             $nouvDate = htmlspecialchars($_POST['date']);
@@ -37,13 +37,13 @@ if(!isset($_SESSION['option'])){
             }
             
 
-        }else if ($_POST['option'] === 'annuler'){
+        }elseif ($_POST['option'] === 'annuler'){
             $_SESSION['option'] = 'afficher';
-        }else if ($_POST['option'] === 'validerSuppression'){
+        }elseif ($_POST['option'] === 'validerSuppression'){
             //DeleteUser($conn,$id); pour supprimer dans la base de données
             unset($_SESSION['option']);
             header("Location: CRUD_accueil.php");
-        }else if($_POST['option'] === 'supprimer'){
+        }elseif($_POST['option'] === 'supprimer'){
             $_SESSION['option'] = 'supprimer';
         }
     }

@@ -3,7 +3,7 @@
 $articles_per_page = 6;
 require_once '../lib/fonction.php';
 
-$articles = lireHistorique();
+$articles = lireHistorique('../../testbdd.json');
 
 // ---------- PAGINATION ----------
 $total_articles = count($articles);

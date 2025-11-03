@@ -4,7 +4,8 @@ $page_title = "Article";
 $css_file = "../style/article.css";
 require_once '../Components/header.php';
 require_once '../lib/fonction.php';
-$articles = lireHistorique();
+$articles = lireHistorique('../../testbdd.json');
+$commentaire = lireHistorique('../../testcommentaires.json');
 
 
 $id = isset($_GET['id']) ? (int) $_GET['id'] : -1;
@@ -12,6 +13,7 @@ $id = isset($_GET['id']) ? (int) $_GET['id'] : -1;
 if ($id===-1){
     echo '<div class= "error">Un problème est survenu</div>';
 } else {
+    echo '<div class = article>';
     for ($i = 0;$i<count($articles);$i++){
         if ($id === $articles[$i]['id']){
             $nomArticle = $articles[$i]['titre'];
@@ -19,18 +21,29 @@ if ($id===-1){
             $texte = $articles[$i]['description'];
         }
     }
-
     echo '<h1>'.$nomArticle.'</h1>';
-    if(strlen($nomArticle) > 48){
-                $nomArticle = substr($nomArticle,0,45).'...';
-            }
-
     echo '<h2>'.$nomAuteur.'</h2>';
     
     echo '<div class = "description">';
             echo '<p>'.$texte.'</p>';
     echo '</div>';
+    echo '<section class = "comments">';
+    echo '<h1> Commentaires </h1>';
+    echo '<button>Ajouter un commentaire</button>';
+        foreach ($commentaire as $com){
+
+            if ($id === $com['article_id']){
+                echo '<div class = comment>';
+                echo '<span class="author">' . $com['auteur'] .' : ' . '</span>';
+                echo '<span class="text">' . $com['commentaire'] . ' '. '</span>';
+                echo '<span class="date">' . $com['date'] . '</span>';
+                echo '</div>';
+            }
+        }
+    echo '</section>';
 }
+
+
 
 ?>
 

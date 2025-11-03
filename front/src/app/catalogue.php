@@ -19,7 +19,7 @@ require_once '../lib/fonction.php';
 // }
 
 $categorie = isset($_GET['categorie']) ? $_GET['categorie'] : '';
-$articles = lireHistorique();
+$articles = lireHistorique('../../testbdd.json');
     
 ?>
 <div class = "container">
