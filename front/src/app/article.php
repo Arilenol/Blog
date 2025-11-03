@@ -29,7 +29,7 @@ if ($id===-1){
     echo '</div>';
     echo '<section class = "comments">';
     echo '<h1> Commentaires </h1>';
-    echo '<button>Ajouter un commentaire</button>';
+    echo '<button onclick=window.location.href="ajouterCommentaire.php?idArticle='. $id .'">Ajouter un commentaire</button>';
         foreach ($commentaire as $com){
 
             if ($id === $com['article_id']){
