@@ -1,0 +1,56 @@
+h1 {
+    justify-self: center;
+    color: aliceblue;
+    margin-bottom: 40px;
+    font-size: 40px;
+}
+
+form{
+    margin-bottom: 1em;   
+    border-radius: 8px;
+    padding: 35px;
+    justify-self: center;
+    margin: auto 0;
+    color: aliceblue;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.form-group{
+    width: 700px;
+    display: flex;
+    flex-direction: column; 
+    margin-bottom: 1em;     
+}
+
+label {
+    color: #bfcbe8;
+    margin-bottom: 10px;
+}
+
+form textarea {
+    max-width: 700px;
+    margin-bottom: 15px;
+    color: aliceblue;
+    resize: vertical;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.02);
+    outline: none;
+}
+
+button {
+    align-self: flex-start;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    background-color: #1d51a3;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #163d7d;
+}

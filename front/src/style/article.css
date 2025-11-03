@@ -74,13 +74,13 @@ h2 {
     border: none;
     padding: 12px 20px;
     color: #cccccc;
-    background-color: #060153;
+    background-color: #1100ff;
     font-size: 16px;
     border-radius: 8px;
 }
 
 .comments button:hover {
-    background-color: #1100ff;
+    background-color: #006eff;
 }
 
 .comment{
