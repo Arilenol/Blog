@@ -37,7 +37,7 @@ $articles_to_show = array_slice($articles, $start, $articles_per_page);
 
     <div class = container>
         <?php
-        foreach ($articles as $article) {
+        foreach ($articles_to_show as $article) {
             echo '<article onclick=window.location.href="article.php?id=' . $article['id'] .'"';
             echo '>';
             echo '<p>' . htmlspecialchars($article['titre']) . '</p>';
