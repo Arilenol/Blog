@@ -109,16 +109,89 @@ h2 {
     margin-top: 0.5rem;
 }
 
-@media (max-width: 768px) {
-    body {
-        padding: 20px;
-    }
 
-    h1 {
-        font-size: 2rem;
-    }
+.delete {
+  max-width: 500px;
+  margin: 150px auto;
+  padding: 30px;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  text-align: center;
+  background-color: #fafafa;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  font-family: Arial, sans-serif;
+}
 
-    .description {
-        padding: 20px;
-    }
+.delete p {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 25px;
+}
+
+.delete form {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.delete button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background-color 0.3s, transform 0.1s;
+}
+
+.delete button[name="confirm"][value="yes"] {
+  background-color: #e74c3c; /* rouge suppression */
+  color: white;
+}
+
+.delete button[name="confirm"][value="yes"]:hover {
+  background-color: #c0392b;
+  transform: scale(1.05);
+}
+
+.delete button[name="confirm"][value="no"] {
+  background-color: #bdc3c7; /* gris annulation */
+  color: #2c3e50;
+}
+
+.delete button[name="confirm"][value="no"]:hover {
+  background-color: #95a5a6;
+  transform: scale(1.05);
+}
+
+
+.confirm {
+    display: flex;           
+    flex-direction: column;  
+    align-items: center;     
+    justify-content: center; 
+    padding: 50px 20px;      
+}
+
+.confirm p {
+    color: white;
+    padding: 10px 18px;
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.confirm a {
+    border: 1px solid #1a1a1a;
+    color: white;
+    font-size: 20px;
+    padding: 10px 20px;
+    text-decoration: none;
+    background-color: #1a1a1a;
+    border-radius: 6px;
+    margin: 10px;       /* espace entre les boutons */
+    display: inline-block;
+}
+
+.confirm a:hover {
+    background-color: #333;
 }
