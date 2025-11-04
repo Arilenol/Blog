@@ -10,6 +10,43 @@ $commentaire = lireHistorique('../../testcommentaires.json');
 
 $id = isset($_GET['id']) ? (int) $_GET['id'] : -1;
 
+if (isset($_GET['delete'])) {
+    $id = (int) $_GET['delete'];
+
+    // Si l'utilisateur n'a pas encore confirmé
+    if (!isset($_POST['confirm'])) {
+        echo '<div class="delete">';
+        echo '<p>Êtes-vous sûr de vouloir supprimer cet article ?</p>';
+        echo '<form method="post" action="article.php?delete=' . $id . '">';
+        echo '<button type="submit" name="confirm" value="yes">Oui, supprimer</button> ';
+        echo '<button type="submit" name="confirm" value="no">Non, revenir à l\'accueil</button>';
+        echo '</form>';
+        echo '</div>';
+        exit;
+    }
+
+    // Si l'utilisateur a confirmé
+    if ($_POST['confirm'] === 'yes') {
+        echo '<div class="confirm">';
+        if (supprimerArticle($id, '../../testbdd.json')) {
+            echo '<p>Article supprimé avec succès !</p>';
+        } else {
+            echo '<p>Erreur : article introuvable ou suppression échouée.</p>';
+        }
+        echo '<a href="index.php">Retour à l\'accueil</a>';
+        echo '</div>';
+        exit;
+    }
+
+    // Si l'utilisateur a refusé
+    if ($_POST['confirm'] === 'no') {
+        header('Location: index.php');
+        exit;
+    }
+}
+
+
+
 if ($id===-1){
     echo '<div class= "error">Un problème est survenu</div>';
 } else {

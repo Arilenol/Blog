@@ -1,5 +1,26 @@
 [
     {
+        "id": "1762250136363",
+        "article_id": 2,
+        "auteur": "charlie",
+        "commentaire": "ouifi",
+        "date": "2025-11-04"
+    },
+    {
+        "id": "1762250103178",
+        "article_id": 1,
+        "auteur": "charlie",
+        "commentaire": "J'aime bien le sexe",
+        "date": "2025-11-04"
+    },
+    {
+        "id": "1762250070736",
+        "article_id": 1,
+        "auteur": "charlie",
+        "commentaire": "blabla",
+        "date": "2025-11-04"
+    },
+    {
         "id": 1,
         "article_id": 1,
         "auteur": "Tom",

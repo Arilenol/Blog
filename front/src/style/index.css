@@ -16,18 +16,31 @@ article:hover{
     transform: translateY(-10px) scale(1.06);
 }
 
-
 article {
-  background-color: rgba(255, 255, 255, 0.85);
-  padding: 20px;
-  margin: 20px auto;
-  border-radius: 10px;
-  max-width: 800px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-  transition: all 0.3s ease;
-  filter: none;
-  opacity: 1;
-  cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 10px;
+    max-width: 800px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    filter: none;
+    opacity: 1;
+    cursor: pointer;
+}
+
+article button {
+    padding: 12px 20px;
+    border-radius: 50px;
+    border: none;
+    background:  #ed0505;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    align-self: flex-end; /* colle le bouton à droite */
 }
 
 .pagination a {

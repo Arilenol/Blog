@@ -4,69 +4,79 @@
         "auteur": "Alice",
         "nbArticles": 4,
         "dateCreation": "2021-07-14",
-        "email": "alice@cinephile.com"
+        "email": "alice@cinephile.com",
+        "password":"alice123"
     },
     {
         "id": 2,
         "auteur": "Bob",
         "nbArticles": 2,
         "dateCreation": "2023-03-09",
-        "email": "bob@cinephile.com"
+        "email": "bob@cinephile.com",
+        "password":"bob123"
     },
     {
         "id": 3,
         "auteur": "Charlie",
         "nbArticles": 2,
         "dateCreation": "2020-11-26",
-        "email": "charlie@cinephile.com"
+        "email": "charlie@cinephile.com",
+        "password":"charlie123"
     },
     {
         "id": 4,
         "auteur": "David",
         "nbArticles": 1,
         "dateCreation": "2019-04-17",
-        "email": "david@cinephile.com"
+        "email": "david@cinephile.com",
+        "password":"david123"
     },
     {
         "id": 5,
         "auteur": "Eve",
         "nbArticles": 1,
         "dateCreation": "2022-08-30",
-        "email": "eve@cinephile.com"
+        "email": "eve@cinephile.com",
+        "password":"eve123"
     },
     {
         "id": 6,
         "auteur": "Frank",
         "nbArticles": 1,
         "dateCreation": "2024-05-21",
-        "email": "frank@cinephile.com"
+        "email": "frank@cinephile.com",
+        "password":"frank123"
     },
     {
         "id": 7,
         "auteur": "Grace",
         "nbArticles": 1,
         "dateCreation": "2023-12-02",
-        "email": "grace@cinephile.com"
+        "email": "grace@cinephile.com",
+        "password":"grace123"
     },
     {
         "id": 8,
         "auteur": "Henry",
         "nbArticles": 1,
         "dateCreation": "2018-09-15",
-        "email": "henry@cinephile.com"
+        "email": "henry@cinephile.com",
+        "password":"henry123"
     },
     {
         "id": 9,
         "auteur": "Isabelle",
         "nbArticles": 1,
         "dateCreation": "2020-02-11",
-        "email": "isabelle@cinephile.com"
+        "email": "isabelle@cinephile.com",
+        "password":"isabelle123"
     },
     {
         "id": 10,
         "auteur": "Jack",
         "nbArticles": 1,
         "dateCreation": "2025-01-23",
-        "email": "jack@cinephile.com"
+        "email": "jack@cinephile.com",
+        "password":"jack123"
     }
 ]

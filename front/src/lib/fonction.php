@@ -132,6 +132,51 @@ function ajouterCommentaire($article_id, $texte) {
     return false;
 }
 
+function checkPasswordByEmail(string $email, string $password): bool {
 
+    $userList = lireHistorique('../../testbdAuteur.json');
+
+
+    foreach ($userList as $value) {
+        if ($value['email'] === (string) $email && $value['password'] === (string) $password){
+            return true;
+        }
+    }
+    
+    return false;
+}
+
+function supprimerArticle($id, $fichierJSON) {
+    // Lire le fichier JSON
+    if (!file_exists($fichierJSON)) {
+        return false; // fichier introuvable
+    }
+
+    $contenu = file_get_contents($fichierJSON);
+    $articles = json_decode($contenu, true);
+
+    if (!is_array($articles)) {
+        return false; // JSON invalide
+    }
+
+    // Chercher l'article à supprimer
+    $nouveauxArticles = [];
+    $supprime = false;
+
+    foreach ($articles as $article) {
+        if ((int)$article['id'] !== (int)$id) {
+            $nouveauxArticles[] = $article;
+        } else {
+            $supprime = true;
+        }
+    }
+
+    // Réécrire le fichier JSON sans l'article supprimé
+    if ($supprime) {
+        file_put_contents($fichierJSON, json_encode($nouveauxArticles, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+    }
+
+    return $supprime; // true si supprimé, false sinon
+}
 
 ?>

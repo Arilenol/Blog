@@ -2,18 +2,25 @@
 $page_title = "Connexion";
 $css_file = "../style/connexion.css";
 require_once '../Components/header.php';
+require_once '../lib/fonction.php';
 // require_once 'sql.php';
 
 $compte = false;
 $message = '';
-$utilisateurs = ['alice', 'bob', 'charlie'];
+$utilisateurs = lireHistorique('../../testbdAuteur.json');
+$listemails = [];
+foreach ($utilisateurs as $us) {
+    $listemails[] = $us['email'];
+}
+
 $username ='';
+
 
 // Vérification POST
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['checkAccount'])) {
     $username = trim($_POST['username']);
 
-    if (in_array($username, $utilisateurs)) {
+    if (in_array($username, $listemails)) {
         $compte = true;
     } else {
         header("Location: inscription.php");
@@ -23,7 +30,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['checkAccount'])) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['loginFinal'])){
     $password = $_POST['password'];
     $username = $_POST['username'];
-    if ($password === '123'){
+    var_dump($password);
+    if (checkPasswordByEmail($username, $password)){
         $_SESSION['username'] = $username;
         header("Location: index.php");
         exit;
@@ -39,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['loginFinal'])){
 
 <fieldset>
     <form action="connexion.php" method="POST">
-        <p>Nom d'utilisateur :</p>
+        <p>Adresse Mail :</p>
         <input type="text" id="username" name="username"
                placeholder="Saisissez votre adresse mail ou nom d'utilisateur"
                value="<?= isset($_POST['username']) ? htmlspecialchars($_POST['username']) : '' ?>"

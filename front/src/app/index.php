@@ -1,7 +1,11 @@
 <?php
+$page_title = "Accueil";
+$css_file = "../style/index.css";
+require_once '..\Components\header.php';
+require_once '../lib/fonction.php';
+
 // Nombre d’articles par page
 $articles_per_page = 6;
-require_once '../lib/fonction.php';
 
 $articles = lireHistorique('../../testbdd.json');
 
@@ -24,9 +28,6 @@ $start = ($current_page - 1) * $articles_per_page;
 
 // Découpage des articles pour cette page
 $articles_to_show = array_slice($articles, $start, $articles_per_page);
-$page_title = "Accueil";
-$css_file = "../style/index.css";
-require_once '..\Components\header.php';
 ?>
 
     <h1>Bienvenue sur Cinéphilement Vôtre</h1>
@@ -37,12 +38,22 @@ require_once '..\Components\header.php';
     <div class = container>
         <?php
         foreach ($articles as $article) {
-                echo "<article onclick=window.location.href='article.php?id={$article['id']}'>" .
-                    htmlspecialchars($article['titre']) . "<br>" .
-                    htmlspecialchars($article['auteur']) . "<br>".
-                    htmlspecialchars($article['type']).
-                    "</article>";
+            echo '<article onclick=window.location.href="article.php?id=' . $article['id'] .'"';
+            echo '>';
+            echo '<p>' . htmlspecialchars($article['titre']) . '</p>';
+            echo '<p>Auteur : ' . htmlspecialchars($article['auteur']) . '</p>';
+            echo '<p>Type : ' . htmlspecialchars($article['type']) . '</p>';
+
+            if (isset($_SESSION['username']) && ($_SESSION['username'] === $article['emailAuteur'])) {
+                echo '<button onclick="event.stopPropagation(); 
+                window.location.href=\'article.php?delete=' . $article['id'] . '\'">Supprimer cet article</button>';
+
+
+                // echo '<button onclick=window.location.href="article.php?delete='.$article['id'].'">Supprimer cette article</button>';
             }
+
+            echo '</article>';
+        }
         ?>
     </div>
     <div class="pagination">
