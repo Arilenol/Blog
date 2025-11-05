@@ -179,4 +179,27 @@ function supprimerArticle($id, $fichierJSON) {
     return $supprime; // true si supprimé, false sinon
 }
 
+function getCommentaires($idArticle) {
+    // Chemin vers ton fichier JSON (à adapter selon ton projet)
+    $jsonData = file_get_contents('../../testCommentaires.json');
+    $commentaires = json_decode($jsonData, true);
+
+    $results = [];
+
+    // Parcourir tous les commentaires
+    foreach ($commentaires as $commentaire) {
+        // Si l'ID d'article correspond à celui recherché
+        if ((int)$commentaire['article_id'] === (int)$idArticle) {
+            $results[] = [
+                'id' => $commentaire['id'],
+                'auteur' => $commentaire['auteur'],
+                'commentaire' => $commentaire['commentaire'],
+                'date' => $commentaire['date']
+            ];
+        }
+    }
+
+    return $results;
+}
+
 ?>
