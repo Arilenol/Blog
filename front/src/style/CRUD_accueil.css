@@ -1,0 +1,105 @@
+
+
+.opt{
+    display: flex;
+    justify-content: flex-end; 
+    flex-direction: row;
+    align-items: center;
+    
+}
+
+.opt section{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.gauche{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.droite{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-left: auto;
+}
+
+.opt  section button{
+    margin: 15px;
+    font-size: large;
+    color: aliceblue;
+    font-weight: bold;
+    align-items: center;
+    justify-content: center;
+    height: 4rem ;
+    border-radius: 50px;
+    padding: 8px 15px;
+    width: 300px;
+    border:none;
+    background: rgb(0, 0, 125);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+
+}
+.opt button {
+    margin: 15px;
+    font-size: large;
+    color: aliceblue;
+    font-weight: bold;
+    align-items: center;
+    justify-content: center;
+    height: 4rem ;
+    border-radius: 25px;
+    padding: 8px 15px;
+    width: 300px;
+    border:none;
+    background-color: #1d51a3;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+}
+.opt section button:hover ,.opt button:hover{
+    background-color: blue;
+}
+
+select {
+  background-color: rgba(255,255,255,0.06);
+  color: #f2f2f2;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  font-size: large;
+  font-weight: bold;
+  height: 4rem ;
+  padding: 8px 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+
+select:focus {
+    outline: none;
+}
+
+select:hover:not(:disabled) {
+    box-shadow: 0 4px 20px #1d51a3;
+}
+
+select option {
+  color: #222;
+  background: #fff;
+}
+
+input[name="recherche"]{
+    border-radius: 25px;
+    font-size: large;
+    font-weight: bold;
+    height: 4rem ;
+}
+
+input[name="recherche"]:focus{
+    border-radius: 25px;
+    font-size: large;
+    font-weight: bold;
+    height: 4rem ;
+}
