@@ -70,14 +70,21 @@ if ($id===-1){
         if ($id === $articles[$i]['id']){
             $nomArticle = $articles[$i]['titre'];
             $nomAuteur = $articles[$i]['auteur'];
+            $nomsCategories = getCategoriesFromIds($articles[$i]['categories']);
             $texte = $articles[$i]['description'];
         }
     }
     echo '<h1>'.$nomArticle.'</h1>';
     echo '<h2>'.$nomAuteur.'</h2>';
-    
+    echo '<div class = "container">';
+    echo '<div class = "categories">';
+    foreach ($nomsCategories as $cat) {
+        echo '<span class="categorie">' . $cat . '</span>';
+    }
+    echo '</div>';
     echo '<div class = "description">';
             echo '<p>'.$texte.'</p>';
+    echo '</div>';
     echo '</div>';
     echo '<section class = "comments">';
     echo '<h1> Commentaires </h1>';

@@ -3,6 +3,8 @@
 define('BDARTICLE', '../../testbdd.json');
 define('BDAUTEUR', '../../testbdAuteur.json');
 define('BDCOMMENTAIRES', '../../testCommentaires.json');
+define('BDCATEGORIE', '../../categorie.json');
+
 
 function lireHistorique($chemin) : array {
     if (file_exists($chemin)) {
@@ -122,7 +124,7 @@ function ajouterCommentaire($article_id, $texte) {
         return false;
     }
 
-    $fichier = 'BDCOMMENTAIRES';
+    $fichier = BDCOMMENTAIRES;
 
     // Si le fichier n'existe pas, le créer
     if (!file_exists($fichier)) {
@@ -277,44 +279,36 @@ function getCategories() {
 
     return $results;
 }
+
 function getNewIdForCom() {
-    $data = lireHistorique('BDCOMMENTAIRES');
+    $data = lireHistorique(BDCOMMENTAIRES);
 
     if (empty($data)) {
-        return 1; // Premier commentaire
+        return 1;
     }
 
-    $lastCom = end($data);
-
-    // Retourne l'ID suivant
-    return $lastCom['id'] + 1;
+    // Récupère tous les IDs
+    $ids = array_column($data, 'id');
+    return max($ids) + 1;
 }
 
+function getCategoriesFromIds(array $ids): array {
+   
+    $categories = lireHistorique(BDCATEGORIE);
+    $map = [];
+    foreach ($categories as $cat) {
+        $map[$cat['id']] = $cat['nom'];
+    }
 
-// function getUserIdFromSession() {
-//     // Vérifie que la session est active
-//     if (session_status() === PHP_SESSION_NONE) {
-//         session_start();
-//     }
+    // Récupération des noms correspondant aux IDs fournis
+    $noms = [];
+    foreach ($ids as $id) {
+        if (isset($map[$id])) {
+            $noms[] = $map[$id];
+        }
+    }
 
-//     // Vérifie qu'un utilisateur est connecté
-//     if (!isset($_SESSION['username'])) {
-//         return null;
-//     }
-
-//     $username = $_SESSION['username'];
-
-//     $data = lireHistorique(BDAUTEUR);
-
-//     // Parcourt les utilisateurs
-//     foreach ($data as $user) {
-//         if (strcmp((string)$user['email'],(string)$username) === 0) {
-//             return (int)$user['id'];
-//         }
-//     }
-
-//     // Si non trouvé
-//     return null;
-// }
+    return $noms;
+}
 
 ?>

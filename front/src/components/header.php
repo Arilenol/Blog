@@ -17,8 +17,8 @@ session_start();
     <nav>
         <section class="logo">
             <button link onclick=window.location.href='index.php'>Accueil</button>
-            <button link onclick=window.location.href='catalogue.php?categorie=Film'>Films</button>
-            <button link onclick=window.location.href='catalogue.php?categorie=série'>Séries</button>
+            <button link onclick=window.location.href='index.php?categorie=Film'>Films</button>
+            <button link onclick=window.location.href='index.php?categorie=série'>Séries</button>
         </section>
         
         <section class="auth">
