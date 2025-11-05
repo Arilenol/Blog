@@ -10,6 +10,7 @@
     if (!empty($_GET['retour'])){
         unset($_SESSION['option']);
         header("Location: CRUD_accueil.php");
+        exit;
     }
     
     if(!empty($_POST['option'])){
@@ -27,6 +28,7 @@
             //DeleteArticle($conn,$id); pour supprimer dans la base de données
             unset($_SESSION['option']);
             header("Location: CRUD_accueil.php");
+            exit;
         }else if($_POST['option'] === 'supprimer'){
             $_SESSION['option'] = 'supprimer';
         }
@@ -39,7 +41,7 @@
     
     
     echo '<form method = "GET" >';
-    echo '<button type = "submit" name = "retour" value = "retour"><< Retour</button>';
+    echo '<button type = "submit" name = "retour" value = "retour"><< Accueil</button>';
     echo '</form>';
 
     $id = isset($_GET['id']) ? (int) $_GET['id'] : -1;
@@ -51,6 +53,7 @@
             unset($_SESSION['option']);
             header("Location: CRUD_confirmation_suppression_com.php?id={$_POST["supprimerCom"]}&idArticle={$id}");
             //deleteCom($conn,$_POST['supprimerCom']);
+            exit;
         }
         $article = getArticle($id);
         if ($article === null) {

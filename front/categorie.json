@@ -1,12 +1,43 @@
 [
-    "Action & Aventure",
-    "Drame",
-    "Comédie",
-    "Thriller",
-    "Science-fiction",
-    "Fantastique",
-    "Horreur",
-    "Policier / Crime",
-    "Romance",
-    "Documentaire / Docu-série"
+    {
+        "id" : 1,
+        "nom" : "Action & Aventure"
+    },
+    {
+        "id" : 2,
+        "nom" : "Drame"
+    },
+    {
+        "id" : 3,
+        "nom" : "Comédie"
+    },
+    {
+        "id" : 4,
+        "nom" : "Thriller"
+    },
+    {
+        "id" : 5,
+        "nom" : "Science-fiction"
+    },
+    {
+        "id" : 6,
+        "nom" : "Fantastique"
+    },
+    {
+        "id" : 7,
+        "nom" : "Horreur"
+    },
+    {
+        "id" : 8,
+        "nom" : "Policier / Crime"
+    },
+    {
+        "id" : 9,
+        "nom" : "Romance"
+    },
+    {
+        "id" : 10,
+        "nom" : "Documentaire / Docu-série"
+    }
+    
 ]

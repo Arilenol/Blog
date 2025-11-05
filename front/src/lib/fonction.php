@@ -253,4 +253,21 @@ function getCommentaires($idArticle) {
     return $results;
 }
 
+function getCategories() {
+
+
+    // Décoder le JSON en tableau associatif
+    $categories = lireHistorique('../../categorie.json');
+
+    $results = [];
+
+    foreach($categories as $cat){
+        $results[] = [
+            'id' => $cat['id'],
+            'nom' => $cat['nom']
+        ];
+    };
+
+    return $results;
+}
 ?>
