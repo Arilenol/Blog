@@ -109,6 +109,14 @@ h2 {
     margin-top: 0.5rem;
 }
 
+.comment form button {
+    margin-top: 20px;
+    background-color: #c0392b;
+}
+
+.comment form button:hover {
+    background-color: #f75644;
+}
 
 .delete {
   max-width: 500px;

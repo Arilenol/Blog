@@ -45,7 +45,7 @@
 ?>
 
 <h1>Cinéphilement Vôtre / espace administrateur</h1>
-<div class="createArticle">
+<div class="optArticle">
     <button  link onclick=window.location.href='creationArticle.php';> Créer Article</button>
 </div>
 <div class="createUser">

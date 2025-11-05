@@ -33,10 +33,10 @@ if (!empty($message)) {
 ?>
   <div class="form-group">
     <label for="content">Commentaire :</label>
-    <textarea 
-      name="content" 
-      id="content" 
-      placeholder="Veuillez saisir un commentaire" 
+    <textarea
+      name="content"
+      id="content"
+      placeholder="Veuillez saisir un commentaire"
       required
     ></textarea>
   </div>
