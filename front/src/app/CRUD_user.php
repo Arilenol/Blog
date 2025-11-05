@@ -9,6 +9,7 @@ require_once 'CRUD_verif.php';
 if (!empty($_GET['retour'])){
     unset($_SESSION['option']);
     header("Location: CRUD_accueil.php");
+    exit;
 }
 if(!isset($_SESSION['option'])){
     $_SESSION['option'] = 'afficher';
@@ -39,6 +40,7 @@ if(!isset($_SESSION['option'])){
             //DeleteUser($conn,$id); pour supprimer dans la base de données
             unset($_SESSION['option']);
             header("Location: CRUD_accueil.php");
+            exit;
         }elseif($_POST['option'] === 'supprimer'){
             $_SESSION['option'] = 'supprimer';
         }
@@ -47,7 +49,7 @@ if(!isset($_SESSION['option'])){
 
 
 echo '<form method = "GET" >';
-echo '<button type = "submit" name = "retour" value = "retour"><< Retour</button>';
+echo '<button type = "submit" name = "retour" value = "retour"><< Accueil</button>';
 echo '</form>';
 
 $id = isset($_GET['id']) ? (int) $_GET['id'] : -1;

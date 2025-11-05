@@ -1,5 +1,5 @@
 <?php
-    $page_title = "CRUD_confirmation_suppression_com.php";
+    $page_title = "CRUD_confirmation_suppression_com";
     $css_file = "../style/article.css";
     require_once '../Components/header.php';
     require_once '../lib/fonction.php';
@@ -10,6 +10,7 @@
 if (!empty($_GET['retour'])){
     unset($_SESSION['option']);
     header("Location: CRUD_accueil.php");
+    exit;
 }
 
 $id = isset($_GET['id']) ? $_GET['id'] : -1;
@@ -21,13 +22,16 @@ if ($id === -1 || $idArticle === -1) {
     if (!empty($_POST['confirm'])){
         if ($_POST['confirm'] === 'yes'){
             //deleteCom($conn,$id);
+            header("Location: CRUD_article.php?id={$idArticle}");
+            exit;
         }elseif ($_POST['confirm'] === 'no'){
             header("Location: CRUD_article.php?id={$idArticle}");
+            exit;
         }    
     }
 
     echo '<form method = "GET" >';
-    echo '<button type = "submit" name = "retour" value = "retour"><< Retour</button>';
+    echo '<button type = "submit" name = "retour" value = "retour"><< Accueil</button>';
     echo '</form><br>';
 
     echo '<div class="delete">';
@@ -42,3 +46,5 @@ if ($id === -1 || $idArticle === -1) {
 
 
 ?>
+</body>
+</html>

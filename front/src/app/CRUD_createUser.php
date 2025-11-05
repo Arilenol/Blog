@@ -15,15 +15,17 @@ if (!empty($_POST)){
     $nbA = 0;
     //createUser($conn,$auteur,$email,$date,$nbA); pour créer dans la base de données
     header("Location: CRUD_accueil.php");
+    exit;
 }
 if (!empty($_GET['retour'])){
     header("Location: CRUD_accueil.php");
+    exit;
 }
 
 
 
 echo '<form method = "GET" >';
-echo '<button type = "submit" name = "retour" value = "retour"><< Retour</button>';
+echo '<button type = "submit" name = "retour" value = "retour"><< Accueil</button>';
 echo '</form>';
 ?>
     <form class="createUser" action="#" method="POST">

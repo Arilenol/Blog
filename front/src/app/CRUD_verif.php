@@ -1,9 +1,8 @@
 
 <?php
-/* à mettre pour vérifier que la personne est bien l'administrateur
-    if($_SESSION['username'] != 'admin'){
+/*
+    if(!isset($_SESSION['username'] || $_SESSION['username'] != 'admin'){
         header("Location: index.php");
     }
 */
-
 ?>

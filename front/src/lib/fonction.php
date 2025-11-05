@@ -260,6 +260,23 @@ function getCommentaires($idArticle) {
     return $results;
 }
 
+function getCategories() {
+
+
+    // Décoder le JSON en tableau associatif
+    $categories = lireHistorique('../../categorie.json');
+
+    $results = [];
+
+    foreach($categories as $cat){
+        $results[] = [
+            'id' => $cat['id'],
+            'nom' => $cat['nom']
+        ];
+    };
+
+    return $results;
+}
 function getNewIdForCom() {
     $data = lireHistorique('BDCOMMENTAIRES');
 
@@ -299,6 +316,5 @@ function getNewIdForCom() {
 //     // Si non trouvé
 //     return null;
 // }
-
 
 ?>

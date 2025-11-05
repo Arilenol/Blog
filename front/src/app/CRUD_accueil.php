@@ -11,18 +11,22 @@
     if(!empty($_GET['modifierArticle'])){
         $_SESSION['option'] = 'modifier';
         header("Location: CRUD_article.php?id={$_GET['modifierArticle']}");
+        exit;
     }
     if (!empty($_GET['supprimerArticle'])){
         $_SESSION['option'] = 'supprimer';
         header("Location: CRUD_article.php?id={$_GET['supprimerArticle']}");
+        exit;
     }
     if(!empty($_GET['modifierUser'])){
         $_SESSION['option'] = 'modifier';
         header("Location: CRUD_user.php?id={$_GET['modifierUser']}");
+        exit;
     }
     if( !empty($_GET['supprimerUser'])){
         $_SESSION['option'] = 'supprimer';
         header("Location: CRUD_user.php?id={$_GET['supprimerUser']}");
+        exit;
     }
 
     if (empty($_SESSION['nomChoix'])) {
@@ -46,6 +50,7 @@
     <button  link onclick=window.location.href='CRUD_createUser.php';> Créer un utilisateur</button>
 </div>
 
+<button class = "catButton" onclick = "window.location.href='CRUD_categorie.php'">Gérer les catégories</button>
 <form method = "GET">
     
     <button type="submit" name="type" value="article">Article</button>
