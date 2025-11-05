@@ -28,10 +28,20 @@ $start = ($current_page - 1) * $articles_per_page;
 
 // Découpage des articles pour cette page
 $articles_to_show = array_slice($articles, $start, $articles_per_page);
+$categories = lireHistorique('../../categorie.json');
 ?>
 
     <h1>Bienvenue sur Cinéphilement Vôtre</h1>
-    <div class="createArticle">
+    <div class="optArticle">
+        <select>
+            <option> Appliquer un filtre </option>
+            <?php
+            foreach ($categories as $cat){
+                echo '<option> '.$cat.' ';
+                echo '</option>';
+            }
+            ?>
+        </select>
         <button  link onclick=window.location.href='creationArticle.php';> Créer Article</button>
     </div>
 
@@ -45,13 +55,12 @@ $articles_to_show = array_slice($articles, $start, $articles_per_page);
             echo '<p>Type : ' . htmlspecialchars($article['type']) . '</p>';
 
             if (isset($_SESSION['username']) && ($_SESSION['username'] === $article['emailAuteur'])) {
-                echo '<button onclick="event.stopPropagation(); 
-                window.location.href=\'article.php?delete=' . $article['id'] . '\'">Supprimer cet article</button>';
-
-
-                // echo '<button onclick=window.location.href="article.php?delete='.$article['id'].'">Supprimer cette article</button>';
+                echo '
+                <form method="POST" action="article.php" onsubmit="event.stopPropagation();">
+                    <input type="hidden" name="deleteArt" value="' . htmlspecialchars($article['id']) . '">
+                    <button type="submit">Supprimer cet article</button>
+                </form>';
             }
-
             echo '</article>';
         }
         ?>

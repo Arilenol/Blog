@@ -78,5 +78,13 @@
         "dateCreation": "2025-01-23",
         "email": "jack@cinephile.com",
         "password":"jack123"
+    },    
+    {
+        "id": 11,
+        "auteur": "Tom",
+        "nbArticles": 2,
+        "dateCreation": "2025-01-23",
+        "email": "tom@cinephile.com",
+        "password":"Tom123"
     }
 ]
