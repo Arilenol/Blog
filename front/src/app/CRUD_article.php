@@ -1,6 +1,6 @@
 <?php
     $page_title = "CRUD_article";
-    $css_file = "../style/article.css";
+    $css_file = "../style/CRUD_article.css";
     require_once '../Components/header.php';
     require_once '../lib/fonction.php';
     ?>
@@ -63,22 +63,23 @@
             $auteur = $article['auteur'];
             $description = $article['description'];
         }
+        echo '<div class = article>';
         echo '<h1>Titre de l\'article : '.$titre.'</h1>';
         echo '<h2>Auteur de l\'article: '.$auteur.'</h2>';
         echo '<h3> Contenu :</h3>';
         if ($_SESSION['option'] === 'modifier'){
-            echo '<form method = "POST">
-                    <textarea name="description" rows="10" cols="50">'.$description.'</textarea>
+            echo '<form method = "POST" class = "modif">
+                    <div class = "description" ><textarea name="description">'.$description.'</textarea></div>
                     <br>
                     <button type="submit" name="option" value ="annuler" >Annuler</button>
-                    <button type="submit" name="otpion" value = "validerModif">Valider les modifications</button>
+                    <button type="submit" name="option" value = "validerModif">Valider les modifications</button>
                 </form>';
         }
         else if ($_SESSION['option'] === 'afficher'){
             //$commentaires = getCommentaires($conn,$id);
             $commentaires = getCommentaires($id);
-            echo '<p>'.$description.'</p>';
-            echo '<form method = "POST">
+            echo '<div class = "description" ><p>'.$description.'</p></div>';
+            echo '<form method = "POST" class = "afficher">
                     <button type="submit" name="option" value ="modifier" >Modifier l\'article</button>
                     <button type="submit" name="option" value ="supprimer" >Supprimer</button>
                 </form>';
@@ -97,12 +98,13 @@
                 
             echo '</section>';
         }else if($_SESSION['option'] === 'supprimer'){
-            echo '<p>'.$description.'</p>';
-            echo '<form method = "POST">
+            echo '<div class = "description"><p>'.$description.'</p>';
+            echo '<form method = "POST" class = "delete">
                     <button type="submit" name="option" value ="annuler" >Annuler</button>
                     <button type="submit" name="option" value ="ValiderSuppression" >Supprimer définitivement</button>
-                </form>';
+                </form></div>';
         }
+        echo '</div>';
     } 
 ?>
 
