@@ -7,6 +7,33 @@ function lireHistorique($chemin) : array {
     return [];
 }
 
+function sauvegarderHistorique(string $chemin, array $data): bool {
+    $fp = fopen($chemin, 'c+');
+    if (!$fp) return false;
+    if (flock($fp, LOCK_EX)) {
+        ftruncate($fp, 0);
+        rewind($fp);
+        $ok = fwrite($fp, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)) !== false;
+        fflush($fp);
+        flock($fp, LOCK_UN);
+        fclose($fp);
+        return $ok;
+    }
+    fclose($fp);
+    return false;
+}
+
+/** Vérifie l’unicité de l’email dans le fichier auteurs */
+function emailExiste(string $email, string $fichierUsers): bool {
+    $users = lireHistorique($fichierUsers);
+    foreach ($users as $u) {
+        if (isset($u['email']) && strtolower($u['email']) === strtolower($email)) {
+            return true;
+        }
+    }
+    return false;
+}
+
 function search($searchTerm) {
     // Lire le contenu du fichier JSON
     $jsonData = file_get_contents('../../testbdd.json');
@@ -130,6 +157,30 @@ function ajouterCommentaire($article_id, $texte) {
     }
 
     return false;
+}
+
+/** Ajoute un user dans testbdAuteur.json (sans exiger de session) */
+function ajouterUser(string $pseudo, string $email, string $password, string $fichierUsers = '../../testbdAuteur.json'): bool {
+    $users = lireHistorique($fichierUsers);
+
+    // id simple: max(id)+1
+    $newId = 1;
+    foreach ($users as $u) {
+        if (isset($u['id']) && (int)$u['id'] >= $newId) {
+            $newId = (int)$u['id'] + 1;
+        }
+    }
+
+    $users[] = [
+        'id'          => $newId,
+        'auteur'      => $pseudo,
+        'email'       => $email,
+        'password'    => (string)$password,   // clair comme tu l’as souhaité
+        'nbArticles'  => 0,
+        'dateCreation'=> date('Y-m-d')
+    ];
+
+    return sauvegarderHistorique($fichierUsers, $users);
 }
 
 function checkPasswordByEmail(string $email, string $password): bool {
