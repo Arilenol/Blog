@@ -5,7 +5,7 @@
         "nbArticles": 4,
         "dateCreation": "2021-07-14",
         "email": "alice@cinephile.com",
-        "password":"alice123"
+        "password": "alice123"
     },
     {
         "id": 2,
@@ -13,7 +13,7 @@
         "nbArticles": 2,
         "dateCreation": "2023-03-09",
         "email": "bob@cinephile.com",
-        "password":"bob123"
+        "password": "bob123"
     },
     {
         "id": 3,
@@ -21,7 +21,7 @@
         "nbArticles": 2,
         "dateCreation": "2020-11-26",
         "email": "charlie@cinephile.com",
-        "password":"charlie123"
+        "password": "charlie123"
     },
     {
         "id": 4,
@@ -29,7 +29,7 @@
         "nbArticles": 1,
         "dateCreation": "2019-04-17",
         "email": "david@cinephile.com",
-        "password":"david123"
+        "password": "david123"
     },
     {
         "id": 5,
@@ -37,7 +37,7 @@
         "nbArticles": 1,
         "dateCreation": "2022-08-30",
         "email": "eve@cinephile.com",
-        "password":"eve123"
+        "password": "eve123"
     },
     {
         "id": 6,
@@ -45,7 +45,7 @@
         "nbArticles": 1,
         "dateCreation": "2024-05-21",
         "email": "frank@cinephile.com",
-        "password":"frank123"
+        "password": "frank123"
     },
     {
         "id": 7,
@@ -53,7 +53,7 @@
         "nbArticles": 1,
         "dateCreation": "2023-12-02",
         "email": "grace@cinephile.com",
-        "password":"grace123"
+        "password": "grace123"
     },
     {
         "id": 8,
@@ -61,7 +61,7 @@
         "nbArticles": 1,
         "dateCreation": "2018-09-15",
         "email": "henry@cinephile.com",
-        "password":"henry123"
+        "password": "henry123"
     },
     {
         "id": 9,
@@ -69,7 +69,7 @@
         "nbArticles": 1,
         "dateCreation": "2020-02-11",
         "email": "isabelle@cinephile.com",
-        "password":"isabelle123"
+        "password": "isabelle123"
     },
     {
         "id": 10,
@@ -77,7 +77,15 @@
         "nbArticles": 1,
         "dateCreation": "2025-01-23",
         "email": "jack@cinephile.com",
-        "password":"jack123"
+        "password": "jack123"
+    },
+    {
+        "id": 11,
+        "auteur": "xcvdsv",
+        "email": "romainduvalcifoux@gmail.com",
+        "password": "vfdvds",
+        "nbArticles": 0,
+        "dateCreation": "2025-11-05"
     },    
     {
         "id": 11,

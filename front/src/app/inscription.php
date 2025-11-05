@@ -1,19 +1,68 @@
 <?php
 $page_title = "Inscription";
-$css_file = "../style/connexion.css";
+$css_file   = "../style/connexion.css";
 require_once '../Components/header.php';
+require_once '../lib/fonction.php';
+
+$usersFile = '../../testbdAuteur.json';
+
+// Préremplissage depuis la redirection de connexion
+$email  = isset($_GET['email']) ? htmlspecialchars($_GET['email']) : '';
+
+// Gestion POST
+$message = '';
+$pseudo  = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['inscriptionFinale'])) {
+    // Récupération des champs
+    $email  = trim($_POST['email'] ?? '');
+    $pseudo = trim($_POST['pseudo'] ?? '');
+    $pwd    = (string)($_POST['password'] ?? '');
+
+    // Validations simples
+    if ($email === '' || $pseudo === '' || $pwd === '') {
+        $message = "Tous les champs sont obligatoires.";
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $message = "Adresse e-mail invalide.";
+    } elseif (emailExiste($email, $usersFile)) {
+        $message = "Cette adresse e-mail est déjà utilisée.";
+    } else {
+        if (ajouterUser($pseudo, $email, $pwd, $usersFile)) {
+            // Connexion directe après inscription
+            $_SESSION['username'] = $pseudo;
+            header("Location: index.php");
+            exit;
+        } else {
+            $message = "Erreur lors de la création du compte. Réessaie.";
+        }
+    }
+}
 ?>
+
 <fieldset>
     <h1>Page d'inscription</h1>
-    <form action="register_process.php" method="POST">
-        <p>Nom d'utilisateur :</p>
-        <input type="text" id="username" name="username" required>
+
+    <!-- Poste sur cette même page pour exécuter le code ci-dessus -->
+    <form action="" method="POST">
+        <p>Adresse e-mail :</p>
+        <input type="email" id="email" name="email"
+               placeholder="Saisissez votre adresse e-mail"
+               value="<?= htmlspecialchars($email) ?>" required>
         <br>
-        <p for="password">Mot de passe :</p>
+
+        <p>Pseudo :</p>
+        <input type="text" id="pseudo" name="pseudo"
+               value="<?= htmlspecialchars($pseudo) ?>" required>
+        <br>
+
+        <p>Mot de passe :</p>
         <input type="password" id="password" name="password" required>
         <br>
-        <input type="submit" value="S'inscrire" name="register">
+
+        <input type="submit" value="Créer compte" name="inscriptionFinale">
+
+        <?php if (!empty($message)): ?>
+            <p style="color:red;"><?= htmlspecialchars($message) ?></p>
+        <?php endif; ?>
     </form>
 </fieldset>
 </body>
-</html>

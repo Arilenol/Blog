@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['checkAccount'])) {
     if (in_array($username, $listemails)) {
         $compte = true;
     } else {
-        header("Location: inscription.php");
+        header("Location: inscription.php?email=" . urlencode($username));
         exit;
     }
 }
