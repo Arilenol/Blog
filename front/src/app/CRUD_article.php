@@ -5,16 +5,13 @@
     require_once '../lib/fonction.php';
     ?>
 <?php
-/* à mettre pour vérifier que la personne est bien l'administrateur
-    if($_SESSION['username'] != 'admin'){
-        header("Location: index.php");
-    }
-*/
+    require_once 'CRUD_verif.php';
 
     if (!empty($_GET['retour'])){
         unset($_SESSION['option']);
         header("Location: CRUD_accueil.php");
     }
+    
     if(!empty($_POST['option'])){
         if ($_POST['option'] === 'modifier'){
             $_SESSION['option'] = 'modifier';
@@ -40,6 +37,7 @@
         }
     }
     
+    
     echo '<form method = "GET" >';
     echo '<button type = "submit" name = "retour" value = "retour"><< Retour</button>';
     echo '</form>';
@@ -49,6 +47,11 @@
     if ($id===-1){
         echo '<div class= "error">Un problème est survenu</div>';
     } else{
+        if (isset($_POST['supprimerCom'])){
+            unset($_SESSION['option']);
+            header("Location: CRUD_confirmation_suppression_com.php?id={$_POST["supprimerCom"]}&idArticle={$id}");
+            //deleteCom($conn,$_POST['supprimerCom']);
+        }
         $article = getArticle($id);
         if ($article === null) {
             echo '<div class= "error">Article non trouvé</div>';
@@ -69,11 +72,27 @@
                 </form>';
         }
         else if ($_SESSION['option'] === 'afficher'){
+            //$commentaires = getCommentaires($conn,$id);
+            $commentaires = getCommentaires($id);
             echo '<p>'.$description.'</p>';
             echo '<form method = "POST">
                     <button type="submit" name="option" value ="modifier" >Modifier l\'article</button>
                     <button type="submit" name="option" value ="supprimer" >Supprimer</button>
                 </form>';
+            echo '<section class = "comments">';
+            echo '<h1> Commentaires </h1>';
+            echo '<button onclick=window.location.href="ajouterCommentaire.php?idArticle='. $id .'">Ajouter un commentaire</button>';
+            foreach ($commentaires as $com){
+                echo '<div class = comment>';
+                echo '<span class="author">' . $com['auteur'] .' : ' . '</span>';
+                echo '<span class="text">' . $com['commentaire'] . ' '. '</span>';
+                echo '<span class="date">' . $com['date'] . '</span><br>';
+                echo '<form method = "POST">';
+                echo '<button type = "submit" name = "supprimerCom" value = "'.$com['id'].'">Supprimer</button>';
+                echo '</form></div>';
+            }
+                
+            echo '</section>';
         }else if($_SESSION['option'] === 'supprimer'){
             echo '<p>'.$description.'</p>';
             echo '<form method = "POST">

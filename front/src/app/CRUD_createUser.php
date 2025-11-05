@@ -6,11 +6,7 @@
     require_once '../lib/fonction.php';
     ?>
 <?php
-/* à mettre pour vérifier que la personne est bien l'administrateur
-    if($_SESSION['username'] != 'admin'){
-        header("Location: index.php");
-    }
-*/
+require_once 'CRUD_verif.php';
 
 if (!empty($_POST)){
     $auteur = htmlspecialchars($_POST['auteur']);
