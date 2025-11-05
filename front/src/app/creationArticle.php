@@ -2,6 +2,12 @@
 $page_title = "Création d'article";
 $css_file = "../style/creationArticle.css";
 require_once '..\Components\header.php';
+
+if (!isset($_SESSION['username'])){
+  header("Location: connexion.php");
+  exit;
+}
+
 ?>
 
     <form class="createArticle" action="#" method="POST">
