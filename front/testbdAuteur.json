@@ -86,5 +86,13 @@
         "password": "vfdvds",
         "nbArticles": 0,
         "dateCreation": "2025-11-05"
+    },    
+    {
+        "id": 11,
+        "auteur": "Tom",
+        "nbArticles": 2,
+        "dateCreation": "2025-01-23",
+        "email": "tom@cinephile.com",
+        "password":"Tom123"
     }
 ]

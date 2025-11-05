@@ -9,42 +9,57 @@ $commentaire = lireHistorique('../../testcommentaires.json');
 
 
 $id = isset($_GET['id']) ? (int) $_GET['id'] : -1;
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-if (isset($_GET['delete'])) {
-    $id = (int) $_GET['delete'];
-
-    // Si l'utilisateur n'a pas encore confirmé
-    if (!isset($_POST['confirm'])) {
-        echo '<div class="delete">';
-        echo '<p>Êtes-vous sûr de vouloir supprimer cet article ?</p>';
-        echo '<form method="post" action="article.php?delete=' . $id . '">';
-        echo '<button type="submit" name="confirm" value="yes">Oui, supprimer</button> ';
-        echo '<button type="submit" name="confirm" value="no">Non, revenir à l\'accueil</button>';
-        echo '</form>';
-        echo '</div>';
-        exit;
+    // Déterminer le type d'élément (article ou commentaire)
+    if (isset($_POST['deleteArt'])){
+        $type = 'article';
+    } elseif (isset($_POST['deleteCom'])) {
+        $type = 'commentaire';
+    } else {
+        $type = null;
     }
 
-    // Si l'utilisateur a confirmé
-    if ($_POST['confirm'] === 'yes') {
-        echo '<div class="confirm">';
-        if (supprimerArticle($id, '../../testbdd.json')) {
-            echo '<p>Article supprimé avec succès !</p>';
-        } else {
-            echo '<p>Erreur : article introuvable ou suppression échouée.</p>';
+    if ($type !== null) {
+        $id = (int) ($_POST['deleteArt'] ?? $_POST['deleteCom']);
+        $fichier = $type === 'article' ? '../../testbdd.json' : '../../testcommentaires.json';
+        $messageType = $type === 'article' ? 'cet article' : 'ce commentaire';
+        $messageSuccess = ucfirst($type) . ' supprimé avec succès !';
+        $messageErreur = 'Erreur : ' . $type . ' introuvable ou suppression échouée.';
+
+        // Étape 1 : Demande de confirmation
+        if (!isset($_POST['confirm'])) {
+            echo '<div class="delete">';
+            echo '<p>Êtes-vous sûr de vouloir supprimer ' . $messageType . ' ?</p>';
+            echo '<form method="post" action="article.php">';
+            echo '<input type="hidden" name="delete' . ucfirst(substr($type, 0, 3)) . '" value="' . htmlspecialchars($id) . '">';
+            echo '<button type="submit" name="confirm" value="yes">Oui, supprimer</button> ';
+            echo '<button type="submit" name="confirm" value="no">Non, revenir à l\'accueil</button>';
+            echo '</form>';
+            echo '</div>';
+            exit;
         }
-        echo '<a href="index.php">Retour à l\'accueil</a>';
-        echo '</div>';
-        exit;
-    }
 
-    // Si l'utilisateur a refusé
-    if ($_POST['confirm'] === 'no') {
-        header('Location: index.php');
-        exit;
+        // Étape 2 : Confirmation
+        if ($_POST['confirm'] === 'yes') {
+            echo '<div class="confirm">';
+            if (supprimerArticle($id, $fichier)) {
+                echo '<p>' . $messageSuccess . '</p>';
+            } else {
+                echo '<p style="color:red;">' . $messageErreur . '</p>';
+            }
+            echo '<a href="index.php">Retour à l\'accueil</a>';
+            echo '</div>';
+            exit;
+        }
+
+        // Étape 3 : Refus
+        if ($_POST['confirm'] === 'no') {
+            header('Location: index.php');
+            exit;
+        }
     }
 }
-
 
 
 if ($id===-1){
@@ -74,13 +89,19 @@ if ($id===-1){
                 echo '<span class="author">' . $com['auteur'] .' : ' . '</span>';
                 echo '<span class="text">' . $com['commentaire'] . ' '. '</span>';
                 echo '<span class="date">' . $com['date'] . '</span>';
+                if (isset($_SESSION['username']) && ($_SESSION['username'] === $com['email'])) {
+                    echo '
+                    <form method="POST" action="article.php" onsubmit="event.stopPropagation();">
+                    <input type="hidden" name="deleteCom" value="' . htmlspecialchars($com['id']) . '">
+                    <button type="submit">Supprimer ce commentaire</button>
+                    </form>
+                    ';
+                }
                 echo '</div>';
             }
         }
     echo '</section>';
 }
-
-
 
 ?>
 

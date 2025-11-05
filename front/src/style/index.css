@@ -31,6 +31,11 @@ article {
     cursor: pointer;
 }
 
+form {
+    display: flex;
+    flex-direction: row-reverse;
+}
+
 article button {
     padding: 12px 20px;
     border-radius: 50px;
@@ -40,7 +45,6 @@ article button {
     font-size: 16px;
     cursor: pointer;
     transition: all 0.3s ease;
-    align-self: flex-end; /* colle le bouton à droite */
 }
 
 .pagination a {
@@ -68,12 +72,14 @@ article button {
     text-decoration: underline;
 }
 
-.createArticle{
+.optArticle{
     display: flex;
     justify-content: flex-end; 
 }
 
-.createArticle button {
+.optArticle button {
+    margin: 15px;
+    font-size: large;
     color: aliceblue;
     font-weight: bold;
     align-items: center;
@@ -89,6 +95,28 @@ article button {
 
 }
 
-.createArticle button:hover {
+.optArticle button:hover {
     background-color: blue;
+}
+
+select {
+  background-color: rgba(255,255,255,0.06);
+  color: #f2f2f2;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+select:focus {
+    outline: none;
+}
+
+select:hover:not(:disabled) {
+    box-shadow: 0 4px 20px #1d51a3;
+}
+
+select option {
+  color: #222;
+  background: #fff;
 }

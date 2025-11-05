@@ -1,33 +1,5 @@
 [
     {
-        "id": "1762342624111",
-        "article_id": 1,
-        "auteur": "alice@cinephile.com",
-        "commentaire": "sc dsdczec",
-        "date": "2025-11-05"
-    },
-    {
-        "id": "1762250136363",
-        "article_id": 2,
-        "auteur": "charlie",
-        "commentaire": "ouifi",
-        "date": "2025-11-04"
-    },
-    {
-        "id": "1762250103178",
-        "article_id": 1,
-        "auteur": "charlie",
-        "commentaire": "J'aime bien le sexe",
-        "date": "2025-11-04"
-    },
-    {
-        "id": "1762250070736",
-        "article_id": 1,
-        "auteur": "charlie",
-        "commentaire": "blabla",
-        "date": "2025-11-04"
-    },
-    {
         "id": 1,
         "article_id": 1,
         "auteur": "Tom",
@@ -56,7 +28,10 @@
         "date": "2025-11-03"
     },
     {
+=======
+>>>>>>> front/testcommentaires.json
         "id": 1,
+        "email": "tom@cinephile.com",
         "article_id": 1,
         "auteur": "Tom",
         "commentaire": "Un film incroyable avec une intrigue complexe et des effets visuels époustouflants.",
@@ -64,6 +39,7 @@
     },
     {
         "id": 2,
+        "email": "lily@cinephile.com",
         "article_id": 2,
         "auteur": "Lily",
         "commentaire": "J'adore cette série ! Les enfants et l'ambiance des années 80 sont super bien rendus.",
@@ -71,6 +47,7 @@
     },
     {
         "id": 3,
+        "email": "marc@cinephile.com",
         "article_id": 3,
         "auteur": "Marc",
         "commentaire": "Un classique de la fantasy, le début d'une saga légendaire.",
@@ -78,6 +55,7 @@
     },
     {
         "id": 4,
+        "email": "sophie@cinephile.com",
         "article_id": 4,
         "auteur": "Sophie",
         "commentaire": "Breaking Bad est juste exceptionnel, chaque épisode est intense et captivant.",
@@ -85,6 +63,7 @@
     },
     {
         "id": 5,
+        "email": "alex@cinephile.com",
         "article_id": 5,
         "auteur": "Alex",
         "commentaire": "L'univers de Pandora est magnifique et l'histoire est prenante.",
@@ -92,6 +71,7 @@
     },
     {
         "id": 6,
+        "email": "emma@cinephile.com",
         "article_id": 6,
         "auteur": "Emma",
         "commentaire": "Une série épique, parfaite pour les amateurs de complots et de batailles médiévales.",
@@ -99,6 +79,7 @@
     },
     {
         "id": 7,
+        "email": "nico@cinephile.com",
         "article_id": 7,
         "auteur": "Nico",
         "commentaire": "Interstellar mélange émotions et science de manière impressionnante.",
@@ -106,6 +87,7 @@
     },
     {
         "id": 8,
+        "email": "clara@cinephile.com",
         "article_id": 8,
         "auteur": "Clara",
         "commentaire": "The Mandalorian est génial, j'adore le personnage de l'enfant !",
@@ -113,6 +95,7 @@
     },
     {
         "id": 9,
+        "email": "victor@cinephile.com",
         "article_id": 9,
         "auteur": "Victor",
         "commentaire": "Parasite est un chef-d'œuvre, chaque scène est parfaite et la tension est palpable.",
@@ -120,6 +103,7 @@
     },
     {
         "id": 10,
+        "email": "maya@cinephile.com",
         "article_id": 10,
         "auteur": "Maya",
         "commentaire": "The Witcher est vraiment captivant, Geralt est un personnage fascinant.",
@@ -127,6 +111,7 @@
     },
     {
         "id": 11,
+        "email": "paul@cinephile.com",
         "article_id": 11,
         "auteur": "Paul",
         "commentaire": "Joker est intense et bouleversant, un vrai rôle magistral.",
@@ -134,6 +119,7 @@
     },
     {
         "id": 12,
+        "email": "alice@cinephile.com",
         "article_id": 12,
         "auteur": "Alice",
         "commentaire": "Westworld est fascinant, les androïdes et les complots sont très bien construits.",
@@ -141,6 +127,7 @@
     },
     {
         "id": 13,
+        "email": "hugo@cinephile.com",
         "article_id": 13,
         "auteur": "Hugo",
         "commentaire": "Titanic est toujours émouvant, une belle histoire d'amour tragique.",
@@ -148,6 +135,7 @@
     },
     {
         "id": 14,
+        "email": "laura@cinephile.com",
         "article_id": 14,
         "auteur": "Laura",
         "commentaire": "The Crown est très réaliste, j'apprends beaucoup sur la vie de la reine.",
@@ -155,6 +143,7 @@
     },
     {
         "id": 15,
+        "email": "max@cinephile.com",
         "article_id": 15,
         "auteur": "Max",
         "commentaire": "Avengers : Endgame est épique, une conclusion parfaite pour les fans des super-héros.",
