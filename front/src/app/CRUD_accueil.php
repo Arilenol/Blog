@@ -43,25 +43,40 @@
 ?>
 
 <h1>Cinéphilement Vôtre / espace administrateur</h1>
-<div class="optArticle">
-    <button  link onclick=window.location.href='creationArticle.php';> Créer Article</button>
-</div>
-<div class="createUser">
-    <button  link onclick=window.location.href='CRUD_createUser.php';> Créer un utilisateur</button>
+<div class = "opt">
+    <div class ="gauche">
+        <form method = "GET">
+            
+            <button type="submit" name="type" value="article">Article</button>
+            <button type="submit" name="type" value="utilisateur">Utilisateur</button>
+        </form>
+
+        <form method = "GET">
+            <input type="hidden" name="type" value="<?= htmlspecialchars($_SESSION['nomChoix']) ?>">
+            <?php
+                echo '<input type="search" name ="recherche" placeholder="Rechercher un '.$_SESSION['nomChoix'].'">';
+            ?>
+        </form>
+    </div>
+    <div class ="droite">
+        <select>
+            <option> Appliquer un filtre </option>
+            <?php
+            $categories = lireHistorique('../../categorie.json');
+            foreach ($categories as $cat){
+                echo '<option> '.$cat['nom'].' ';
+                echo '</option>';
+            }
+            ?>
+        </select>
+        <section>
+            <button  link onclick=window.location.href='creationArticle.php';> Créer Article</button>
+            <button  link onclick=window.location.href='CRUD_createUser.php';> Créer un utilisateur</button>
+            <button onclick = "window.location.href='CRUD_categorie.php'">Gérer les catégories</button>
+        </section>
+    </div>
 </div>
 
-<button class = "catButton" onclick = "window.location.href='CRUD_categorie.php'">Gérer les catégories</button>
-<form method = "GET">
-    
-    <button type="submit" name="type" value="article">Article</button>
-    <button type="submit" name="type" value="utilisateur">Utilisateur</button>
-</form>
-<form method = "GET">
-    <input type="hidden" name="type" value="<?= htmlspecialchars($_SESSION['nomChoix']) ?>">
-    <?php
-        echo '<input type="search" name ="recherche" placeholder="Rechercher un '.$_SESSION['nomChoix'].'">';
-    ?>
-</form>
 
 <?php
     if (!empty($_GET['recherche'])){
