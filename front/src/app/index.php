@@ -6,8 +6,18 @@ require_once '../lib/fonction.php';
 
 // Nombre d’articles par page
 $articles_per_page = 6;
-
 $articles = lireHistorique('../../testbdd.json');
+if (isset($_GET['categorie'])){
+    $categorie = $_GET['categorie'] ;
+    foreach ($articles as $article) {
+        if (strtolower($article['type']) === strtolower($categorie)){
+            $resultat[] = $article;
+        }
+    }
+    $articles = $resultat;
+}
+
+
 
 // ---------- PAGINATION ----------
 $total_articles = count($articles);
@@ -37,7 +47,7 @@ $categories = lireHistorique('../../categorie.json');
             <option> Appliquer un filtre </option>
             <?php
             foreach ($categories as $cat){
-                echo '<option> '.$cat.' ';
+                echo '<option> '.$cat['nom'].' ';
                 echo '</option>';
             }
             ?>

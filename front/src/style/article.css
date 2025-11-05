@@ -29,6 +29,35 @@ h2 {
     text-align: center;
 }
 
+.container {
+    max-width: 800px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-self: center;
+}
+
+.categories {
+    margin: auto;
+}
+
+.categorie {
+  display: inline-block;
+  background: #f0f4ff;
+  color: #2b4acb;
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  margin: 0 15px 15px 5px;
+}
+
+/* Effet hover doux */
+.categorie:hover {
+  background: #2b4acb;
+  color: white;
+  cursor: pointer;
+}
+
 /* Texte de description */
 .description p {
     font-size: 1.05rem;
