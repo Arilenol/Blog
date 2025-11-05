@@ -1,9 +1,14 @@
 <?php
+
 $page_title = "Commentaire";
 $css_file = "../style/ajouterCommentaire.css";
 require_once '../Components/header.php';
 require_once '../lib/fonction.php';
 
+if (!isset($_SESSION['username'])){
+  header("Location: connexion.php");
+  exit;
+}
 
 $id = isset($_GET['idArticle']) ? (int) $_GET['idArticle'] : -1;
 
@@ -15,7 +20,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['content'])) {
             header("Location: article.php?id=$id");
             exit;
         } else {
-            $message = "Veuillez vous connecter d'abord.";
+            $message = "Vous etes pas connecté";
+            exit;
         }
     } else {
         $message = "Veuillez saisir un commentaire avant de publier.";

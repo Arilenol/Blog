@@ -1,4 +1,9 @@
 <?php
+
+define('BDARTICLE', '../../testbdd.json');
+define('BDAUTEUR', '../../testbdAuteur.json');
+define('BDCOMMENTAIRES', '../../testCommentaires.json');
+
 function lireHistorique($chemin) : array {
     if (file_exists($chemin)) {
         $contenu = file_get_contents($chemin);
@@ -36,7 +41,7 @@ function emailExiste(string $email, string $fichierUsers): bool {
 
 function search($searchTerm) {
     // Lire le contenu du fichier JSON
-    $jsonData = file_get_contents('../../testbdd.json');
+    $jsonData = file_get_contents(BDARTICLE);
     $articles = json_decode($jsonData, true); // true = tableau associatif
 
     $searchTerm = strtolower($searchTerm); // insensible à la casse
@@ -59,7 +64,7 @@ function search($searchTerm) {
 
 function searchUser($searchTerm) {
     // Lire le contenu du fichier JSON des auteurs
-    $jsonData = file_get_contents('../../testbdAuteur.json');
+    $jsonData = file_get_contents(BDAUTEUR);
     $authors = json_decode($jsonData, true);
 
     $searchTerm = strtolower($searchTerm); // insensible à la casse
@@ -80,7 +85,7 @@ function searchUser($searchTerm) {
 
 function getArticle($id) {
     // Lire le contenu du fichier JSON
-    $jsonData = file_get_contents('../../testbdd.json');
+    $jsonData = file_get_contents(BDARTICLE);
     $articles = json_decode($jsonData, true); // true = tableau associatif
 
     // Parcourir les articles pour trouver celui avec l'id demandé
@@ -95,7 +100,7 @@ function getArticle($id) {
 
 function getUser($id) {
     // Charger le fichier JSON (chemin à adapter selon ton arborescence)
-    $jsonData = file_get_contents('../../testbdAuteur.json');
+    $jsonData = file_get_contents(BDAUTEUR);
     $users = json_decode($jsonData, true);
 
     // Parcourir les utilisateurs pour trouver celui qui correspond à l'id
@@ -114,10 +119,10 @@ function getUser($id) {
 function ajouterCommentaire($article_id, $texte) {
     // Vérifier que l'utilisateur est connecté
     if (!isset($_SESSION['username'])) {
-        return false; // ou throw new Exception("Utilisateur non connecté");
+        return false;
     }
 
-    $fichier = '../../testcommentaires.json';
+    $fichier = 'BDCOMMENTAIRES';
 
     // Si le fichier n'existe pas, le créer
     if (!file_exists($fichier)) {
@@ -129,10 +134,12 @@ function ajouterCommentaire($article_id, $texte) {
     if (!is_array($data)) {
         $data = [];
     }
+    
 
     // Créer le nouveau commentaire
     $nouveau = [
-        "id" => time() . rand(100, 999),  // id unique simple
+        "id" => getNewIdForCom(),
+        "email" =>$_SESSION['username'],
         "article_id" => (int)$article_id,
         "auteur" => $_SESSION['username'],
         "commentaire" => trim($texte),
@@ -140,7 +147,7 @@ function ajouterCommentaire($article_id, $texte) {
     ];
 
     // Ajouter le commentaire en début ou en fin selon préférence
-    array_unshift($data, $nouveau); 
+    array_unshift($data, $nouveau);
 
     // Sauvegarder avec verrouillage
     $fp = fopen($fichier, 'c+');
@@ -160,7 +167,7 @@ function ajouterCommentaire($article_id, $texte) {
 }
 
 /** Ajoute un user dans testbdAuteur.json (sans exiger de session) */
-function ajouterUser(string $pseudo, string $email, string $password, string $fichierUsers = '../../testbdAuteur.json'): bool {
+function ajouterUser(string $pseudo, string $email, string $password, string $fichierUsers = BDAUTEUR): bool {
     $users = lireHistorique($fichierUsers);
 
     // id simple: max(id)+1
@@ -185,7 +192,7 @@ function ajouterUser(string $pseudo, string $email, string $password, string $fi
 
 function checkPasswordByEmail(string $email, string $password): bool {
 
-    $userList = lireHistorique('../../testbdAuteur.json');
+    $userList = lireHistorique(BDAUTEUR);
 
 
     foreach ($userList as $value) {
@@ -232,7 +239,7 @@ function supprimerArticle($id, $fichierJSON) {
 
 function getCommentaires($idArticle) {
     // Chemin vers ton fichier JSON (à adapter selon ton projet)
-    $jsonData = file_get_contents('../../testCommentaires.json');
+    $jsonData = file_get_contents(BDCOMMENTAIRES);
     $commentaires = json_decode($jsonData, true);
 
     $results = [];
@@ -252,5 +259,46 @@ function getCommentaires($idArticle) {
 
     return $results;
 }
+
+function getNewIdForCom() {
+    $data = lireHistorique('BDCOMMENTAIRES');
+
+    if (empty($data)) {
+        return 1; // Premier commentaire
+    }
+
+    $lastCom = end($data);
+
+    // Retourne l'ID suivant
+    return $lastCom['id'] + 1;
+}
+
+
+// function getUserIdFromSession() {
+//     // Vérifie que la session est active
+//     if (session_status() === PHP_SESSION_NONE) {
+//         session_start();
+//     }
+
+//     // Vérifie qu'un utilisateur est connecté
+//     if (!isset($_SESSION['username'])) {
+//         return null;
+//     }
+
+//     $username = $_SESSION['username'];
+
+//     $data = lireHistorique(BDAUTEUR);
+
+//     // Parcourt les utilisateurs
+//     foreach ($data as $user) {
+//         if (strcmp((string)$user['email'],(string)$username) === 0) {
+//             return (int)$user['id'];
+//         }
+//     }
+
+//     // Si non trouvé
+//     return null;
+// }
+
 
 ?>

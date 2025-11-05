@@ -30,6 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['checkAccount'])) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['loginFinal'])){
     $password = $_POST['password'];
     $username = $_POST['username'];
+    var_dump($password);
     if (checkPasswordByEmail($username, $password)){
         $_SESSION['username'] = $username;
         header("Location: index.php");
