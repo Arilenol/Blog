@@ -8,10 +8,12 @@ require_once '../lib/fonction.php';
 $articles_per_page = 6;
 
 //on charge les types
-$articles = lireHistorique('../../testbdd.json');
+$articles = readHistory('../../testbdd.json');
 if (isset($_GET['type'])){
     $type = $_GET['type'] ;
-    foreach ($articles as $article) {
+
+
+foreach ($articles as $article) {
         if (strtolower($article['type']) === strtolower($type)){
             $resultat[] = $article;
         }
@@ -38,7 +40,7 @@ $start = ($current_page - 1) * $articles_per_page;
 
 // Découpage des articles pour cette page
 $articles_to_show = array_slice($articles, $start, $articles_per_page);
-$categories = lireHistorique('../../categorie.json');
+$categories = readHistory('../../categorie.json');
 ?>
 
     <h1>Bienvenue sur Cinéphilement Vôtre</h1>

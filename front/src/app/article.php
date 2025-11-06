@@ -5,8 +5,8 @@ $css_file = "../style/article.css";
 require_once '../Components/header.php';
 require_once '../lib/categories.php';
 require_once '../lib/article.php';
-$articles = lireHistorique('../../testbdd.json');
-$commentaire = lireHistorique('../../testcommentaires.json');
+$articles = readHistory('../../testbdd.json');
+$commentaire = readHistory('../../testcommentaires.json');
 
 
 $id = isset($_GET['id']) ? (int) $_GET['id'] : -1;

@@ -16,7 +16,7 @@ define('BDAUTEUR', '../../testbdAuteur.json');
  */
 function emailExists(string $email, string $fichierUsers = BDAUTEUR): bool {
     // Charger le fichier JSON 
-    $users = lireHistorique($fichierUsers);
+    $users = readHistory($fichierUsers);
     foreach ($users as $u) {
         if (isset($u['email']) && strtolower($u['email']) === strtolower($email)) {
             return true;
@@ -38,7 +38,7 @@ function emailExists(string $email, string $fichierUsers = BDAUTEUR): bool {
  */
 function searchUser(string $searchTerm) : array {
     // Charger le fichier JSON 
-    $authors = lireHistorique(BDAUTEUR);
+    $authors = readHistory(BDAUTEUR);
 
     // insensible à la casse
     $searchTerm = strtolower($searchTerm); 
@@ -72,7 +72,7 @@ function searchUser(string $searchTerm) : array {
  */
 function getUser(int $id) : ?array{
     // Charger le fichier JSON 
-    $authors = lireHistorique(BDAUTEUR);
+    $authors = readHistory(BDAUTEUR);
 
     // Parcourir les utilisateurs pour trouver celui qui correspond à l'id
     foreach ($users as $user) {
@@ -105,7 +105,7 @@ function getUser(int $id) : ?array{
  */
 function ajouterUser(string $pseudo, string $email, string $password, string $fichierUsers = BDAUTEUR): bool {
     // Charger le fichier JSON 
-    $users = lireHistorique($fichierUsers);
+    $users = readHistory($fichierUsers);
 
     // Vérifier que l'utilisateur est connecté
     if (!isset($_SESSION['username'])) {
@@ -144,7 +144,7 @@ function ajouterUser(string $pseudo, string $email, string $password, string $fi
  */
 function checkPasswordByEmail(string $email, string $password): bool {
     // Charger le fichier JSON 
-    $userList = lireHistorique(BDAUTEUR);
+    $userList = readHistory(BDAUTEUR);
 
     foreach ($userList as $value) {
         if ($value['email'] === (string) $email && $value['password'] === (string) $password){
@@ -168,7 +168,7 @@ function checkPasswordByEmail(string $email, string $password): bool {
  */
 function getPseudo(string $mail): string {
     // Charger le fichier JSON 
-    $data = lireHistorique(BDAUTEUR);
+    $data = readHistory(BDAUTEUR);
     $pseudo ='';
     foreach ($data as $auteur) {
         if ($mail === $auteur['email']){
@@ -191,7 +191,7 @@ function getPseudo(string $mail): string {
  */
 function isAdmin(string $username) : bool {
     // Charger le fichier JSON 
-    $users = lireHistorique(BDAUTEUR);
+    $users = readHistory(BDAUTEUR);
 
     foreach ($users as $user) {
         if ($user['email'] === $username && $user['admin'] === 1){

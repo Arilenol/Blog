@@ -17,8 +17,10 @@ require_once __DIR__.'/../lib/commentaire.php';
     <?php 
  
     $prefix = '';
+    $admin = false;
     if (isset($_GET['file']) && $_GET['file'] === 'CRUD') {
         $prefix = '../';
+        $admin = true;
     }
     ?>
     <link rel="stylesheet" href="<?= $prefix ?>../style/global.css">
@@ -42,7 +44,11 @@ require_once __DIR__.'/../lib/commentaire.php';
         </section>
         
         <section class="auth">
-            <input type="search" placeholder="Rechercher un article...">
+            <?php
+            if(!$admin){
+                echo '<input type="search" placeholder="Rechercher un article...">';
+            }
+            ?>
 
             <?php if (isset($_SESSION['username'])):?>
                  <a href="compte.php"><?= htmlspecialchars(getPseudo($_SESSION['username'])) ?></a>

@@ -30,7 +30,7 @@ article {
     cursor: pointer;
 }
 
-article button {
+article button:nth-child(2n+1) {
     padding: 12px 20px;
     border-radius: 50px;
     border: none;
@@ -40,6 +40,27 @@ article button {
     cursor: pointer;
     transition: all 0.3s ease;
 }
+
+article button:nth-child(2n){
+    padding: 12px 20px;
+    border-radius: 50px;
+    border: none;
+    color: #cccccc;
+    background-color: #1100ff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+article button:nth-child(2n):hover{
+    background-color: #006eff;
+    transform: scale(1.05);
+}
+
+article button:nth-child(2n+1):hover{
+    background-color: #c0392b;
+    transform: scale(1.05);
+}
+
 
 .opt{
     display: flex;

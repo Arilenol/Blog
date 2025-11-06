@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['inscriptionFinale']))
     } elseif (emailExists($email, $usersFile)) {
         $message = "Cette adresse e-mail est déjà utilisée.";
     } else {
-        if (ajouterUser($pseudo, $email, $pwd, $usersFile)) {
+        if (addUser($pseudo, $email, $pwd, $usersFile)) {
             // Connexion directe après inscription
             $_SESSION['username'] = $pseudo;
             header("Location: index.php");

@@ -6,6 +6,9 @@
     ?>
 <?php
 require_once 'CRUD_verif.php';
+verif_admin();
+
+
 if (!empty($_GET['retour'])){
     unset($_SESSION['option']);
     header("Location: CRUD_accueil.php?file=CRUD");
@@ -21,12 +24,13 @@ if(!isset($_SESSION['option'])){
         } elseif ($_POST['option'] === 'validerModif'){
             $nouvAuteur = htmlspecialchars($_POST['Auteur']);
             $nouvEmail = htmlspecialchars($_POST['email']);
+            $nouvPassword = htmlspecialchars($_POST['password']);
             $nouvDate = htmlspecialchars($_POST['date']);
             $format = 'Y-m-d';
             //vérification du format de la date
             $d = DateTime::createFromFormat($format, $nouvDate);
             if ($d && $d->format($format) === $nouvDate) {
-                //modifUser($conn,$nouvAuteur,$nouvEmail,$nouvDate,$id); pour modifier dans la base de données
+                //modifUser($conn,$nouvAuteur,$nouvEmail,$nouvPassword,$nouvDate,$id); pour modifier dans la base de données
                 $_SESSION['option'] = 'afficher';
             } else {
                 echo '<div class= "error">Format de date invalide. Utilisez AAAA-MM-JJ.</div>';
@@ -37,7 +41,7 @@ if(!isset($_SESSION['option'])){
         }elseif ($_POST['option'] === 'annuler'){
             $_SESSION['option'] = 'afficher';
         }elseif ($_POST['option'] === 'validerSuppression'){
-            //DeleteUser($conn,$id); pour supprimer dans la base de données
+            //deleteUser($conn,$id); pour supprimer dans la base de données
             unset($_SESSION['option']);
             header("Location: CRUD_accueil.php?file=CRUD");
             exit;
@@ -64,11 +68,13 @@ if($id === -1){
         $auteur = $user['auteur'];
         $nbArticles = $user['nbArticles'];
         $email = $user['email'];
+        $password = $user['password'];
         $date = $user['dateCreation'];
     }
     if($_SESSION['option'] === 'afficher'){
         echo '<h1 name = "Auteur" >Profil de l\'auteur : '.$auteur.'</h1><br>';
         echo '<h3 name = "email" >adresse email : '.$email.'</h3><br>';
+        echo '<h3 name = "password">mot de passe : '.$password.'</h3><br>';
         echo '<h3 name = "date" >date de création : '.$date.'</h3>';
         echo '<h3 name = "nbArticles">'.$nbArticles.' articles écrits</h3><br>';
         echo '<form method = "POST" >';
@@ -78,6 +84,7 @@ if($id === -1){
         echo '<form method = "POST" >';
         echo '<textarea name = "Auteur" >'.$auteur.'</textarea><br>';
         echo '<textarea name = "email" >'.$email.'</textarea><br>';
+        echo '<textarea name = "password">'.$password.'</textarea><br>';
         echo '<textarea name = "date" >'.$date.'</textarea><br>';
         echo '<h3 name = "nbArticles">'.$nbArticles.' articles écrits</h3><br>';
         
@@ -87,6 +94,7 @@ if($id === -1){
     }else if ($_SESSION['option'] === 'supprimer'){
         echo '<h1 name = "Auteur" >Profil de l\'auteur : '.$auteur.'</h1><br>';
         echo '<h3 name = "email" >adresse email : '.$email.'</h3><br>';
+        echo '<h3 name = "password">mot de passe : '.$password.'</h3><br>';
         echo '<h3 name = "date" >date de création : '.$date.'</h3>';
         echo '<h3 name = "nbArticles">'.$nbArticles.' articles écrits</h3><br>';
         echo '<form method = "POST" >';
