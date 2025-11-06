@@ -1,8 +1,8 @@
 <?php
     $page_title = "CRUD_categorie";
-    $css_file = "../style/CRUD_categorie.css";
-    require_once '../Components/header.php';
-    require_once '../lib/fonction.php';
+    $css_file = "../../style/CRUD_categorie.css";
+    require_once '../../Components/header.php';
+    require_once '../../lib/fonction.php';
 
     require_once 'CRUD_verif.php';
 

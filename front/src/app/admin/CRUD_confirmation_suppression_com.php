@@ -1,8 +1,8 @@
 <?php
     $page_title = "CRUD_confirmation_suppression_com";
-    $css_file = "../style/article.css";
-    require_once '../Components/header.php';
-    require_once '../lib/fonction.php';
+    $css_file = "../../style/article.css";
+    require_once '../../Components/header.php';
+    require_once '../../lib/fonction.php';
     ?>
 <?php
     require_once 'CRUD_verif.php';

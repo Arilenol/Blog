@@ -1,9 +1,9 @@
 
 <?php
     $page_title = "CRUD_createUser";
-    $css_file = "../style/CRUD_createUser.css";
-    require_once '../Components/header.php';
-    require_once '../lib/fonction.php';
+    $css_file = "../../style/CRUD_createUser.css";
+    require_once '../../Components/header.php';
+    require_once '../../lib/fonction.php';
     ?>
 <?php
 require_once 'CRUD_verif.php';

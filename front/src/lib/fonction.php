@@ -40,3 +40,28 @@ function getNewId(String $chemin)
     $ids = array_column($data, 'id');
     return max($ids) + 1;
 }
+
+
+function getCategoriesFromIds(array $ids): array {
+   
+    $categories = lireHistorique(BDCATEGORIE);
+    $map = [];
+    foreach ($categories as $cat) {
+        $map[$cat['id']] = $cat['nom'];
+    }
+
+    // Récupération des noms correspondant aux IDs fournis
+    $noms = [];
+    foreach ($ids as $id) {
+        if (isset($map[$id])) {
+            $noms[] = $map[$id];
+        }
+    }
+
+    return $noms;
+}
+
+
+
+?>
+

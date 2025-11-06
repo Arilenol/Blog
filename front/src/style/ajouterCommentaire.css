@@ -29,6 +29,7 @@ label {
 }
 
 form textarea {
+    min-height: 120px;
     max-width: 700px;
     margin-bottom: 15px;
     color: aliceblue;

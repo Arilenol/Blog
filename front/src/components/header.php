@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once '../lib/fonction.php';
 ?>
 <!DOCTYPE html>
 <html lang="fr" xml:lang ="fr">
@@ -7,7 +8,13 @@ session_start();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $page_title ?? "Blog" ?></title>
-    <link rel="stylesheet" href="../style/global.css">
+    <?php
+    if (isAdmin()){
+        echo '<link rel="stylesheet" href="../../style/global.css">';
+    }else{
+        echo '<link rel="stylesheet" href="../style/global.css">';
+    }
+    ?>
     <?php if(isset($css_file)): ?>
         <link rel="stylesheet" href="<?= $css_file ?>">
     <?php endif; ?>
