@@ -27,7 +27,7 @@ function searchArticle($searchTerm) {
 
 function addArticle(string $auteur, string $emailAuteur, string $titre, string $description, string $type, array $categories, string $fichierArticles = '../../testbdd.json'): bool {
     // Lire le contenu actuel
-    $articles = readHistory($fichierArticles);
+    $articles = readValuesFrom($fichierArticles);
 
     // Vérifier que l'utilisateur est connecté
     if (!isset($_SESSION['username'])) {

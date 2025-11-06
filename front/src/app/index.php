@@ -8,7 +8,7 @@ require_once '../lib/fonction.php';
 $articles_per_page = 6;
 
 //on charge les types
-$articles = readHistory('../../testbdd.json');
+$articles = readValuesFrom('../../testbdd.json');
 if (isset($_GET['type'])){
     $type = $_GET['type'] ;
 
@@ -40,16 +40,17 @@ $start = ($current_page - 1) * $articles_per_page;
 
 // Découpage des articles pour cette page
 $articles_to_show = array_slice($articles, $start, $articles_per_page);
-$categories = readHistory('../../categorie.json');
-?>
 
+$categories = readValuesFrom('../../categorie.json');
+?>
     <h1>Bienvenue sur Cinéphilement Vôtre</h1>
     <div class="optArticle">
         <select>
             <option> Appliquer un filtre </option>
             <?php
+            
             foreach ($categories as $cat){
-                echo '<option> '.htmlspecialchars($cat['nom']).' ';
+                echo '<option> '.htmlspecialchars($cat['nom']);
                 echo '</option>';
             }
             ?>

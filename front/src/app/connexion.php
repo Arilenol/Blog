@@ -7,7 +7,7 @@ require_once '../lib/user.php';
 
 $compte = false;
 $message = '';
-$users = readHistory('../../testbdAuteur.json');
+$users = readValuesFrom('../../testbdAuteur.json');
 $listemails = [];
 foreach ($users as $us) {
     $listemails[] = $us['email'];

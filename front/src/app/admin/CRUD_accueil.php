@@ -68,7 +68,7 @@
         if($_SESSION['nomChoix'] === "article"){
             echo '<select>';
             echo '<option> Appliquer un filtre </option>';
-                $categories = lireHistorique('../../../categorie.json');
+                $categories = readValuesFrom('../../../categorie.json');
                 foreach ($categories as $cat){
                     echo '<option> '.$cat['nom'].' ';
                     echo '</option>';

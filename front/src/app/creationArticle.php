@@ -58,7 +58,7 @@ if (
 } 
 
 
-$categories = readHistory('../../categorie.json');
+$categories = readValuesFrom('../../categorie.json');
 
 ?>
 
