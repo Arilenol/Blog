@@ -1,12 +1,15 @@
 
 <?php
+
     $page_title = "CRUD_accueil";
+    
     $css_file = "../../style/CRUD_accueil.css";
-    require_once '../../Components/header.php';
-    require_once '../../lib/fonction.php';
+    require_once 'CRUD_verif.php';
+    require_once __DIR__.'/../../components/header.php';
+    require_once __DIR__.'/../../lib/fonction.php';
     ?>
 <?php
-    require_once 'CRUD_verif.php';
+    
 
     if(!empty($_GET['modifierArticle'])){
         $_SESSION['option'] = 'modifier';

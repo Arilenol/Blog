@@ -1,8 +1,8 @@
 <?php
     $page_title = "CRUD_user";
     $css_file = "../../style/CRUD_user.css";
-    require_once '../../Components/header.php';
-    require_once '../../lib/fonction.php';
+    require_once __DIR__.'/../../Components/header.php';
+    require_once __DIR__.'/../../lib/fonction.php';
     ?>
 <?php
 require_once 'CRUD_verif.php';
