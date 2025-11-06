@@ -363,11 +363,7 @@ function getPseudo(string $mail): string{
 }
 
 function isAdmin(){
-    if ($_SESSION['username'] === 'admin'){
-        return true;
-    }else{
-        return false;
-    }
+    return isset($_SESSION['username']) && $_SESSION['username'] === 'admin';
 }
 
 ?>
