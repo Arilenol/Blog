@@ -76,3 +76,18 @@ nav a {
 nav a:hover {
     text-decoration: underline;
 }
+
+button[name="retour"]{
+    padding: 10px 20px;       /* augmente la taille du bouton */
+    font-size: 1.2rem;        /* texte plus gros */
+    font-weight: bold;         /* texte plus visible */
+    border: none;
+    background-color: #1d51a3;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+
+    /* Ajustement automatique selon le texte */
+    display: inline-block;     /* nécessaire si ce n’est pas déjà */
+    width: auto; 
+}

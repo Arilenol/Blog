@@ -23,10 +23,10 @@ if ($id === -1 || $idArticle === -1) {
     if (!empty($_POST['confirm'])){
         if ($_POST['confirm'] === 'yes'){
             //deleteCom($conn,$id);
-            header("Location: CRUD_article.php?id={$idArticle}?file=CRUD");
+            header("Location: CRUD_article.php?id={$idArticle}&file=CRUD");
             exit;
         }elseif ($_POST['confirm'] === 'no'){
-            header("Location: CRUD_article.php?id={$idArticle}?file=CRUD");
+            header("Location: CRUD_article.php?id={$idArticle}&file=CRUD");
             exit;
         }    
     }
