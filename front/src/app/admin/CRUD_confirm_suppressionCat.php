@@ -9,7 +9,7 @@
         
     if (!empty($_GET['retour'])){
         unset($_SESSION['option']);
-        header("Location: CRUD_accueil.php");
+        header("Location: CRUD_accueil.php?file=CRUD");
         exit;
     }
 
@@ -21,10 +21,10 @@
         if (!empty($_POST['confirm'])){
             if ($_POST['confirm'] === 'yes'){
                 //deleteCategorie($conn,$id);
-                header("Location: CRUD_categorie.php");
+                header("Location: CRUD_categorie.php?file=CRUD");
                 exit;
             }elseif ($_POST['confirm'] === 'no'){
-                header("Location: CRUD_categorie.php");
+                header("Location: CRUD_categorie.php?file=CRUD");
                 exit;
             }    
         }

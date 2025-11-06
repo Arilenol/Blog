@@ -8,19 +8,19 @@
 
     if (!empty($_GET['retour'])){
         unset($_SESSION['option']);
-        header("Location: CRUD_accueil.php");
+        header("Location: CRUD_accueil.php?file=CRUD");
         exit;
     }
     
     if(isset($_GET['ajouterCat']) && isset($_GET['nouvelleCat'])){
         //insertCategorie($conn,$_GET['nouvelleCat']);
-        header("Location: CRUD_categorie.php");
+        header("Location: CRUD_categorie.php?file=CRUD");
         exit;
     }
 
     if(isset($_POST['supprimerCat'])){
         //deleteCategorie($conn,$_POST['supprimerCat']);
-        header("Location: CRUD_confirm_suppressionCat.php?id={$_POST['supprimerCat']}");
+        header("Location: CRUD_confirm_suppressionCat.php?id={$_POST['supprimerCat']}?file=CRUD");
         exit;
     }
 

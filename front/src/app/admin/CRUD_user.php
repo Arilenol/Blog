@@ -8,7 +8,7 @@
 require_once 'CRUD_verif.php';
 if (!empty($_GET['retour'])){
     unset($_SESSION['option']);
-    header("Location: CRUD_accueil.php");
+    header("Location: CRUD_accueil.php?file=CRUD");
     exit;
 }
 if(!isset($_SESSION['option'])){
@@ -39,7 +39,7 @@ if(!isset($_SESSION['option'])){
         }elseif ($_POST['option'] === 'validerSuppression'){
             //DeleteUser($conn,$id); pour supprimer dans la base de données
             unset($_SESSION['option']);
-            header("Location: CRUD_accueil.php");
+            header("Location: CRUD_accueil.php?file=CRUD");
             exit;
         }elseif($_POST['option'] === 'supprimer'){
             $_SESSION['option'] = 'supprimer';
