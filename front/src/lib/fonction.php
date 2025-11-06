@@ -1,6 +1,6 @@
 <?php
 
-function readHistory($chemin): array
+function readValuesFrom($chemin): array
 {
     if (file_exists($chemin)) {
         $contenu = file_get_contents($chemin);
@@ -30,7 +30,7 @@ function sauvegarderHistorique(string $chemin, array $data): bool
 
 function getNewId(String $chemin)
 {
-    $data = readHistory($chemin);
+    $data = readValuesFrom($chemin);
 
     if (empty($data)) {
         return 1;

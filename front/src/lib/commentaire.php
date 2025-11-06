@@ -1,5 +1,6 @@
 <?php
 require_once 'fonction.php';
+require_once 'user.php';
 define('BDCOMMENTAIRES', '../../testCommentaires.json');
 
 
@@ -28,7 +29,7 @@ function ajouterCommentaire($article_id, $texte) {
         "id" => getNewId(BDCOMMENTAIRES),
         "email" =>$_SESSION['username'],
         "article_id" => (int)$article_id,
-        "auteur" => $_SESSION['username'],
+        "auteur" => getPseudo($_SESSION['username']),
         "commentaire" => trim($texte),
         "date" => date('Y-m-d') // format YYYY-MM-DD
     ];
@@ -57,7 +58,7 @@ function ajouterCommentaire($article_id, $texte) {
 
 
 function getCommentaires($idArticle) {
-    $commentaires = readHistory(BDCOMMENTAIRES);
+    $commentaires = readValuesFrom(BDCOMMENTAIRES);
 
     $results = [];
 

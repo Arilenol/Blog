@@ -7,7 +7,7 @@ function getCategories() {
 
 
     // Décoder le JSON en tableau associatif
-    $categories = lireHistorique('../../categorie.json');
+    $categories = readValuesFrom('../../categorie.json');
 
     $results = [];
 
@@ -23,7 +23,7 @@ function getCategories() {
 
 function getCategoriesFromIds(array $ids): array {
    
-    $categories = lireHistorique(BDCATEGORIE);
+    $categories = readValuesFrom(BDCATEGORIE);
     $map = [];
     foreach ($categories as $cat) {
         $map[$cat['id']] = $cat['nom'];

@@ -7,7 +7,7 @@ require_once __DIR__ . '/../lib/fonction.php';
 , date de création, photo de profil, nbArticles
 */
 $selectuser='';
-$users = readHistory('../../testbdAuteur.json');
+$users = readValuesFrom('../../testbdAuteur.json');
 foreach ($users as $user) {
     if ($user['email'] === $_SESSION['username']){
         $selectuser = $user;

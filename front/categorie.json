@@ -1,43 +1,43 @@
 [
     {
         "id" : 1,
-        "" : "Action & Aventure"
+        "nom" : "Action & Aventure"
     },
     {
         "id" : 2,
-        "" : "Drame"
+        "nom" : "Drame"
     },
     {
         "id" : 3,
-        "" : "Comédie"
+        "nom" : "Comédie"
     },
     {
         "id" : 4,
-        "" : "Thriller"
+        "nom" : "Thriller"
     },
     {
         "id" : 5,
-        "" : "Science-fiction"
+        "nom" : "Science-fiction"
     },
     {
         "id" : 6,
-        "" : "Fantastique"
+        "nom" : "Fantastique"
     },
     {
         "id" : 7,
-        "" : "Horreur"
+        "nom" : "Horreur"
     },
     {
         "id" : 8,
-        "" : "Policier / Crime"
+        "nom" : "Policier / Crime"
     },
     {
         "id" : 9,
-        "" : "Romance"
+        "nom" : "Romance"
     },
     {
         "id" : 10,
-        "" : "Documentaire / Docu-série"
+        "nom" : "Documentaire / Docu-série"
     }
     
 ]
