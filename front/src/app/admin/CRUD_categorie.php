@@ -20,11 +20,11 @@
     }
 
     if(isset($_POST['supprimerCat'])){
-        header("Location: CRUD_confirm_suppressionCat.php?id={$_POST['supprimerCat']}?file=CRUD");
+        header("Location: CRUD_confirm_suppressionCat.php?id={$_POST['supprimerCat']}&file=CRUD");
         exit;
     }
 
-echo '<button onclick="window.location.href=\'CRUD_accueil.php?file=CRUD\'">Accueil</button>';
+echo '<button name = "retour" onclick="window.location.href=\'CRUD_accueil.php?file=CRUD\'"><< Retour</button>';
 
     $categories = getCategories();
     echo '<h1>Catégories</h1>';

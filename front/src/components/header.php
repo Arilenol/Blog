@@ -51,9 +51,9 @@ require_once __DIR__.'/../lib/commentaire.php';
             ?>
 
             <?php if (isset($_SESSION['username'])):?>
-                 <a href="compte.php"><?= htmlspecialchars(getPseudo($_SESSION['username'])) ?></a>
+                 <a href=<?= $prefix."compte.php"?> ><?= htmlspecialchars(getPseudo($_SESSION['username'])) ?></a>
             <?php else : ?>
-            <a href="connexion.php">Connexion</a> |
+            <a href=<?= $prefix."connexion.php"?> >Connexion</a> 
             <?php endif; ?>
         </section>
     </nav>

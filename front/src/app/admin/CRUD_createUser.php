@@ -27,7 +27,7 @@ if (!empty($_GET['retour'])){
 
 
 
-echo '<button onclick="window.location.href=\'CRUD_accueil.php?file=CRUD\'">Accueil</button>';
+echo '<button name = "retour" onclick="window.location.href=\'CRUD_accueil.php?file=CRUD\'"><< Retour</button>';
 
 
 ?>

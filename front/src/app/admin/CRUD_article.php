@@ -17,7 +17,7 @@
     
     
     echo '<form method = "GET" >';
-    echo '<button type = "submit" name = "retour" value = "retour"><< Accueil</button>';
+    echo '<button type = "submit" name = "retour" value = "retour"><< Retour</button>';
     echo '</form>';
 
     $id = isset($_GET['id']) ? (int) $_GET['id'] : -1;
@@ -58,7 +58,7 @@
     }
         if (isset($_POST['supprimerCom'])){
             unset($_SESSION['option']);
-            header("Location: CRUD_confirmation_suppression_com.php?id={$_POST["supprimerCom"]}&idArticle={$id}");
+            header("Location: CRUD_confirmation_suppression_com.php?id={$_POST["supprimerCom"]}&idArticle={$id}&file=CRUD");
             //deleteCom($conn,$_POST['supprimerCom']);
             exit;
         }
@@ -112,7 +112,7 @@
                 </form>';
             echo '<section class = "comments">';
             echo '<h1> Commentaires </h1>';
-            echo '<button onclick=window.location.href="../ajouterCommentaire.php?file=CRUD&idArticle='. $id .'">Ajouter un commentaire</button>';
+            echo '<button type = "button" onclick=window.location.href="../ajouterCommentaire.php?idArticle='. $id .'">Ajouter un commentaire</button>';
             foreach ($commentaires as $com){
                 echo '<div class = comment>';
                 echo '<span class="author">' . $com['auteur'] .' : ' . '</span>';

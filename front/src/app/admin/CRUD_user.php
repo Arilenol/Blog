@@ -53,7 +53,7 @@ if(!isset($_SESSION['option'])){
 
 
 echo '<form method = "GET" >';
-echo '<button type = "submit" name = "retour" value = "retour"><< Accueil</button>';
+echo '<button type = "submit" name = "retour" value = "retour"><< Retour</button>';
 echo '</form>';
 
 $id = isset($_GET['id']) ? (int) $_GET['id'] : -1;

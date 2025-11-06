@@ -76,7 +76,7 @@ $categories = readValuesFrom('../../categorie.json');
   <div class="categories">
     <?php
       foreach ($categories as $categorie) {
-          echo '<label><input type="checkbox" name="categories[]" value="' . htmlspecialchars($categorie['id']) . '"> ' . htmlspecialchars($categorie['']) . '</label><br>';
+          echo '<label><input type="checkbox" name="categories[]" value="' . htmlspecialchars($categorie['id']) . '"> ' . htmlspecialchars($categorie['nom']) . '</label><br>';
       }
     ?>
   </div>

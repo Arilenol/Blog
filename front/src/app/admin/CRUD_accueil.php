@@ -101,6 +101,7 @@
                 $ligne['id'].'">Modifier</button>';
                 echo '<button type = "submit" onclick = "event.stopPropagation()" name = "supprimerArticle" value="'.
                 $ligne['id'].'">Supprimer</button>';
+                echo '</form>';
                 echo '</article>';
             }
         } else {
