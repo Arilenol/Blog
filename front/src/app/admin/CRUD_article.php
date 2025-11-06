@@ -6,6 +6,7 @@
     ?>
 <?php
     require_once 'CRUD_verif.php';
+    verif_admin();
 
     if (!empty($_GET['retour'])){
         unset($_SESSION['option']);
@@ -25,10 +26,10 @@
         echo '<div class= "error">Un problème est survenu</div>';
     } else{
         if (!empty($_POST['delCat'])){
-            //deleteCategorie($conn,$_POST['delCat']);
+            //deleteCategorieArticle($conn,$_POST['delCat']);
         }
         if (!empty($_POST['insertCat'])){
-            //insertCategorie($conn,$_POST['insertCat'],$id)
+            //insertCategorieArticle($conn,$_POST['insertCat'],$id)
         }
         if(!empty($_POST['option'])){
             if ($_POST['option'] === 'modifier'){

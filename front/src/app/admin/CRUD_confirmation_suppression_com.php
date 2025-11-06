@@ -6,6 +6,7 @@
     ?>
 <?php
     require_once 'CRUD_verif.php';
+    verif_admin();
 
 if (!empty($_GET['retour'])){
     unset($_SESSION['option']);

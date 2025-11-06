@@ -5,6 +5,7 @@
     require_once __DIR__.'/../../lib/fonction.php';
 
     require_once 'CRUD_verif.php';
+    verif_admin();
 
     if (!empty($_GET['retour'])){
         unset($_SESSION['option']);
@@ -19,7 +20,6 @@
     }
 
     if(isset($_POST['supprimerCat'])){
-        //deleteCategorie($conn,$_POST['supprimerCat']);
         header("Location: CRUD_confirm_suppressionCat.php?id={$_POST['supprimerCat']}?file=CRUD");
         exit;
     }
