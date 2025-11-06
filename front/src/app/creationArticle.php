@@ -2,7 +2,7 @@
 $page_title = "Création d'article";
 $css_file = "../style/creationArticle.css";
 require_once '..\Components\header.php';
-require_once '../lib/fonction.php';
+require_once '../lib/article.php';
 
 if (!isset($_SESSION['username'])){
   header("Location: connexion.php");
