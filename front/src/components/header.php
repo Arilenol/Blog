@@ -4,7 +4,6 @@ session_start();
 require_once __DIR__.'/../lib/fonction.php'; 
 require_once __DIR__.'/../lib/user.php';
 
-
 ?>
 <!DOCTYPE html>
 <html lang="fr" xml:lang ="fr">
