@@ -2,18 +2,24 @@
 $page_title = "Compte";
 $css_file = "../style/compte.css";
 require_once '../Components/header.php';
-
+require_once __DIR__ . '/../lib/fonction.php';
+/*requête pour prendre les infos
+nom, date de création, photo de profil, nbArticles
+*/
+$selectuser='';
+$users = lireHistorique('../../testbdAuteur.json');
+foreach ($users as $user) {
+    if ($user['email'] === $_SESSION['username']){
+        $selectuser = $user;
+    }
+}
+$nom = $selectuser['auteur'];
+$date = $selectuser['dateCreation'];
+$nbArticles = $selectuser['nbArticles'];
+echo '<h1>Votre Profil : '. $nom.'</h1>';
 ?>
-<h1>Pofil</h1>
 <div class = "profil">
     <?php
-    /*requête pour prendre les infos
-    nom, date de création, photo de profil, nbArticles
-    */
-    $nom = "Quelqu'un";
-    $date = "maintenant";
-    $nbArticles = "infini";
-
     //nom d'utilisateur, en plus gros que les autre au milieu
     echo '<p>'.$nom.'</p>';
 
@@ -21,10 +27,8 @@ require_once '../Components/header.php';
     echo '<p>Création le '.$date.'</p>';
 
     //nombre au dessus de "nombre d'articles" en bas à droite
-    echo '<p>'.$nbArticles.'</p>';
-    
+    echo '<p>Total article(s) créé(s) : '.$nbArticles.'</p>';
     ?>
-    <p>Nombres d'articles</p>
     <a href = "deconnexion.php">déconnexion</a>
 </div>
 </body>

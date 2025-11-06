@@ -73,9 +73,9 @@
             ?>
         </select>
         <section>
-            <button  link onclick=window.location.href='/blog2/front/src/app/creationArticle.php';> Créer Article</button>
-            <button  link onclick=window.location.href='CRUD_createUser.php';> Créer un utilisateur</button>
-            <button onclick = "window.location.href='CRUD_categorie.php'">Gérer les catégories</button>
+            <button onclick="window.location.href='../creationArticle.php'">Créer un article</button>
+            <button onclick="window.location.href='CRUD_createUser.php?file=CRUD'">Créer un utilisateur</button>
+            <button onclick="window.location.href='CRUD_categorie.php?file=CRUD'">Gérer les catégories</button>
         </section>
     </div>
 </div>

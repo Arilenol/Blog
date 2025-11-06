@@ -24,9 +24,10 @@ if (!empty($_GET['retour'])){
 
 
 
-echo '<form method = "GET" >';
-echo '<button type = "submit" name = "retour" value = "retour"><< Accueil</button>';
-echo '</form>';
+
+echo '<button onclick="window.location.href=\'CRUD_accueil.php?file=CRUD\'">Accueil</button>';
+
+
 ?>
     <form class="createUser" action="#" method="POST">
         <h1>Créer un Utilisateur</h1>

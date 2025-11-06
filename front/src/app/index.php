@@ -1,7 +1,7 @@
 <?php
 $page_title = "Accueil";
 $css_file = "../style/index.css";
-require_once '..\Components\header.php';
+require_once __DIR__ . '\..\Components\header.php';
 require_once '../lib/fonction.php';
 
 // Nombre d’articles par page
@@ -16,8 +16,6 @@ if (isset($_GET['categorie'])){
     }
     $articles = $resultat;
 }
-
-
 
 // ---------- PAGINATION ----------
 $total_articles = count($articles);

@@ -105,8 +105,14 @@ function getPseudo(string $mail): string{
     return $pseudo;
 }
 
-function isAdmin(){
-    return isset($_SESSION['username']) && $_SESSION['username'] === 'admin';
+function isAdmin(string $username) :bool{
+    $users = lireHistorique(BDAUTEUR);
+    foreach ($users as $user) {
+        if ($user['email'] === $username && $user['admin'] === 1){
+            return true;
+        }
+    } 
+    return false;
 }
 
 ?>

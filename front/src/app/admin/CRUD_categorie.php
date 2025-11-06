@@ -18,9 +18,7 @@
         exit;
     }
 
-    echo '<form method = "GET" >';
-    echo '<button type = "submit" name = "retour" value = "retour"><< Accueil</button>';
-    echo '</form><br>';
+echo '<button onclick="window.location.href=\'CRUD_accueil.php?file=CRUD\'">Accueil</button>';
 
     $categories = getCategories();
     echo '<h1>Catégories</h1>';

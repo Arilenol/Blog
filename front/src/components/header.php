@@ -12,24 +12,30 @@ require_once __DIR__.'/../lib/user.php';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $page_title ?? "Blog" ?></title>
     <?php 
-    if (basename(__DIR__) === 'admin'){
-        $prefix = '../../';
-    }elseif (basename(__DIR__) === 'app'){
+ 
+    $prefix = '';
+    if (isset($_GET['file']) && $_GET['file'] === 'CRUD') {
         $prefix = '../';
     }
     ?>
-    <link rel="stylesheet" href="/blog2/front/src/style/global.css">
+    <link rel="stylesheet" href="<?= $prefix ?>../style/global.css">
     <?php if(isset($css_file)): ?>
         <link rel="stylesheet" href="<?= $css_file ?>">
     <?php endif; ?>
 </head>
 <body>
-<header>
+<header>    
     <nav>
         <section class="logo">
-            <button link onclick=window.location.href='/blog2/front/src/app/index.php'>Accueil</button>
-            <button link onclick=window.location.href='/blog2/front/src/app/index.php?categorie=Film'>Films</button>
-            <button link onclick=window.location.href='/blog2/front/src/app/index.php?categorie=série'>Séries</button>
+            <?php
+             $baseUrl = $prefix . 'index.php';
+            ?>
+            <button onclick="window.location.href='<?= $baseUrl ?>'">Accueil</button>
+            <button onclick="window.location.href='<?= $baseUrl ?>?categorie=Film'">Films</button>
+            <button onclick="window.location.href='<?= $baseUrl ?>?categorie=série'">Séries</button>
+            <?php if (isset($_SESSION['username']) && isAdmin($_SESSION['username'])): ?>
+                <button onclick="window.location.href='../app/admin/CRUD_accueil.php?file=CRUD'">CRUD</button>
+            <?php endif; ?>
         </section>
         
         <section class="auth">
