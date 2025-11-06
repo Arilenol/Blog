@@ -14,11 +14,11 @@ if (!empty($_POST)){
     $date = date('Y-m-d');
     $nbA = 0;
     //createUser($conn,$auteur,$email,$date,$nbA); pour créer dans la base de données
-    header("Location: CRUD_accueil.php");
+    header("Location: CRUD_accueil.php?file=CRUD");
     exit;
 }
 if (!empty($_GET['retour'])){
-    header("Location: CRUD_accueil.php");
+    header("Location: CRUD_accueil.php?file=CRUD");
     exit;
 }
 

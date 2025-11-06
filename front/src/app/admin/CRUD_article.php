@@ -9,7 +9,7 @@
 
     if (!empty($_GET['retour'])){
         unset($_SESSION['option']);
-        header("Location: CRUD_accueil.php");
+        header("Location: CRUD_accueil.php?file=CRUD");
         exit;
     }
     
@@ -41,10 +41,10 @@
 
             }else if ($_POST['option'] === 'annuler'){
                 $_SESSION['option'] = 'afficher';
-            }else if ($_POST['option'] === 'validerSuppression'){
+            }else if ($_POST['option'] === 'ValiderSuppression'){
                 //DeleteArticle($conn,$id); pour supprimer dans la base de données
+                header("Location: CRUD_accueil.php?file=CRUD");
                 unset($_SESSION['option']);
-                header("Location: CRUD_accueil.php");
                 exit;
             }else if($_POST['option'] === 'supprimer'){
                 $_SESSION['option'] = 'supprimer';
@@ -78,18 +78,21 @@
         $catArticle = array(array('id' => 1, 'nom' => 'Aventure'),array('id' => 2, 'nom' => 'Fantaisie'));
         $catNotArticle = array(array('id' => 3, 'nom' => 'Romance'),array('id' => 4, 'nom' => 'Policier'));
         echo '<form method = "POST">';
+        echo '<div class="categories">';
         foreach ($catArticle as $cat){
-            echo '<div class ="categorie">'.$cat['nom'].
-            '<button type = "submit" name = "delCat" value = "'.$cat['id'].'">×</button></div>';
+            echo '<div class ="categorie"><span>'.$cat['nom'].
+            '</span><button type = "submit" name = "delCat" value = "'.$cat['id'].'">×</button></div>';
             
         }
         echo '<h3>Ajouter des catégories : </h3>';
         foreach ($catNotArticle as $cat){
-            echo '<div class ="categorie">'.$cat['nom'].
-            '<button type = "submit" name = "insertCat" value = "'.$cat['id'].'">+</button></div>';
+            echo '<div class ="categorie"><span>'.$cat['nom'].
+            '</span><button type = "submit" name = "insertCat" value = "'.$cat['id'].'">+</button></div>';
         }
+        echo '</div>';
         echo '<form>';
         echo '<h3> Contenu :</h3>';
+        echo '<div class="affichage">';
         if ($_SESSION['option'] === 'modifier'){
             echo '<form method = "POST" class = "modif">
                     <div class = "description" ><textarea name="description">'.$description.'</textarea></div>
@@ -108,7 +111,7 @@
                 </form>';
             echo '<section class = "comments">';
             echo '<h1> Commentaires </h1>';
-            echo '<button onclick=window.location.href="ajouterCommentaire.php?idArticle='. $id .'">Ajouter un commentaire</button>';
+            echo '<button onclick=window.location.href="../ajouterCommentaire.php?file=CRUD&idArticle='. $id .'">Ajouter un commentaire</button>';
             foreach ($commentaires as $com){
                 echo '<div class = comment>';
                 echo '<span class="author">' . $com['auteur'] .' : ' . '</span>';
@@ -127,7 +130,7 @@
                     <button type="submit" name="option" value ="ValiderSuppression" >Supprimer définitivement</button>
                 </form></div>';
         }
-        echo '</div>';
+        echo '</div></div>';
     } 
 ?>
 

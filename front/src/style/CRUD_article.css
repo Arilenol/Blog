@@ -168,27 +168,37 @@ textarea:focus {
 }
 
 
-.modif button[name="option"][value="validerModif"] {
+button[name="option"][value="validerModif"] {
   background-color: #1100ff; /* rouge suppression */
   color: cccccc;
 }
 
-.modif button[name="option"][value="validerModif"]:hover {
+button[name="option"][value="validerModif"]:hover {
   background-color: #006eff;
   transform: scale(1.05);
 }
 
-.modif button[name="option"][value="annuler"] {
+button[name="option"][value="annuler"] {
   background-color: #bdc3c7; /* gris annulation */
   color: #2c3e50;
 }
 
-.modif button[name="option"][value="annuler"]:hover {
+button[name="option"][value="annuler"]:hover {
   background-color: #95a5a6;
   transform: scale(1.05);
 }
 
-.delete button {
+button[name="option"][value="modifier"]{
+    background-color: #1100ff; /* rouge suppression */
+    color: cccccc;
+}
+
+button[name="option"][value="modifier"]:hover{
+    background-color: #006eff;
+    transform: scale(1.05);
+}
+
+.affichage button {
     justify-self: end;
     align-self: center; 
     cursor: pointer;
@@ -199,22 +209,79 @@ textarea:focus {
     border-radius: 8px;
 }
 
-.delete button[name="option"][value="ValiderSuppression"] {
+button[name="option"][value="supprimer"]{
+    background-color: #e74c3c; /* rouge suppression */
+    color: white;
+}
+
+button[name="option"][value="supprimer"]:hover{
+    background-color: #c0392b;
+    transform: scale(1.05);
+}
+
+button[name="option"][value="ValiderSuppression"] {
   background-color: #e74c3c; /* rouge suppression */
   color: white;
 }
 
-.delete button[name="option"][value="ValiderSuppression"]:hover {
+button[name="option"][value="ValiderSuppression"]:hover {
   background-color: #c0392b;
   transform: scale(1.05);
 }
 
-.delete button[name="option"][value="annuler"] {
+button[name="option"][value="annuler"] {
   background-color: #bdc3c7; /* gris annulation */
   color: #2c3e50;
 }
 
-.delete button[name="option"][value="annuler"]:hover {
+button[name="option"][value="annuler"]:hover {
   background-color: #95a5a6;
+  transform: scale(1.05);
+}
+
+.categories {
+    margin: auto;
+}
+
+.categorie {
+  display: inline-block;
+  background: #f0f4ff;
+  color: #2b4acb;
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  margin: 0 15px 15px 5px;
+}
+
+/* Effet hover doux */
+.categorie:hover {
+  background: #2b4acb;
+  color: white;
+  cursor: pointer;
+}
+
+.categorie button{
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    height: 100%;
+}
+
+.categorie button[name="delCat"]{
+    background-color: #e74c3c; /* rouge suppression */
+    color: white;
+}
+.categorie button[name="delCat"]:hover{
+  background-color: #c0392b;
+  transform: scale(1.05);
+}
+.categorie button[name="insertCat"]{
+    background-color: #1100ff; /* rouge suppression */
+    color: cccccc;
+}
+.categorie button[name="insertCat"]:hover{
+  background-color: #006eff;
   transform: scale(1.05);
 }

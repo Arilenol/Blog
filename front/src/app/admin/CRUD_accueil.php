@@ -13,22 +13,22 @@
 
     if(!empty($_GET['modifierArticle'])){
         $_SESSION['option'] = 'modifier';
-        header("Location: CRUD_article.php?id={$_GET['modifierArticle']}");
+        header("Location: CRUD_article.php?id={$_GET['modifierArticle']}&file=CRUD");
         exit;
     }
     if (!empty($_GET['supprimerArticle'])){
         $_SESSION['option'] = 'supprimer';
-        header("Location: CRUD_article.php?id={$_GET['supprimerArticle']}");
+        header("Location: CRUD_article.php?id={$_GET['supprimerArticle']}&file=CRUD");
         exit;
     }
     if(!empty($_GET['modifierUser'])){
         $_SESSION['option'] = 'modifier';
-        header("Location: CRUD_user.php?id={$_GET['modifierUser']}");
+        header("Location: CRUD_user.php?id={$_GET['modifierUser']}&file=CRUD");
         exit;
     }
     if( !empty($_GET['supprimerUser'])){
         $_SESSION['option'] = 'supprimer';
-        header("Location: CRUD_user.php?id={$_GET['supprimerUser']}");
+        header("Location: CRUD_user.php?id={$_GET['supprimerUser']}&file=CRUD");
         exit;
     }
 
@@ -59,6 +59,7 @@
             <?php
                 echo '<input type="search" name ="recherche" placeholder="Rechercher un '.$_SESSION['nomChoix'].'">';
             ?>
+            <input type = "hidden" name = "file" value = "CRUD">
         </form>
     </div>
     <div class ="droite">
@@ -92,7 +93,7 @@
         if ($_SESSION['nomChoix'] === 'article') {
             $resultats = searchArticle($recherche);//$resultats = search($conn,$recherche); avec la base de données
             foreach($resultats as $ligne){
-                echo "<article onclick=window.location.href='CRUD_article.php?id={$ligne['id']}'>".$ligne['titre'].
+                echo "<article onclick=window.location.href='CRUD_article.php?id={$ligne['id']}&file=CRUD'>".$ligne['titre'].
                 ' <br>'.$ligne['auteur'].'<br>'.$ligne['type'].'<br>';
                 echo '<form method = "GET">';
                 echo '<button type = "submit" onclick = "event.stopPropagation()" name = "modifierArticle" value="'.
@@ -104,7 +105,7 @@
         } else {
             $resultats = searchUser($recherche);//$resultats = searchUser($conn,$recherche); pour la base de données
             foreach($resultats as $ligne){
-                echo "<article onclick=window.location.href='CRUD_user.php?id={$ligne['id']}'   >".$ligne['auteur'].'<br>'
+                echo "<article onclick=window.location.href='CRUD_user.php?id={$ligne['id']}&file=CRUD'   >".$ligne['auteur'].'<br>'
                 .'nombre d\'articles : '.$ligne['nbArticles'].'<br>';
                 echo '<form method="GET">';
                 echo '<button onclick = "event.stopPropagation()" type = "submit" name = "modifierUser" value="'.
