@@ -1,0 +1,77 @@
+.categories {
+    margin: auto;
+}
+.categories {
+    max-width: 800px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-self: center;
+}
+.categorie {
+  display: inline-block;
+  background: #f0f4ff;
+  color: #2b4acb;
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  margin: 0 15px 15px 5px;
+}
+
+/* Effet hover doux */
+.categorie:hover {
+  background: #2b4acb;
+  color: white;
+  cursor: pointer;
+}
+
+.categorie button{
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    height: 100%;
+}
+
+.categorie button[name="supprimerCat"]{
+    background-color: #e74c3c; /* rouge suppression */
+    color: white;
+}
+.categorie button[name="supprimerCat"]:hover{
+  background-color: #c0392b;
+  transform: scale(1.05);
+}
+button[name="ajouterCat"]{
+    background-color: #1100ff; /* rouge suppression */
+    color: cccccc;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    margin: 0 15px 15px 5px;
+}
+
+button[name="ajouterCat"]:hover{
+  background-color: #006eff;
+  transform: scale(1.05);
+}
+
+.insertCat {
+    display: flex;
+    justify-self: center;
+    margin-top: 10%;
+}
+
+.insertCat input[type="text"] {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #2b4acb;
+  background: #f0f4ff;
+  border: 2px solid #2b4acb;
+  border-radius: 9999px;
+  padding: 8px 18px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  margin-right: 12px;
+  box-shadow: 0 1px 4px rgba(43, 74, 203, 0.08);
+}
