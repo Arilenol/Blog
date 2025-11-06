@@ -3,7 +3,8 @@
 $page_title = "Article";
 $css_file = "../style/article.css";
 require_once '../Components/header.php';
-require_once '../lib/fonction.php';
+require_once '../lib/categories.php';
+require_once '../lib/article.php';
 $articles = lireHistorique('../../testbdd.json');
 $commentaire = lireHistorique('../../testcommentaires.json');
 
