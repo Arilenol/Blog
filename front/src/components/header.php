@@ -3,6 +3,9 @@ session_start();
 
 require_once __DIR__.'/../lib/fonction.php'; 
 require_once __DIR__.'/../lib/user.php';
+require_once __DIR__.'/../lib/article.php';
+require_once __DIR__.'/../lib/categories.php';
+require_once __DIR__.'/../lib/commentaire.php';
 
 ?>
 <!DOCTYPE html>
