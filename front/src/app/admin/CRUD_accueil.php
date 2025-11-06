@@ -49,7 +49,7 @@
 <div class = "opt">
     <div class ="gauche">
         <form method = "GET">
-            
+            <input type ="hidden" name="file" value = "CRUD">
             <button type="submit" name="type" value="article">Article</button>
             <button type="submit" name="type" value="utilisateur">Utilisateur</button>
         </form>
