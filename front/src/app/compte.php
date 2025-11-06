@@ -4,24 +4,24 @@ $css_file = "../style/compte.css";
 require_once '../Components/header.php';
 require_once __DIR__ . '/../lib/fonction.php';
 /*requête pour prendre les infos
-nom, date de création, photo de profil, nbArticles
+, date de création, photo de profil, nbArticles
 */
 $selectuser='';
-$users = lireHistorique('../../testbdAuteur.json');
+$users = readHistory('../../testbdAuteur.json');
 foreach ($users as $user) {
     if ($user['email'] === $_SESSION['username']){
         $selectuser = $user;
     }
 }
-$nom = $selectuser['auteur'];
+$ = $selectuser['auteur'];
 $date = $selectuser['dateCreation'];
 $nbArticles = $selectuser['nbArticles'];
-echo '<h1>Votre Profil : '. $nom.'</h1>';
+echo '<h1>Votre Profil : '. $.'</h1>';
 ?>
 <div class = "profil">
     <?php
     //nom d'utilisateur, en plus gros que les autre au milieu
-    echo '<p>'.$nom.'</p>';
+    echo '<p>'.$.'</p>';
 
     //date de création du compte à placer en bas à gauche du profil
     echo '<p>Création le '.$date.'</p>';

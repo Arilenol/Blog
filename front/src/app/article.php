@@ -5,8 +5,8 @@ $css_file = "../style/article.css";
 require_once '../Components/header.php';
 require_once '../lib/categories.php';
 require_once '../lib/article.php';
-$articles = lireHistorique('../../testbdd.json');
-$commentaire = lireHistorique('../../testcommentaires.json');
+$articles = readHistory('../../testbdd.json');
+$commentaire = readHistory('../../testcommentaires.json');
 
 
 $id = isset($_GET['id']) ? (int) $_GET['id'] : -1;
@@ -69,17 +69,17 @@ if ($id===-1){
     echo '<div class = article>';
     for ($i = 0;$i<count($articles);$i++){
         if ($id === $articles[$i]['id']){
-            $nomArticle = $articles[$i]['titre'];
-            $nomAuteur = $articles[$i]['auteur'];
-            $nomsCategories = getCategoriesFromIds($articles[$i]['categories']);
+            $Article = $articles[$i]['titre'];
+            $Auteur = $articles[$i]['auteur'];
+            $sCategories = getCategoriesFromIds($articles[$i]['categories']);
             $texte = $articles[$i]['description'];
         }
     }
-    echo '<h1>'.$nomArticle.'</h1>';
-    echo '<h2>'.$nomAuteur.'</h2>';
+    echo '<h1>'.$Article.'</h1>';
+    echo '<h2>'.$Auteur.'</h2>';
     echo '<div class = "container">';
     echo '<div class = "categories">';
-    foreach ($nomsCategories as $cat) {
+    foreach ($sCategories as $cat) {
         echo '<span class="categorie">' . $cat . '</span>';
     }
     echo '</div>';
