@@ -8,7 +8,7 @@ session_start();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $page_title ?? "Blog" ?></title>
     <?php
-    if (isAdmin($conn)){
+    if (isAdmin()){
         echo '<link rel="stylesheet" href="../../style/global.css">';
     }else{
         echo '<link rel="stylesheet" href="../style/global.css">';

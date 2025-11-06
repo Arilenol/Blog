@@ -351,4 +351,11 @@ function getCategoriesFromIds(array $ids): array {
     return $noms;
 }
 
+function isAdmin(){
+    if ($_SESSION['username'] === 'admin'){
+        return true;
+    }else{
+        return false;
+    }
+}
 ?>
