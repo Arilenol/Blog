@@ -13,15 +13,15 @@ foreach ($users as $user) {
         $selectuser = $user;
     }
 }
-$ = $selectuser['auteur'];
+$nom = $selectuser['auteur'];
 $date = $selectuser['dateCreation'];
 $nbArticles = $selectuser['nbArticles'];
-echo '<h1>Votre Profil : '. $.'</h1>';
+echo '<h1>Votre Profil : '. $nom.'</h1>';
 ?>
 <div class = "profil">
     <?php
     //nom d'utilisateur, en plus gros que les autre au milieu
-    echo '<p>'.$.'</p>';
+    echo '<p>'.$nom.'</p>';
 
     //date de création du compte à placer en bas à gauche du profil
     echo '<p>Création le '.$date.'</p>';

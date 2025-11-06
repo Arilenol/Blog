@@ -45,7 +45,7 @@ $categories = readHistory('../../categorie.json');
             <option> Appliquer un filtre </option>
             <?php
             foreach ($categories as $cat){
-                echo '<option> '.$cat[''].' ';
+                echo '<option> '.$cat['nom'].' ';
                 echo '</option>';
             }
             ?>
