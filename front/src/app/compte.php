@@ -21,7 +21,7 @@ echo '<h1>Votre Profil : '. $nom.'</h1>';
 <div class = "profil">
     <?php
     //nom d'utilisateur, en plus gros que les autre au milieu
-    echo '<p>'.$nom.'</p>';
+    echo '<p> Adresse mail : '.$_SESSION['username'].'</p>';
 
     //date de création du compte à placer en bas à gauche du profil
     echo '<p>Création le '.$date.'</p>';

@@ -6,11 +6,13 @@ require_once '../lib/fonction.php';
 
 // Nombre d’articles par page
 $articles_per_page = 6;
+
+//on charge les types
 $articles = lireHistorique('../../testbdd.json');
-if (isset($_GET['categorie'])){
-    $categorie = $_GET['categorie'] ;
+if (isset($_GET['type'])){
+    $type = $_GET['type'] ;
     foreach ($articles as $article) {
-        if (strtolower($article['type']) === strtolower($categorie)){
+        if (strtolower($article['type']) === strtolower($type)){
             $resultat[] = $article;
         }
     }
@@ -45,7 +47,7 @@ $categories = lireHistorique('../../categorie.json');
             <option> Appliquer un filtre </option>
             <?php
             foreach ($categories as $cat){
-                echo '<option> '.$cat['nom'].' ';
+                echo '<option> '.htmlspecialchars($cat['nom']).' ';
                 echo '</option>';
             }
             ?>
@@ -55,6 +57,7 @@ $categories = lireHistorique('../../categorie.json');
 
     <div class = container>
         <?php
+        // on affiche tous les articles
         foreach ($articles_to_show as $article) {
             echo '<article onclick=window.location.href="article.php?id=' . $article['id'] .'"';
             echo '>';

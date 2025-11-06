@@ -34,10 +34,10 @@ require_once __DIR__.'/../lib/commentaire.php';
              $baseUrl = $prefix . 'index.php';
             ?>
             <button onclick="window.location.href='<?= $baseUrl ?>'">Accueil</button>
-            <button onclick="window.location.href='<?= $baseUrl ?>?categorie=Film'">Films</button>
-            <button onclick="window.location.href='<?= $baseUrl ?>?categorie=série'">Séries</button>
+            <button onclick="window.location.href='<?= $baseUrl ?>?type=Film'">Films</button>
+            <button onclick="window.location.href='<?= $baseUrl ?>?type=série'">Séries</button>
             <?php if (isset($_SESSION['username']) && isAdmin($_SESSION['username'])): ?>
-                <button onclick="window.location.href='../app/admin/CRUD_accueil.php?file=CRUD'">CRUD</button>
+                <button class="CRUD" onclick="window.location.href='../app/admin/CRUD_accueil.php?file=CRUD'">CRUD</button>
             <?php endif; ?>
         </section>
         
@@ -45,7 +45,7 @@ require_once __DIR__.'/../lib/commentaire.php';
             <input type="search" placeholder="Rechercher un article...">
 
             <?php if (isset($_SESSION['username'])):?>
-                 <a href="compte.php"><?= htmlspecialchars($_SESSION['username']) ?></a>
+                 <a href="compte.php"><?= htmlspecialchars(getPseudo($_SESSION['username'])) ?></a>
             <?php else : ?>
             <a href="connexion.php">Connexion</a> |
             <?php endif; ?>
