@@ -2,7 +2,7 @@
 $page_title = "Inscription";
 $css_file   = "../style/connexion.css";
 require_once '../Components/header.php';
-require_once '../lib/fonction.php';
+require_once '../lib/user.php';
 
 $usersFile = '../../testbdAuteur.json';
 
@@ -12,6 +12,7 @@ $email  = isset($_GET['email']) ? htmlspecialchars($_GET['email']) : '';
 // Gestion POST
 $message = '';
 $pseudo  = '';
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['inscriptionFinale'])) {
     // Récupération des champs
     $email  = trim($_POST['email'] ?? '');
@@ -23,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['inscriptionFinale']))
         $message = "Tous les champs sont obligatoires.";
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $message = "Adresse e-mail invalide.";
-    } elseif (emailExiste($email, $usersFile)) {
+    } elseif (emailExists($email, $usersFile)) {
         $message = "Cette adresse e-mail est déjà utilisée.";
     } else {
         if (addUser($pseudo, $email, $pwd, $usersFile)) {
@@ -41,8 +42,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['inscriptionFinale']))
 <fieldset>
     <h1>Page d'inscription</h1>
 
-    <!-- Poste sur cette même page pour exécuter le code ci-dessus -->
-    <form action="" method="POST">
+    <!-- // Poste sur cette même page pour exécuter le code ci-dessus -->
+    <form action="inscription.php" method="POST">
         <p>Adresse e-mail :</p>
         <input type="email" id="email" name="email"
                placeholder="Saisissez votre adresse e-mail"
@@ -50,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['inscriptionFinale']))
         <br>
 
         <p>Pseudo :</p>
-        <input type="text" id="pseudo" name="pseudo"
+        <input type="text" id="pseudo" name="pseudo" placeholder = "Saississez un pseudo"
                value="<?= htmlspecialchars($pseudo) ?>" required>
         <br>
 

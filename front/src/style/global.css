@@ -52,6 +52,15 @@ nav input[type="search"]:focus {
     display: inline-block;     /* nécessaire si ce n’est pas déjà */
     width: auto;               /* taille dépend du texte */
 }
+
+.CRUD {
+    background-color: rgb(179, 53, 64);
+}
+
+.CRUD:hover {
+    background-color: rgb(119, 46, 52);
+}
+
 /* Bloc de droite (connexion / inscription) */
 nav .auth {
     display: flex;
