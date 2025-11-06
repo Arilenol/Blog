@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once '../lib/fonction.php';
 ?>
 <!DOCTYPE html>
 <html lang="fr" xml:lang ="fr">
