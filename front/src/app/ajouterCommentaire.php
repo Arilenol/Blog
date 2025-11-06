@@ -3,7 +3,7 @@
 $page_title = "Commentaire";
 $css_file = "../style/ajouterCommentaire.css";
 require_once '../Components/header.php';
-require_once '../lib/fonction.php';
+require_once '../lib/commentaire.php';
 
 if (!isset($_SESSION['username'])){
   header("Location: connexion.php");
