@@ -15,12 +15,21 @@
 
 .createArticle:hover{
     transform: translateY(-10px) scale(1.07);
-    background: rgb(43, 105, 126);
+}
+
+p {
+    text-align: center;
+    color: red;
 }
 
 .createArticle h1 {
     text-align: center;
-    color: white;
+    color: aliceblue;
+    margin-bottom: 10px;
+}
+
+.createArticle h2 {
+    color: aliceblue;
     margin-bottom: 10px;
 }
 
@@ -32,7 +41,7 @@
     outline: none;
     font-size: 16px;
     background: rgba(255, 255, 255, 0.25);
-    color: white;
+    color: aliceblue;
     backdrop-filter: blur(5px);
     transition: all 0.3s ease;
 }
@@ -60,7 +69,7 @@
     border-radius: 50px;
     border: none;
     background: linear-gradient(135deg, #00aaff, #0066ff);
-    color: white;
+    color: aliceblue;
     font-size: 16px;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -69,4 +78,49 @@
 
 .createArticle button:hover {
     box-shadow: 0 0 12px #00aaff;
+}
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 10px;
+    gap: 12px;
+}
+
+.categories label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #1e1e2f;
+    color: #f8f9fa;
+    border: 2px solid #444;
+    border-radius: 25px;
+    padding: 10px 16px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.categories label:hover {
+    background-color: #2d2d44;
+    border-color: #666;
+}
+
+select {
+    padding: 10px;
+    background-color: rgba(255,255,255,0.06);
+    color: #f2f2f2;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+select:focus {
+    outline: none;
+}
+
+select option {
+    color: #222;
+    background: #fff;
 }
