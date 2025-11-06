@@ -1,9 +1,9 @@
 
 <?php
     $page_title = "CRUD_accueil";
-    $css_file = "../style/CRUD_accueil.css";
-    require_once '../Components/header.php';
-    require_once '../lib/fonction.php';
+    $css_file = "../../style/CRUD_accueil.css";
+    require_once '../../Components/header.php';
+    require_once '../../lib/fonction.php';
     ?>
 <?php
     require_once 'CRUD_verif.php';
@@ -70,7 +70,7 @@
             ?>
         </select>
         <section>
-            <button  link onclick=window.location.href='creationArticle.php';> Créer Article</button>
+            <button  link onclick=window.location.href='../creationArticle.php';> Créer Article</button>
             <button  link onclick=window.location.href='CRUD_createUser.php';> Créer un utilisateur</button>
             <button onclick = "window.location.href='CRUD_categorie.php'">Gérer les catégories</button>
         </section>

@@ -362,4 +362,12 @@ function getPseudo(string $mail): string{
     return $pseudo;
 }
 
+function isAdmin(){
+    if ($_SESSION['username'] === 'admin'){
+        return true;
+    }else{
+        return false;
+    }
+}
+
 ?>
