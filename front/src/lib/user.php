@@ -93,4 +93,20 @@ function checkPasswordByEmail(string $email, string $password): bool {
     
     return false;
 }
+
+function getPseudo(string $mail): string{
+    $data = lireHistorique(BDAUTEUR);
+    $pseudo ='';
+    foreach ($data as $auteur) {
+        if ($mail === $auteur['email']){
+            $pseudo = $auteur['auteur'];
+        }
+    }
+    return $pseudo;
+}
+
+function isAdmin(){
+    return isset($_SESSION['username']) && $_SESSION['username'] === 'admin';
+}
+
 ?>
