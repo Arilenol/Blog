@@ -63,6 +63,41 @@ function search($searchTerm) {
 
     return $results;
 }
+function ajouterArticle(string $auteur, string $emailAuteur, string $titre, string $description, string $type, array $categories, string $fichierArticles = '../../testbdd.json'): bool {
+    // Lire le contenu actuel
+    $articles = lireHistorique($fichierArticles);
+
+    // Vérifier que l'utilisateur est connecté
+    if (!isset($_SESSION['username'])) {
+        return false;
+    }
+
+    $fichier = BDARTICLE;
+
+    // Si le fichier n'existe pas, le créer
+    if (!file_exists($fichier)) {
+        file_put_contents($fichier, json_encode([]));
+    }
+
+    // Créer la nouvelle entrée
+    $nouvelArticle = [
+        'id'           => getNewId($fichier),
+        'auteur'       => $auteur,
+        'emailAuteur'  => $emailAuteur,
+        'titre'        => $titre,
+        'description'  => $description,
+        'type'         => $type,
+        'categories'   => array_values($categories), // s’assurer que c’est un tableau numérique
+        'dateCreation' => date('Y-m-d H:i:s')
+    ];
+
+    // Ajouter à la liste
+    $articles[] = $nouvelArticle;
+
+    // Sauvegarder proprement (fonction commune à ajouterUser)
+    return sauvegarderHistorique($fichierArticles, $articles);
+}
+
 
 function searchUser($searchTerm) {
     // Lire le contenu du fichier JSON des auteurs
@@ -140,7 +175,7 @@ function ajouterCommentaire($article_id, $texte) {
 
     // Créer le nouveau commentaire
     $nouveau = [
-        "id" => getNewIdForCom(),
+        "id" => getNewId(BDCOMMENTAIRES),
         "email" =>$_SESSION['username'],
         "article_id" => (int)$article_id,
         "auteur" => $_SESSION['username'],
@@ -172,16 +207,20 @@ function ajouterCommentaire($article_id, $texte) {
 function ajouterUser(string $pseudo, string $email, string $password, string $fichierUsers = BDAUTEUR): bool {
     $users = lireHistorique($fichierUsers);
 
-    // id simple: max(id)+1
-    $newId = 1;
-    foreach ($users as $u) {
-        if (isset($u['id']) && (int)$u['id'] >= $newId) {
-            $newId = (int)$u['id'] + 1;
-        }
+    // Vérifier que l'utilisateur est connecté
+    if (!isset($_SESSION['username'])) {
+        return false;
+    }
+
+    $fichier = BDAUTEUR;
+
+    // Si le fichier n'existe pas, le créer
+    if (!file_exists($fichier)) {
+        file_put_contents($fichier, json_encode([]));
     }
 
     $users[] = [
-        'id'          => $newId,
+        'id'          => getNewId($fichier),
         'auteur'      => $pseudo,
         'email'       => $email,
         'password'    => (string)$password,   // clair comme tu l’as souhaité
@@ -280,8 +319,9 @@ function getCategories() {
     return $results;
 }
 
-function getNewIdForCom() {
-    $data = lireHistorique(BDCOMMENTAIRES);
+
+function getNewId(String $chemin) {
+    $data = lireHistorique($chemin);
 
     if (empty($data)) {
         return 1;
