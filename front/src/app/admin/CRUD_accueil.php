@@ -9,7 +9,8 @@
     require_once __DIR__.'/../../lib/fonction.php';
     ?>
 <?php
-    
+    require_once 'CRUD_verif.php';
+    verif_admin();
 
     if(!empty($_GET['modifierArticle'])){
         $_SESSION['option'] = 'modifier';
@@ -91,7 +92,7 @@
         $recherche = htmlspecialchars($_GET['recherche']);
         echo '<div class = "container">';
         if ($_SESSION['nomChoix'] === 'article') {
-            $resultats = searchArticle($recherche);//$resultats = search($conn,$recherche); avec la base de données
+            $resultats = searchArticle($recherche);//$resultats = searchArticle($conn,$recherche); avec la base de données
             foreach($resultats as $ligne){
                 echo "<article onclick=window.location.href='CRUD_article.php?id={$ligne['id']}&file=CRUD'>".$ligne['titre'].
                 ' <br>'.$ligne['auteur'].'<br>'.$ligne['type'].'<br>';
