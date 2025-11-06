@@ -13,31 +13,6 @@
         exit;
     }
     
-    if(!empty($_POST['option'])){
-        if ($_POST['option'] === 'modifier'){
-            $_SESSION['option'] = 'modifier';
-
-        } else if ($_POST['option'] === 'validerModif'){
-            $_SESSION['option'] = 'afficher';
-            $nouvText = htmlspecialchars($_POST['description']);
-            //modifTextArticle($conn,$nouvText,$id); pour modifier dans la base de données
-
-        }else if ($_POST['option'] === 'annuler'){
-            $_SESSION['option'] = 'afficher';
-        }else if ($_POST['option'] === 'validerSuppression'){
-            //DeleteArticle($conn,$id); pour supprimer dans la base de données
-            unset($_SESSION['option']);
-            header("Location: CRUD_accueil.php");
-            exit;
-        }else if($_POST['option'] === 'supprimer'){
-            $_SESSION['option'] = 'supprimer';
-        }
-    }
-    else{
-        if(!isset($_SESSION['option'])){
-            $_SESSION['option'] = 'afficher';
-        }
-    }
     
     
     echo '<form method = "GET" >';
@@ -49,6 +24,37 @@
     if ($id===-1){
         echo '<div class= "error">Un problème est survenu</div>';
     } else{
+        if (!empty($_POST['delCat'])){
+            //deleteCategorie($conn,$_POST['delCat']);
+        }
+        if (!empty($_POST['insertCat'])){
+            //insertCategorie($conn,$_POST['insertCat'],$id)
+        }
+        if(!empty($_POST['option'])){
+            if ($_POST['option'] === 'modifier'){
+                $_SESSION['option'] = 'modifier';
+
+            } else if ($_POST['option'] === 'validerModif'){
+                $_SESSION['option'] = 'afficher';
+                $nouvText = htmlspecialchars($_POST['description']);
+                //modifTextArticle($conn,$nouvText,$id); pour modifier dans la base de données
+
+            }else if ($_POST['option'] === 'annuler'){
+                $_SESSION['option'] = 'afficher';
+            }else if ($_POST['option'] === 'validerSuppression'){
+                //DeleteArticle($conn,$id); pour supprimer dans la base de données
+                unset($_SESSION['option']);
+                header("Location: CRUD_accueil.php");
+                exit;
+            }else if($_POST['option'] === 'supprimer'){
+                $_SESSION['option'] = 'supprimer';
+            }
+        }
+    else{
+        if(!isset($_SESSION['option'])){
+            $_SESSION['option'] = 'afficher';
+        }
+    }
         if (isset($_POST['supprimerCom'])){
             unset($_SESSION['option']);
             header("Location: CRUD_confirmation_suppression_com.php?id={$_POST["supprimerCom"]}&idArticle={$id}");
@@ -66,6 +72,23 @@
         echo '<div class = article>';
         echo '<h1>Titre de l\'article : '.$titre.'</h1>';
         echo '<h2>Auteur de l\'article: '.$auteur.'</h2>';
+        echo '<h3>Catégories : </h3>';
+        //$catArticle = getCategoriesOfArticle($conn,$id);
+        //$catNotArticle = getCategoriesNotArticle($conn,$id);
+        $catArticle = array(array('id' => 1, 'nom' => 'Aventure'),array('id' => 2, 'nom' => 'Fantaisie'));
+        $catNotArticle = array(array('id' => 3, 'nom' => 'Romance'),array('id' => 4, 'nom' => 'Policier'));
+        echo '<form method = "POST">';
+        foreach ($catArticle as $cat){
+            echo '<div class ="categorie">'.$cat['nom'].
+            '<button type = "submit" name = "delCat" value = "'.$cat['id'].'">×</button></div>';
+            
+        }
+        echo '<h3>Ajouter des catégories : </h3>';
+        foreach ($catNotArticle as $cat){
+            echo '<div class ="categorie">'.$cat['nom'].
+            '<button type = "submit" name = "insertCat" value = "'.$cat['id'].'">+</button></div>';
+        }
+        echo '<form>';
         echo '<h3> Contenu :</h3>';
         if ($_SESSION['option'] === 'modifier'){
             echo '<form method = "POST" class = "modif">

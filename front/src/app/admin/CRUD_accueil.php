@@ -62,16 +62,20 @@
         </form>
     </div>
     <div class ="droite">
-        <select>
-            <option> Appliquer un filtre </option>
-            <?php
-            $categories = lireHistorique('../../categorie.json');
-            foreach ($categories as $cat){
-                echo '<option> '.$cat['nom'].' ';
-                echo '</option>';
-            }
-            ?>
-        </select>
+        <?php
+        if($_SESSION['nomChoix'] === "article"){
+            echo '<select>';
+            echo '<option> Appliquer un filtre </option>';
+                $categories = lireHistorique('../../../categorie.json');
+                foreach ($categories as $cat){
+                    echo '<option> '.$cat['nom'].' ';
+                    echo '</option>';
+                }
+                
+            echo '</select>';
+        }
+        
+        ?>
         <section>
             <button onclick="window.location.href='../creationArticle.php'">Créer un article</button>
             <button onclick="window.location.href='CRUD_createUser.php?file=CRUD'">Créer un utilisateur</button>
@@ -84,8 +88,9 @@
 <?php
     if (!empty($_GET['recherche'])){
         $recherche = htmlspecialchars($_GET['recherche']);
+        echo '<div class = "container">';
         if ($_SESSION['nomChoix'] === 'article') {
-            $resultats = search($recherche);//$resultats = search($conn,$recherche); avec la base de données
+            $resultats = searchArticle($recherche);//$resultats = search($conn,$recherche); avec la base de données
             foreach($resultats as $ligne){
                 echo "<article onclick=window.location.href='CRUD_article.php?id={$ligne['id']}'>".$ligne['titre'].
                 ' <br>'.$ligne['auteur'].'<br>'.$ligne['type'].'<br>';
@@ -111,6 +116,7 @@
                 
             }
         }
+        echo '</div>';
     }
 ?>
 </body>

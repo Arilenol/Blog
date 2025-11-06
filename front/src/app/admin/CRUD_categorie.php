@@ -12,6 +12,12 @@
         exit;
     }
     
+    if(isset($_GET['ajouterCat']) && isset($_GET['nouvelleCat'])){
+        //insertCategorie($conn,$_GET['nouvelleCat']);
+        header("Location: CRUD_categorie.php");
+        exit;
+    }
+
     if(isset($_POST['supprimerCat'])){
         //deleteCategorie($conn,$_POST['supprimerCat']);
         header("Location: CRUD_confirm_suppressionCat.php?id={$_POST['supprimerCat']}");
@@ -28,6 +34,11 @@ echo '<button onclick="window.location.href=\'CRUD_accueil.php?file=CRUD\'">Accu
         echo '<button type = "submit" name = "supprimerCat" value = "'.$cat['id'].'">×</button>';
         echo '</div></form>';
     }
+
+    echo '<div class = "insertCat"> <form method = "GET">';
+    echo '<input type="text" name="nouvelleCat" placeholder="Nouvelle catégorie" required>';
+    echo '<button type = "submit" name = "ajouterCat" value = "ajouterCat">+ Ajouter une catégorie</button>';
+    echo '</form></div>';
 
 ?>
 </body>
