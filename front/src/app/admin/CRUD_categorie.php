@@ -28,17 +28,20 @@ echo '<button name = "retour" onclick="window.location.href=\'CRUD_accueil.php?f
 
     $categories = getCategories();
     echo '<h1>Catégories</h1>';
+    echo '<div class "article">';
+    echo '<div class ="categories">';
     foreach($categories as $cat){
         echo '<form method = "POST">';
-        echo '<div class ="categorie">'.$cat['nom'];
-        echo '<button type = "submit" name = "supprimerCat" value = "'.$cat['id'].'">×</button>';
+        echo '<div class ="categorie"><span>'.$cat['nom'];
+        echo '</span><button type = "submit" name = "supprimerCat" value = "'.$cat['id'].'">×</button>';
         echo '</div></form>';
     }
-
+    echo '</div>';
     echo '<div class = "insertCat"> <form method = "GET">';
     echo '<input type="text" name="nouvelleCat" placeholder="Nouvelle catégorie" required>';
     echo '<button type = "submit" name = "ajouterCat" value = "ajouterCat">+ Ajouter une catégorie</button>';
     echo '</form></div>';
+    echo '</div>';
 
 ?>
 </body>
