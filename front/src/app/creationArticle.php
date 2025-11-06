@@ -46,7 +46,7 @@ if (
         exit;
     }
 
-   if (ajouterArticle(getPseudo($_SESSION['username']),$_SESSION['username'],$title,$content,$type,$categories)){
+   if (addArticle(getPseudo($_SESSION['username']),$_SESSION['username'],$title,$content,$type,$categories)){
      // Redirection après succès
      header("Location: index.php?success=articleCreated");
      exit;
@@ -58,7 +58,7 @@ if (
 } 
 
 
-$categories = lireHistorique('../../categorie.json');
+$categories = readHistory('../../categorie.json');
 
 ?>
 
@@ -76,7 +76,7 @@ $categories = lireHistorique('../../categorie.json');
   <div class="categories">
     <?php
       foreach ($categories as $categorie) {
-          echo '<label><input type="checkbox" name="categories[]" value="' . htmlspecialchars($categorie['id']) . '"> ' . htmlspecialchars($categorie['nom']) . '</label><br>';
+          echo '<label><input type="checkbox" name="categories[]" value="' . htmlspecialchars($categorie['id']) . '"> ' . htmlspecialchars($categorie['']) . '</label><br>';
       }
     ?>
   </div>

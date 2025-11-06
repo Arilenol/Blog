@@ -6,7 +6,7 @@ require_once '../lib/fonction.php';
 
 // Nombre d’articles par page
 $articles_per_page = 6;
-$articles = lireHistorique('../../testbdd.json');
+$articles = readHistory('../../testbdd.json');
 if (isset($_GET['categorie'])){
     $categorie = $_GET['categorie'] ;
     foreach ($articles as $article) {
@@ -36,7 +36,7 @@ $start = ($current_page - 1) * $articles_per_page;
 
 // Découpage des articles pour cette page
 $articles_to_show = array_slice($articles, $start, $articles_per_page);
-$categories = lireHistorique('../../categorie.json');
+$categories = readHistory('../../categorie.json');
 ?>
 
     <h1>Bienvenue sur Cinéphilement Vôtre</h1>

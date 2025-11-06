@@ -57,7 +57,7 @@ function ajouterCommentaire($article_id, $texte) {
 
 
 function getCommentaires($idArticle) {
-    $commentaires = lireHistorique(BDCOMMENTAIRES);
+    $commentaires = readHistory(BDCOMMENTAIRES);
 
     $results = [];
 

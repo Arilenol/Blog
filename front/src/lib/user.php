@@ -4,7 +4,7 @@ define('BDAUTEUR', '../../testbdAuteur.json');
 
 /** Vérifie l’unicité de l’email dans le fichier auteurs */
 function emailExiste(string $email, string $fichierUsers): bool {
-    $users = lireHistorique($fichierUsers);
+    $users = readHistory($fichierUsers);
     foreach ($users as $u) {
         if (isset($u['email']) && strtolower($u['email']) === strtolower($email)) {
             return true;
@@ -53,8 +53,8 @@ function getUser($id) {
 }
 
 /** Ajoute un user dans testbdAuteur.json (sans exiger de session) */
-function ajouterUser(string $pseudo, string $email, string $password, string $fichierUsers = BDAUTEUR): bool {
-    $users = lireHistorique($fichierUsers);
+function addUser(string $pseudo, string $email, string $password, string $fichierUsers = BDAUTEUR): bool {
+    $users = readHistory($fichierUsers);
 
     // Vérifier que l'utilisateur est connecté
     if (!isset($_SESSION['username'])) {
@@ -82,7 +82,7 @@ function ajouterUser(string $pseudo, string $email, string $password, string $fi
 
 function checkPasswordByEmail(string $email, string $password): bool {
 
-    $userList = lireHistorique(BDAUTEUR);
+    $userList = readHistory(BDAUTEUR);
 
 
     foreach ($userList as $value) {
@@ -95,7 +95,7 @@ function checkPasswordByEmail(string $email, string $password): bool {
 }
 
 function getPseudo(string $mail): string{
-    $data = lireHistorique(BDAUTEUR);
+    $data = readHistory(BDAUTEUR);
     $pseudo ='';
     foreach ($data as $auteur) {
         if ($mail === $auteur['email']){
@@ -106,7 +106,7 @@ function getPseudo(string $mail): string{
 }
 
 function isAdmin(string $username) :bool{
-    $users = lireHistorique(BDAUTEUR);
+    $users = readHistory(BDAUTEUR);
     foreach ($users as $user) {
         if ($user['email'] === $username && $user['admin'] === 1){
             return true;
