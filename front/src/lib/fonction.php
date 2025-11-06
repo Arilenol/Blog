@@ -351,6 +351,17 @@ function getCategoriesFromIds(array $ids): array {
     return $noms;
 }
 
+function getPseudo(string $mail): string{
+    $data = lireHistorique(BDAUTEUR);
+    $pseudo ='';
+    foreach ($data as $auteur) {
+        if ($mail === $auteur['email']){
+            $pseudo = $auteur['auteur'];
+        }
+    }
+    return $pseudo;
+}
+
 function isAdmin(){
     if ($_SESSION['username'] === 'admin'){
         return true;
@@ -358,4 +369,5 @@ function isAdmin(){
         return false;
     }
 }
+
 ?>
