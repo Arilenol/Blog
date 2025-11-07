@@ -38,7 +38,7 @@ require_once __DIR__.'/../lib/commentaire.php';
             <button onclick="window.location.href='<?= $baseUrl ?>'">Accueil</button>
             <button onclick="window.location.href='<?= $baseUrl ?>?type=Film'">Films</button>
             <button onclick="window.location.href='<?= $baseUrl ?>?type=série'">Séries</button>
-            <?php if (isset($_SESSION['username']) && isAdmin($_SESSION['username'])): ?>
+            <?php if (isset($_SESSION['username']) && isAdmin($_SESSION['username']) && empty($_GET['file'])): ?>
                 <button class="CRUD" onclick="window.location.href='../app/admin/CRUD_accueil.php?file=CRUD'">CRUD</button>
             <?php endif; ?>
         </section>
