@@ -22,7 +22,7 @@ if ($id === -1 || $idArticle === -1) {
 }else{
     if (!empty($_POST['confirm'])){
         if ($_POST['confirm'] === 'yes'){
-            //deleteCom($conn,$id);
+            deleteCom($id);
             header("Location: CRUD_article.php?id={$idArticle}&file=CRUD");
             exit;
         }elseif ($_POST['confirm'] === 'no'){
@@ -36,7 +36,7 @@ if ($id === -1 || $idArticle === -1) {
     echo '</form><br>';
 
     echo '<div class="delete">';
-    echo '<p>Êtes-vous sûr de vouloir supprimer cet article ?</p>';
+    echo '<p>Êtes-vous sûr de vouloir supprimer ce commentaire ?</p>';
     echo '<form method="post">';
     echo '<button type="submit" name="confirm" value="yes">Oui, supprimer</button> ';
     echo '<button type="submit" name="confirm" value="no">Non, revenir à l\'article</button>';

@@ -9,6 +9,8 @@ require_once 'CRUD_verif.php';
 verif_admin();
 
 
+$id = isset($_GET['id']) ? (int) $_GET['id'] : -1;
+
 if (!empty($_GET['retour'])){
     unset($_SESSION['option']);
     header("Location: CRUD_accueil.php?file=CRUD");
@@ -30,8 +32,13 @@ if(!isset($_SESSION['option'])){
             //vérification du format de la date
             $d = DateTime::createFromFormat($format, $nouvDate);
             if ($d && $d->format($format) === $nouvDate) {
-                //modifUser($conn,$nouvAuteur,$nouvEmail,$nouvPassword,$nouvDate,$id); pour modifier dans la base de données
-                $_SESSION['option'] = 'afficher';
+                if($id === -1){
+                    echo '<div class= "error">Un problème est survenu</div>';
+                }else{
+                    modifUser($nouvAuteur,$nouvEmail,$nouvPassword,$nouvDate,$id);
+                    $_SESSION['option'] = 'afficher';
+                }
+                
             } else {
                 echo '<div class= "error">Format de date invalide. Utilisez AAAA-MM-JJ.</div>';
                 $_SESSION['option'] = 'modifier';
@@ -41,7 +48,7 @@ if(!isset($_SESSION['option'])){
         }elseif ($_POST['option'] === 'annuler'){
             $_SESSION['option'] = 'afficher';
         }elseif ($_POST['option'] === 'validerSuppression'){
-            //deleteUser($conn,$id); pour supprimer dans la base de données
+            deleteUser($id);
             unset($_SESSION['option']);
             header("Location: CRUD_accueil.php?file=CRUD");
             exit;
@@ -56,7 +63,7 @@ echo '<form method = "GET" >';
 echo '<button type = "submit" name = "retour" value = "retour"><< Retour</button>';
 echo '</form>';
 
-$id = isset($_GET['id']) ? (int) $_GET['id'] : -1;
+
 if($id === -1){
     echo '<div class= "error">Un problème est survenu</div>';
 } else {

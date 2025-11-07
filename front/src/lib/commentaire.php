@@ -111,5 +111,19 @@ function getCommentaires(int $idArticle) : array{
     return $results;
 }
 
+function deleteCom(int $idCom) : void {
+    // Lire les commentaires existants
+    $commentaires = readValuesFrom(BDCOMMENTAIRES);
 
+    // Filtrer le tableau pour supprimer le commentaire avec l?ID donné
+    $commentaires = array_filter($commentaires, function($com) use ($idCom) {
+        return (int)$com['id'] !== (int)$idCom;
+    });
+
+    // Réindexer le tableau pour éviter les trous dans les clés
+    $commentaires = array_values($commentaires);
+
+    // Enregistrer les modifications dans le fichier JSON
+    sauvegarderHistorique(BDCOMMENTAIRES, $commentaires);
+}
 ?>

@@ -72,13 +72,7 @@ function getCategoriesFromIds(array $ids): array {
 
 function insertCategorie(string $nomCat) : void {
     // Lire les catégories existantes
-    $categories = [];
-    if (file_exists(BDCATEGORIE)) {
-        $categories = json_decode(file_get_contents(BDCATEGORIE), true);
-        if (!is_array($categories)) {
-            $categories = [];
-        }
-    }
+    $categories = readValuesFrom('../../../categorie.json');
 
     // Générer un nouvel ID unique
     $newId = 1;
@@ -94,18 +88,12 @@ function insertCategorie(string $nomCat) : void {
     ];
 
     // Enregistrer les modifications dans le fichier JSON
-    sauvegarderHistorique(BDCATEGORIE, $categories);
+    sauvegarderHistorique('../../../categorie.json', $categories);
 }
 
 function deleteCategorie(int $idCat) : void {
     // Lire les catégories existantes
-    $categories = [];
-    if (file_exists(BDCATEGORIE)) {
-        $categories = json_decode(file_get_contents(BDCATEGORIE), true);
-        if (!is_array($categories)) {
-            $categories = [];
-        }
-    }
+    $categories = readValuesFrom(BDCATEGORIE);
 
     // Filtrer le tableau pour supprimer la catégorie avec l'ID donné
     $categories = array_filter($categories, function($cat) use ($idCat) {

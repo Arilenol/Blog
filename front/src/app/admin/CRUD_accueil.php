@@ -108,7 +108,6 @@
             }else{
                 $resultats = readValuesFrom('../../../testbdd.json');
             }
-            //$resultats = searchArticle($conn,$recherche); avec la base de données
             foreach($resultats as $ligne){
                 if($catId == null || in_array($catId,$ligne['categories'])){
                     echo "<article onclick=window.location.href='CRUD_article.php?id={$ligne['id']}&file=CRUD'>".$ligne['titre'].
@@ -128,7 +127,7 @@
                 $resultats = searchUser(htmlspecialchars($_GET['recherche']));
             }else{
                 $resultats = readValuesFrom('../../../users.json');
-            }//$resultats = searchUser($conn,$recherche); pour la base de données
+            }
             foreach($resultats as $ligne){
                 echo "<article onclick=window.location.href='CRUD_user.php?id={$ligne['id']}&file=CRUD'   >".$ligne['auteur'].'<br>'
                 .'nombre d\'articles : '.$ligne['nbArticles'].'<br>';
