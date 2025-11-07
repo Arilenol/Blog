@@ -11,7 +11,14 @@
 <?php
     require_once 'CRUD_verif.php';
     verif_admin();
+    
 
+    $categories = readValuesFrom('../../../categorie.json');
+    if(!empty($_GET['categorie'])){
+        $catId = (int)$_GET['categorie'] ;
+    }else{
+        $catId = null;
+    }
     if(!empty($_GET['modifierArticle'])){
         $_SESSION['option'] = 'modifier';
         header("Location: CRUD_article.php?id={$_GET['modifierArticle']}&file=CRUD");
@@ -58,7 +65,8 @@
         <form method = "GET">
             <input type="hidden" name="type" value="<?= htmlspecialchars($_SESSION['nomChoix']) ?>">
             <?php
-                echo '<input type="search" name ="recherche" placeholder="Rechercher un '.$_SESSION['nomChoix'].'">';
+                echo '<input type="search" name ="recherche" placeholder="Rechercher un '.$_SESSION['nomChoix'].'" autofocus>';
+                echo '<button type="submit" style="display:none;">Rechercher</button>';
             ?>
             <input type = "hidden" name = "file" value = "CRUD">
         </form>
@@ -66,15 +74,20 @@
     <div class ="droite">
         <?php
         if($_SESSION['nomChoix'] === "article"){
-            echo '<select>';
+
+            echo '<form method="GET">';
+            echo '<select name = "categorie" onchange="this.form.submit()">';
             echo '<option> Appliquer un filtre </option>';
-                $categories = readValuesFrom('../../../categorie.json');
+                
                 foreach ($categories as $cat){
-                    echo '<option> '.$cat['nom'].' ';
+                    $selected = (isset($_GET['categorie']) && $_GET['categorie'] == $cat['id']) ? 'selected' : '';
+                    echo '<option value= "'.$cat['id'].'"'.$selected.'> '.$cat['nom'].' ';
                     echo '</option>';
                 }
                 
             echo '</select>';
+            echo '<input type="hidden" name="file" value="CRUD">';
+            echo '</form>';
         }
         
         ?>
@@ -88,24 +101,34 @@
 
 
 <?php
-    if (!empty($_GET['recherche'])){
-        $recherche = htmlspecialchars($_GET['recherche']);
         echo '<div class = "container">';
         if ($_SESSION['nomChoix'] === 'article') {
-            $resultats = searchArticle($recherche);//$resultats = searchArticle($conn,$recherche); avec la base de données
+            if(isset($_GET['recherche'])){
+                $resultats = searchArticle(htmlspecialchars($_GET['recherche']));
+            }else{
+                $resultats = readValuesFrom('../../../testbdd.json');
+            }
+            //$resultats = searchArticle($conn,$recherche); avec la base de données
             foreach($resultats as $ligne){
-                echo "<article onclick=window.location.href='CRUD_article.php?id={$ligne['id']}&file=CRUD'>".$ligne['titre'].
-                ' <br>'.$ligne['auteur'].'<br>'.$ligne['type'].'<br>';
-                echo '<form method = "GET">';
-                echo '<button type = "submit" onclick = "event.stopPropagation()" name = "modifierArticle" value="'.
-                $ligne['id'].'">Modifier</button>';
-                echo '<button type = "submit" onclick = "event.stopPropagation()" name = "supprimerArticle" value="'.
-                $ligne['id'].'">Supprimer</button>';
-                echo '</form>';
-                echo '</article>';
+                if($catId == null || in_array($catId,$ligne['categories'])){
+                    echo "<article onclick=window.location.href='CRUD_article.php?id={$ligne['id']}&file=CRUD'>".$ligne['titre'].
+                    ' <br>'.$ligne['auteur'].'<br>'.$ligne['type'].'<br>';
+                    echo '<form method = "GET">';
+                    echo '<button type = "submit" onclick = "event.stopPropagation()" name = "modifierArticle" value="'.
+                    $ligne['id'].'">Modifier</button>';
+                    echo '<button type = "submit" onclick = "event.stopPropagation()" name = "supprimerArticle" value="'.
+                    $ligne['id'].'">Supprimer</button>';
+                    echo '</form>';
+                    echo '</article>';
+                }
+                
             }
         } else {
-            $resultats = searchUser($recherche);//$resultats = searchUser($conn,$recherche); pour la base de données
+            if(isset($_GET['recherche'])){
+                $resultats = searchUser(htmlspecialchars($_GET['recherche']));
+            }else{
+                $resultats = readValuesFrom('../../../users.json');
+            }//$resultats = searchUser($conn,$recherche); pour la base de données
             foreach($resultats as $ligne){
                 echo "<article onclick=window.location.href='CRUD_user.php?id={$ligne['id']}&file=CRUD'   >".$ligne['auteur'].'<br>'
                 .'nombre d\'articles : '.$ligne['nbArticles'].'<br>';
@@ -120,7 +143,6 @@
             }
         }
         echo '</div>';
-    }
 ?>
 </body>
 </html>
