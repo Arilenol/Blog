@@ -1,6 +1,6 @@
 <?php
     $page_title = "CRUD_categorie";
-    $css_file = "../../style/CRUD_categorie.css";
+    $css_file = "../../style/CRUD_confirm_suppressionCat.css";
     require_once __DIR__.'/../../Components/header.php';
     require_once __DIR__.'/../../lib/fonction.php';
 
