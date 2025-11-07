@@ -71,6 +71,7 @@ if($id === -1){
         $password = $user['password'];
         $date = $user['dateCreation'];
     }
+    echo '<div class ="affichage">';
     if($_SESSION['option'] === 'afficher'){
         echo '<h1 name = "Auteur" >Profil de l\'auteur : '.$auteur.'</h1><br>';
         echo '<h3 name = "email" >adresse email : '.$email.'</h3><br>';
@@ -101,6 +102,7 @@ if($id === -1){
         echo '<button type = "submit" name = "option" value = "annuler">Annuler</button>';
         echo '<button type = "submit" name = "option" value = "validerSuppression">Supprimer le compte</button></form>';
     }
+    echo '</div>';
 }
 ?>
 
