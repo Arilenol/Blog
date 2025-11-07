@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['inscriptionFinale']))
     $email  = trim($_POST['email'] ?? '');
     $pseudo = trim($_POST['pseudo'] ?? '');
     $pwd    = (string)($_POST['password'] ?? '');
-
+    var_dump($pseudo, $email,$pwd);
     // Validations simples
     if ($email === '' || $pseudo === '' || $pwd === '') {
         $message = "Tous les champs sont obligatoires.";
@@ -27,9 +27,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['inscriptionFinale']))
     } elseif (emailExists($email, $usersFile)) {
         $message = "Cette adresse e-mail est déjà utilisée.";
     } else {
-        if (addUser($pseudo, $email, $pwd, $usersFile)) {
+        if (ajouterUser($pseudo, $email, $pwd)) {
             // Connexion directe après inscription
-            $_SESSION['username'] = $pseudo;
+            $_SESSION['username'] = $email;
             header("Location: index.php");
             exit;
         } else {

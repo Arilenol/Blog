@@ -53,7 +53,7 @@ nav input[type="search"]:focus {
     width: auto;               /* taille dépend du texte */
 }
 
-.CRUD {
+button.CRUD {
     background-color: rgb(179, 53, 64);
 }
 

@@ -1,7 +1,11 @@
 <?php
 require_once 'fonction.php';
-define('BDARTICLE', '../../testbdd.json');
 
+if (isset($_GET['file']) && $_GET['file'] === 'CRUD'){
+    define('BDARTICLE', '../../../testbdd.json');
+} else {
+    define('BDARTICLE', '../../testbdd.json');
+}
 
 /**
  * Recherche des articles dont le titre ou la description contient un mot-clé donné.
@@ -172,5 +176,45 @@ function supprimerArticle(int $id, string $fichierJSON) : bool{
 
     return $supprime; // true si supprimé, false sinon
 }
+
+/**
+ * Récupère un extrait (les 10 premiers mots) de la description d’un article.
+ *
+ * Cette fonction lit le fichier JSON défini par `BDARTICLE`, recherche l’article
+ * correspondant à l’identifiant fourni, puis retourne les dix premiers mots
+ * de sa description suivis de "..." s’il y a plus de dix mots.
+ *
+ * @param int $id  L’identifiant de l’article dont on veut obtenir un aperçu.
+ *
+ * @return string  Retourne la description tronquée de l’article (ou une chaîne vide si non trouvé).
+ */
+function getDescriptionPreview(int $id): string {
+    // Charger la base des articles
+    $articles = readValuesFrom(BDARTICLE);
+
+    // Trouver l'article correspondant
+    foreach ($articles as $article) {
+        if ((int)$article['id'] === $id) {
+            // Séparer la description en mots
+            $words = preg_split('/\s+/', trim($article['description']));
+            if (!$words) {
+                return '';
+            }
+
+            // Si plus de 10 mots, couper et ajouter des points
+            if (count($words) > 10) {
+                $excerpt = implode(' ', array_slice($words, 0, 10)) . '...';
+            } else {
+                $excerpt = implode(' ', $words);
+            }
+
+            return $excerpt;
+        }
+    }
+
+    // Si aucun article trouvé
+    return '';
+}
+
 
 ?>

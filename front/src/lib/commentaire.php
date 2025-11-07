@@ -1,7 +1,12 @@
 <?php
 require_once 'fonction.php';
 require_once 'user.php';
-define('BDCOMMENTAIRES', '../../testCommentaires.json');
+
+if (isset($_GET['file']) && $_GET['file'] === 'CRUD'){
+    define('BDCOMMENTAIRES', '../../../testCommentaires.json');
+} else {
+    define('BDCOMMENTAIRES', '../../testCommentaires.json');
+}
 
 
 /**
