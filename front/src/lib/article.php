@@ -37,7 +37,8 @@ function searchArticle(string $searchTerm) : array {
                 'id' => $article['id'],
                 'titre' => $article['titre'],
                 'auteur' => $article['auteur'],
-                'type' => $article['type']
+                'type' => $article['type'],
+                'categories' => $article['categories']
             ];
         }
     }
