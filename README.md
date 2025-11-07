@@ -10,11 +10,12 @@ Ce document explique comment préparer, configurer et lancer l'application local
 - PHP (vérifier que `php` est dans le PATH) — version compatible avec le projet (PHP 7.4+ recommandé)
 - Un navigateur
 
-Si vous utilisez WampServer et que PHP n'est pas dans le PATH, modifier la variable d'environnement PATH et ajoutez :
+Si vous utilisez WampServer et que PHP n'est pas dans le PATH, modifier la variable d'environnement PATH et ajoutez par exemple:
 
-`C:\..\wamp64\bin\php\php7.4.XX\`
+`C:\...\wamp64\bin\php\php7.4.XX\`
 
-Adaptez ce chemin en fonction de la localisation de WAMP et remplacez les `XX`
+Le `C:\...\` représentant le chemin pour venir jusqu'à WAMP64.
+Adaptez donc ce chemin en fonction de la localisation de WAMP et remplacez les `XX` par la version souhaitée.
 
 
 ## 2) Structure utile du projet
@@ -29,11 +30,11 @@ Quelques chemins importants (depuis la racine du projet `e:\Wamp\www\blog2`):
 
 ## 3) Lancement du projet 
 
-Lancer l'invite de commande depuis la racine du projet `E:\..\Wamp\www\blog2` (`E:\..` est à remplacer en fonction de la localisation de votre dossier)
-Une fois l'invite de commande lancé depuis ce machin, saississez : 
+Ouvrir l'invite de commande depuis la racine du projet `E:\...\Wamp\www\blog2` (`E:\...\` est à remplacer en fonction de la localisation de votre dossier)
+Une fois l'invite de commande ouvert depuis ce chemin, saississez : 
 
 `php -S localhost:4212`
-Des suites d'opérations seront énumérées si la commande a été réussite.
+Des suites d'opérations seront énumérées si la commande a été réalisée avec succès.
 
 
 ## 4) Ouverture du projet depuis le navigateur
