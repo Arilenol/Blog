@@ -4,7 +4,21 @@ require_once 'user.php';
 define('BDCOMMENTAIRES', '../../testCommentaires.json');
 
 
-function ajouterCommentaire($article_id, $texte) {
+/**
+ * Ajoute un nouveau commentaire à un article.
+ *
+ * Cette fonction crée un commentaire associé à un article donné, en utilisant
+ * l’adresse e-mail de l’utilisateur actuellement connecté (stockée dans `$_SESSION['username']`).
+ * Le commentaire est ajouté dans le fichier JSON défini par la constante `BDCOMMENTAIRES`.
+ * Si le fichier n’existe pas, il est automatiquement créé.
+ *
+ * @param int $article_id  L’identifiant de l’article auquel le commentaire est rattaché.
+ * @param string     $texte       Le contenu du commentaire à ajouter.
+ *
+ * @return bool  Retourne true si le commentaire a été ajouté avec succès,
+ *               sinon false (par exemple si l’utilisateur n’est pas connecté ou si une erreur d’écriture survient).
+ */
+function ajouterCommentaire(int $article_id, string $texte) : bool {
     // Vérifier que l'utilisateur est connecté
     if (!isset($_SESSION['username'])) {
         return false;
@@ -22,7 +36,6 @@ function ajouterCommentaire($article_id, $texte) {
     if (!is_array($data)) {
         $data = [];
     }
-    
 
     // Créer le nouveau commentaire
     $nouveau = [
@@ -50,14 +63,29 @@ function ajouterCommentaire($article_id, $texte) {
         fclose($fp);
         return true;
     }
-
     return false;
 }
 
 
 
-
-function getCommentaires($idArticle) {
+/**
+ * Récupère tous les commentaires associés à un article donné.
+ *
+ * Cette fonction lit le fichier JSON défini par la constante `BDCOMMENTAIRES`
+ * et extrait les commentaires dont l’identifiant d’article correspond à celui fourni.
+ * Elle renvoie un tableau contenant les informations principales de chaque commentaire.
+ *
+ * @param int $idArticle  L’identifiant de l’article dont on veut obtenir les commentaires.
+ *
+ * @return array  Un tableau associatif contenant la liste des commentaires de l’article.
+ *                Chaque élément inclut :
+ *                - 'id' (int) : l’identifiant du commentaire
+ *                - 'auteur' (string) : le nom de l’auteur du commentaire
+ *                - 'commentaire' (string) : le texte du commentaire
+ *                - 'date' (string) : la date de publication (format YYYY-MM-DD)
+ */
+function getCommentaires(int $idArticle) : array{
+    // Charger le fichier JSON
     $commentaires = readValuesFrom(BDCOMMENTAIRES);
 
     $results = [];
@@ -77,8 +105,6 @@ function getCommentaires($idArticle) {
 
     return $results;
 }
-
-
 
 
 ?>

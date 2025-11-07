@@ -3,10 +3,21 @@ require_once 'fonction.php';
 
 define('BDCATEGORIE', '../../categorie.json');
 
-function getCategories() {
+/**
+ * Récupère la liste complète des catégories disponibles.
+ *
+ * Cette fonction lit le contenu du fichier JSON contenant les catégories
+ * (situé à l’emplacement `../../categorie.json`), puis renvoie un tableau
+ * contenant les identifiants et les noms de toutes les catégories.
+ *
+ * @return array  Un tableau associatif contenant toutes les catégories.
+ *                Chaque élément inclut :
+ *                - 'id' (int) : l’identifiant de la catégorie
+ *                - 'nom' (string) : le nom de la catégorie
+ */
+function getCategories() : array {
 
-
-    // Décoder le JSON en tableau associatif
+    // Charger le fichier JSON
     $categories = readValuesFrom('../../categorie.json');
 
     $results = [];
@@ -16,13 +27,27 @@ function getCategories() {
             'id' => $cat['id'],
             'nom' => $cat['nom']
         ];
-    };
+    }
 
     return $results;
 }
 
+/**
+ * Récupère les noms des catégories correspondant à une liste d'identifiants.
+ *
+ * Cette fonction lit le fichier JSON défini par la constante `BDCATEGORIE`
+ * pour établir une correspondance entre les IDs et les noms des catégories.
+ * Elle renvoie ensuite un tableau contenant uniquement les noms associés
+ * aux identifiants fournis.
+ *
+ * @param array $ids  Tableau contenant les identifiants des catégories à rechercher.
+ *
+ * @return array  Un tableau contenant les noms des catégories correspondant aux IDs fournis.
+ *                Si un ID ne correspond à aucune catégorie, il est ignoré.
+ */
 function getCategoriesFromIds(array $ids): array {
    
+    // Charger le fichier JSON
     $categories = readValuesFrom(BDCATEGORIE);
     $map = [];
     foreach ($categories as $cat) {

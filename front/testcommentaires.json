@@ -1,13 +1,5 @@
 [
     {
-        "id": 16,
-        "email": "romainduvalcifoux@gmail.com",
-        "article_id": 1,
-        "auteur": "romainduvalcifoux@gmail.com",
-        "commentaire": "sdecezvzev",
-        "date": "2025-11-06"
-    },
-    {
         "id": 1,
         "email": "tom@cinephile.com",
         "article_id": 1,

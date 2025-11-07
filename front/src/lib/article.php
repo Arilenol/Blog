@@ -2,10 +2,26 @@
 require_once 'fonction.php';
 define('BDARTICLE', '../../testbdd.json');
 
-function searchArticle($searchTerm) {
+
+/**
+ * Recherche des articles dont le titre ou la description contient un mot-clé donné.
+ *
+ * Cette fonction lit le fichier JSON défini par la constante `BDARTICLE` et effectue
+ * une recherche insensible à la casse dans les champs `titre` et `description`.
+ * Elle renvoie une liste simplifiée des articles correspondants.
+ *
+ * @param string $searchTerm  Le mot-clé à rechercher dans les titres et descriptions.
+ *
+ * @return array  Un tableau associatif des articles trouvés.
+ *                Chaque élément contient :
+ *                - 'id' (int) : l’identifiant de l’article
+ *                - 'titre' (string) : le titre de l’article
+ *                - 'auteur' (string) : l’auteur de l’article
+ *                - 'type' (string) : le type ou genre de l’article
+ */
+function searchArticle(string $searchTerm) : array {
     // Lire le contenu du fichier JSON
-    $jsonData = file_get_contents(BDARTICLE);
-    $articles = json_decode($jsonData, true); // true = tableau associatif
+    $articles = readValuesFrom(BDARTICLE);
 
     $searchTerm = strtolower($searchTerm); // insensible à la casse
     $results = [];
@@ -25,7 +41,29 @@ function searchArticle($searchTerm) {
     return $results;
 }
 
-function addArticle(string $auteur, string $emailAuteur, string $titre, string $description, string $type, array $categories, string $fichierArticles = '../../testbdd.json'): bool {
+/**
+ * Ajoute un nouvel article dans la base JSON des articles.
+ *
+ * Cette fonction enregistre un article avec les informations fournies
+ * (auteur, titre, description, type, catégories, etc.) dans le fichier
+ * défini par la constante `BDARTICLE`.
+ * Si le fichier n’existe pas, il est automatiquement créé.
+ * L’ajout échoue si aucun utilisateur n’est connecté.
+ *
+ * @param string $auteur          Le nom ou pseudo de l’auteur de l’article.
+ * @param string $emailAuteur     L’adresse e-mail de l’auteur.
+ * @param string $titre           Le titre de l’article.
+ * @param string $description     Le contenu ou résumé de l’article.
+ * @param string $type            Le type ou genre de l’article.
+ * @param array  $categories      Les catégories associées à l’article.
+ * @param string $fichierArticles Le chemin du fichier JSON contenant les articles
+ *                                (par défaut `'../../testbdd.json'`).
+ *
+ * @return bool  Retourne true si l’article a été ajouté avec succès,
+ *               sinon false (par exemple si l’utilisateur n’est pas connecté
+ *               ou en cas d’erreur d’écriture).
+ */
+function addArticle(string $auteur, string $emailAuteur, string $titre, string $description, string $type, array $categories, string $fichierArticles = BDARTICLE): bool {
     // Lire le contenu actuel
     $articles = readValuesFrom($fichierArticles);
 
@@ -62,8 +100,19 @@ function addArticle(string $auteur, string $emailAuteur, string $titre, string $
 
 
 
-
-function getArticle($id) {
+/**
+ * Récupère les informations complètes d’un article à partir de son identifiant.
+ *
+ * Cette fonction lit le contenu du fichier JSON défini par la constante `BDARTICLE`
+ * et recherche l’article correspondant à l’identifiant fourni.
+ * Si trouvé, elle renvoie un tableau contenant toutes les informations de cet article.
+ *
+ * @param int $id  L’identifiant de l’article à récupérer.
+ *
+ * @return array|null  Retourne le tableau associatif de l’article si trouvé,
+ *                     sinon null si aucun article ne correspond.
+ */
+function getArticle(int $id) : ?array {
     // Lire le contenu du fichier JSON
     $jsonData = file_get_contents(BDARTICLE);
     $articles = json_decode($jsonData, true); // true = tableau associatif
@@ -78,8 +127,20 @@ function getArticle($id) {
     return null; // si aucun article ne correspond à l'id
 }
 
-
-function supprimerArticle($id, $fichierJSON) {
+/**
+ * Supprime un article du fichier JSON à partir de son identifiant.
+ *
+ * Cette fonction lit le fichier JSON spécifié, supprime l’article correspondant
+ * à l’identifiant fourni, puis réécrit le fichier sans cet article.
+ * Elle renvoie true si la suppression a bien eu lieu, sinon false.
+ *
+ * @param int $id         L’identifiant de l’article à supprimer.
+ * @param string     $fichierJSON Le chemin du fichier JSON contenant les articles.
+ *
+ * @return bool  Retourne true si l’article a été supprimé avec succès,
+ *               sinon false (fichier introuvable, JSON invalide ou ID inexistant).
+ */
+function supprimerArticle(int $id, string $fichierJSON) : bool{
     // Lire le fichier JSON
     if (!file_exists($fichierJSON)) {
         return false; // fichier introuvable
@@ -111,9 +172,5 @@ function supprimerArticle($id, $fichierJSON) {
 
     return $supprime; // true si supprimé, false sinon
 }
-
-
-
-
 
 ?>
