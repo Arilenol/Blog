@@ -15,7 +15,7 @@ if (!empty($_POST)){
     $password = htmlspecialchars($_POST['password']);
     $date = date('Y-m-d');
     $nbA = 0;
-    //createUser($conn,$auteur,$email,$password,$date,$nbA); pour créer dans la base de données
+    createUser($conn,$auteur,$email,$password,$date,$nbA);
     header("Location: CRUD_accueil.php?file=CRUD");
     exit;
 }

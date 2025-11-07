@@ -75,20 +75,15 @@ function searchUser(string $searchTerm) : array {
  * @return array|null  Retourne un tableau associatif contenant les informations de l’auteur
  *                     (sans la clé 'id') si trouvé, sinon `null`.
  */
-function getUser(int $id) : ?array{
-    // Charger le fichier JSON 
+function getUser(int $id) : ?array {
     $authors = readValuesFrom(BDAUTEUR);
 
-    // Parcourir les utilisateurs pour trouver celui qui correspond à l'id
-    foreach ($users as $user) {
-        if ($user['id'] == $id) {
-            // Supprimer l'id avant de renvoyer les données
-            unset($user['id']);
-            return $user;
+    foreach ($authors as $user) {
+        if ((int)$user['id'] === $id) {
+            return $user; // on renvoie tout, y compris l'ID
         }
     }
 
-    // Si aucun utilisateur trouvé
     return null;
 }
 
@@ -206,5 +201,32 @@ function isAdmin(string $username) : bool {
     } 
     return false;
 }
+
+function createUser($conn, string $auteur, string $email, string $password, string $date, int $nbArticles) : void {
+    // Lire les utilisateurs existants depuis le fichier JSON
+    $users = readValuesFrom('../../../users.json'); // adapte le chemin si nécessaire
+
+    // Générer un nouvel ID unique
+    $newId = 1;
+    if (!empty($users)) {
+        $ids = array_column($users, 'id');
+        $newId = max($ids) + 1;
+    }
+
+    // Ajouter le nouvel utilisateur
+    $users[] = [
+        'id' => $newId,
+        'auteur' => $auteur,
+        'nbArticles' => $nbArticles,
+        'dateCreation' => $date,
+        'email' => $email,
+        'password' => $password,
+        'admin' => 0 // par défaut, l'utilisateur n'est pas admin
+    ];
+
+    // Sauvegarder les modifications dans le fichier JSON
+    sauvegarderHistorique('../../../users.json', $users);
+}
+
 
 ?>

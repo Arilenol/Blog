@@ -69,4 +69,53 @@ function getCategoriesFromIds(array $ids): array {
 
     return $noms;
 }
+
+function insertCategorie(string $nomCat) : void {
+    // Lire les catégories existantes
+    $categories = [];
+    if (file_exists(BDCATEGORIE)) {
+        $categories = json_decode(file_get_contents(BDCATEGORIE), true);
+        if (!is_array($categories)) {
+            $categories = [];
+        }
+    }
+
+    // Générer un nouvel ID unique
+    $newId = 1;
+    if (!empty($categories)) {
+        $ids = array_column($categories, 'id');
+        $newId = max($ids) + 1;
+    }
+
+    // Ajouter la nouvelle catégorie
+    $categories[] = [
+        'id' => $newId,
+        'nom' => $nomCat
+    ];
+
+    // Enregistrer les modifications dans le fichier JSON
+    sauvegarderHistorique(BDCATEGORIE, $categories);
+}
+
+function deleteCategorie(int $idCat) : void {
+    // Lire les catégories existantes
+    $categories = [];
+    if (file_exists(BDCATEGORIE)) {
+        $categories = json_decode(file_get_contents(BDCATEGORIE), true);
+        if (!is_array($categories)) {
+            $categories = [];
+        }
+    }
+
+    // Filtrer le tableau pour supprimer la catégorie avec l'ID donné
+    $categories = array_filter($categories, function($cat) use ($idCat) {
+        return $cat['id'] !== $idCat;
+    });
+
+    // Réindexer le tableau pour éviter les clés manquantes
+    $categories = array_values($categories);
+
+    // Enregistrer les modifications dans le fichier JSON
+    sauvegarderHistorique(BDCATEGORIE, $categories);
+}
 ?>
