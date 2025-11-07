@@ -2,17 +2,14 @@
 $page_title = "Accueil";
 $css_file = "../style/index.css";
 require_once __DIR__ . '\..\Components\header.php';
-require_once __DIR__.'/../lib/categories.php';
-require_once __DIR__.'/../lib/article.php';
-
-$categories = getCategories($conn);
-$articles   = getArticles($conn);
-
+require_once '../lib/fonction.php';
 
 // Nombre d’articles par page
 $articles_per_page = 6;
 
 //on charge les types
+$articles = readValuesFrom('../../testbdd.json');
+$categories = readValuesFrom('../../categorie.json');
 if (isset($_GET['type'])){
     $type = $_GET['type'] ;
 
@@ -84,7 +81,7 @@ elseif (!empty($_GET['categorie'])) {
     }
 }
 elseif (!empty($_GET['auteur'])) {
-    $heading = 'Auteur : ' . htmlspecialchars(getPseudo($conn,$_GET['auteur']));
+    $heading = 'Auteur : ' . htmlspecialchars(getPseudo($_GET['auteur']));
 }
 
 ?>
@@ -118,7 +115,7 @@ elseif (!empty($_GET['auteur'])) {
             echo '<p>Auteur : <a href="index.php?auteur='.htmlspecialchars($article['emailAuteur']).'">' . htmlspecialchars($article['auteur']) . '</a></p>';
             echo '<br>';
             echo 'Description :';
-            echo getDescriptionPreview($conn,$article['id']);
+            echo getDescriptionPreview($article['id']);
             echo '<br>';
             echo '<br>';
             echo '<p>Type : ' . htmlspecialchars($article['type']) . '</p>';

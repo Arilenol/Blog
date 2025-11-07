@@ -28,7 +28,7 @@ $IMPORT_PLAN = [
     [
         'file'       => $CSV_USERS,
         'table'      => 'user',
-        'columns'    => ['id', 'email', 'mdp', 'pseudo', 'admin', 'created_at'],
+        'columns'    => ['id', 'pseudo', 'email', 'mdp', 'admin', 'created_at'],
         'withHeader' => false,
         'transform'  => function (array $row) {
             if (isset($row[4])) $row[4] = (int)$row[4] ? 1 : 0;

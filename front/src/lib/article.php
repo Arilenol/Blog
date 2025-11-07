@@ -1,289 +1,221 @@
 <?php
+require_once 'fonction.php';
+
+if (isset($_GET['file']) && $_GET['file'] === 'CRUD'){
+    define('BDARTICLE', '../../../testbdd.json');
+} else {
+    define('BDARTICLE', '../../testbdd.json');
+}
+
 /**
- * Fonctions Article – version SQLite (PDO)
- * Nécessite une connexion PDO SQLite dans $conn (via sw/config.php)
+ * Recherche des articles dont le titre ou la description contient un mot-clé donné.
  *
- * Schéma attendu :
- *  - user(id, pseudo, email, mdp, admin, created_at)
- *  - article(id, titre, sujet, date_publication, user_id, type)  -- type TEXT: 'film' | 'série'
- *  - categorie(id, nom)
- *  - article_categorie(article_id, categorie_id)
- *  - commentaire(id, description, created_at, article_id, user_id)
+ * Cette fonction lit le fichier JSON défini par la constante `BDARTICLE` et effectue
+ * une recherche insensible à la casse dans les champs `titre` et `description`.
+ * Elle renvoie une liste simplifiée des articles correspondants.
+ *
+ * @param string $searchTerm  Le mot-clé à rechercher dans les titres et descriptions.
+ *
+ * @return array  Un tableau associatif des articles trouvés.
+ *                Chaque élément contient :
+ *                - 'id' (int) : l’identifiant de l’article
+ *                - 'titre' (string) : le titre de l’article
+ *                - 'auteur' (string) : l’auteur de l’article
+ *                - 'type' (string) : le type ou genre de l’article
  */
+function searchArticle(string $searchTerm) : array {
+    // Lire le contenu du fichier JSON
+    $articles = readValuesFrom(BDARTICLE);
 
-/**
- * Recherche des articles dont le titre ou le sujet contient le mot-clé.
- * Retourne une liste de {id, titre, auteur, type}.
- */
-function searchArticle(PDO $conn, string $searchTerm): array {
-    $search = '%' . trim($searchTerm) . '%';
+    $searchTerm = strtolower($searchTerm); // insensible à la casse
+    $results = [];
 
-    $sql = "
-        SELECT a.id,
-               a.titre,
-               u.pseudo AS auteur,
-               a.type
-        FROM article a
-        JOIN user u ON u.id = a.user_id
-        WHERE a.titre LIKE :q COLLATE NOCASE
-           OR a.sujet LIKE :q COLLATE NOCASE
-        ORDER BY a.date_publication DESC, a.id DESC
-    ";
-    $st = $conn->prepare($sql);
-    $st->bindValue(':q', $search);
-    $st->execute();
-    return $st->fetchAll(PDO::FETCH_ASSOC);
-}
-
-/**
- * Récupère un article complet par id, avec auteur et catégories.
- * Retourne null si introuvable.
- */
-function getArticle(PDO $conn, int $id): ?array {
-    $sql = "
-        SELECT a.id,
-               a.titre,
-               a.sujet        AS description,
-               a.date_publication,
-               a.types,
-               u.pseudo       AS auteur,
-               u.email        AS emailAuteur,
-               a.user_id
-        FROM article a
-        JOIN user u ON u.id = a.user_id
-        WHERE a.id = ?
-        LIMIT 1
-    ";
-    $st = $conn->prepare($sql);
-    $st->execute([$id]);
-    $article = $st->fetch(PDO::FETCH_ASSOC);
-    if (!$article) return null;
-
-    // Catégories associées
-    $sqlCat = "
-        SELECT c.id, c.nom
-        FROM categorie c
-        JOIN article_categorie ac ON ac.categorie_id = c.id
-        WHERE ac.article_id = ?
-        ORDER BY c.nom ASC
-    ";
-    $stC = $conn->prepare($sqlCat);
-    $stC->execute([$id]);
-    $cats = $stC->fetchAll(PDO::FETCH_ASSOC);
-
-    $article['categories'] = $cats; // ex: [['id'=>1,'nom'=>'Drame'], ...]
-    return $article;
-}
-/**
- * Retourne un extrait (10 premiers mots) du sujet d’un article.
- * Chaîne vide si introuvable.
- */
-function getDescriptionPreview(PDO $conn, int $id): string {
-    $st = $conn->prepare("SELECT sujet FROM article WHERE id = ?");
-    $st->execute([$id]);
-    $sujet = $st->fetchColumn();
-    if ($sujet === false || $sujet === null) return '';
-
-    $texte = trim(strip_tags((string)$sujet));
-    if ($texte === '') return '';
-
-    $mots = preg_split('/\s+/', $texte);
-    if (!$mots) return '';
-
-    if (count($mots) > 10) {
-        return implode(' ', array_slice($mots, 0, 10)) . '...';
-    }
-    return implode(' ', $mots);
-}
-
-/**
- 
-Catégories associées à un article.
-Retourne un tableau de lignes: ['id' => int, 'nom' => string] */
-function getCategoriesOfArticle(PDO $conn, int $id): array {
-    $sql = "
-        SELECT c.id, c.nom
-        FROM categorie c
-        INNER JOIN article_categorie ac ON ac.categorie_id = c.id
-        WHERE ac.article_id = ?
-        ORDER BY c.nom ASC
-    ";
-    $st = $conn->prepare($sql);
-    $st->execute([$id]);
-    return $st->fetchAll(PDO::FETCH_ASSOC);
-}
-
-/**
- 
-Liste de synopsis (50 mots) des articles, triés par date desc.
-Retourne un tableau de lignes :
-[
-'id'               => int,
-'titre'            => string,
-'auteur'           => string,   // pseudo
-'user_id'          => int,
-'date_publication' => string,   // 'YYYY-MM-DD HH:MM:SS'
-'description'      => string,   // 50 mots max + "..."
-'type'             => string    // 'film' | 'série' (ou texte libre)
-]*/
-function synopsis(PDO $conn): array {
-    $sql = "
-        SELECT a.id,
-               a.titre,
-               a.sujet            AS description,
-               a.date_publication,
-               COALESCE(a.types, '') AS type,
-               u.pseudo           AS auteur,
-               u.id               AS user_id
-        FROM article a
-        JOIN user u ON u.id = a.user_id
-        ORDER BY a.date_publication DESC, a.id DESC
-    ";
-    $st = $conn->prepare($sql);
-    $st->execute();
-    $rows = $st->fetchAll(PDO::FETCH_ASSOC);
-
-    $resultats = [];
-    foreach ($rows as $r) {
-        // Nettoyage et résumé 50 mots
-        $texte = (string)($r['description'] ?? '');
-        $texte = strip_tags($texte);                 // enlève le HTML
-        $texte = preg_replace('/\s+/u', ' ', $texte); // normalise espaces
-        $mots  = $texte !== '' ? preg_split('/\s+/u', trim($texte)) : [];
-
-        if ($mots && count($mots) > 50) {
-            $resume = implode(' ', array_slice($mots, 0, 50)) . '...';
-        } else {
-            $resume = $texte;
+    foreach ($articles as $article) {
+        if (strpos(strtolower($article['titre']), $searchTerm) !== false ||
+            strpos(strtolower($article['description']), $searchTerm) !== false) {
+            $results[] = [
+                'id' => $article['id'],
+                'titre' => $article['titre'],
+                'auteur' => $article['auteur'],
+                'type' => $article['type'],
+                'categories' => $article['categories']
+            ];
         }
-
-        $resultats[] = [
-            'id'               => (int)$r['id'],
-            'titre'            => (string)$r['titre'],
-            'auteur'           => (string)$r['auteur'],
-            'user_id'          => (int)$r['user_id'],
-            'date_publication' => (string)$r['date_publication'],
-            'description'      => $resume,
-            'type'             => (string)$r['type'],
-        ];
     }
-    return $resultats;
+
+    return $results;
 }
 
 /**
- 
-Compte le nombre d’articles écrits par un utilisateur.*/
-function countArticlesByUser(PDO $conn, int $userId): int {
-    $sql = "SELECT COUNT(*) FROM article WHERE user_id = ?";
-    $st = $conn->prepare($sql);
-    $st->execute([$userId]);
-    return (int)$st->fetchColumn();
-}
+ * Ajoute un nouvel article dans la base JSON des articles.
+ *
+ * Cette fonction enregistre un article avec les informations fournies
+ * (auteur, titre, description, type, catégories, etc.) dans le fichier
+ * défini par la constante `BDARTICLE`.
+ * Si le fichier n’existe pas, il est automatiquement créé.
+ * L’ajout échoue si aucun utilisateur n’est connecté.
+ *
+ * @param string $auteur          Le nom ou pseudo de l’auteur de l’article.
+ * @param string $emailAuteur     L’adresse e-mail de l’auteur.
+ * @param string $titre           Le titre de l’article.
+ * @param string $description     Le contenu ou résumé de l’article.
+ * @param string $type            Le type ou genre de l’article.
+ * @param array  $categories      Les catégories associées à l’article.
+ * @param string $fichierArticles Le chemin du fichier JSON contenant les articles
+ *                                (par défaut `'../../testbdd.json'`).
+ *
+ * @return bool  Retourne true si l’article a été ajouté avec succès,
+ *               sinon false (par exemple si l’utilisateur n’est pas connecté
+ *               ou en cas d’erreur d’écriture).
+ */
+function addArticle(string $auteur, string $emailAuteur, string $titre, string $description, string $type, array $categories, string $fichierArticles = BDARTICLE): bool {
+    // Lire le contenu actuel
+    $articles = readValuesFrom($fichierArticles);
 
-/* Fonctions Article — SQLite (PDO)
-   Tables: article(id,titre,sujet,date_publication,user_id,types)
-           user(id,pseudo,email)
-           article_categorie(article_id,categorie_id)
-           categorie(id,nom)
-*/
-
-/** Liste paginable optionnelle — index a besoin de: id,titre,type, auteur, emailAuteur, date_publication, categories[] */
-function getArticles(PDO $conn, int $limit = 0, int $offset = 0): array {
-    $sql = "
-      SELECT a.id,
-             a.titre,
-             a.types       AS type,
-             a.date_publication,
-             u.pseudo      AS auteur,
-             u.email       AS emailAuteur,
-             COALESCE(GROUP_CONCAT(ac.categorie_id, ','), '') AS cat_ids
-      FROM article a
-      JOIN user u ON u.id = a.user_id
-      LEFT JOIN article_categorie ac ON ac.article_id = a.id
-      GROUP BY a.id
-      ORDER BY a.date_publication DESC, a.id DESC
-    ";
-    if ($limit > 0) {
-        $sql .= " LIMIT :limit OFFSET :offset";
-    }
-    $st = $conn->prepare($sql);
-    if ($limit > 0) {
-        $st->bindValue(':limit',  $limit,  PDO::PARAM_INT);
-        $st->bindValue(':offset', $offset, PDO::PARAM_INT);
-    }
-    $st->execute();
-    $rows = $st->fetchAll();
-
-    // transforme "1,3,5" en [1,3,5]
-    foreach ($rows as &$r) {
-        $r['categories'] = $r['cat_ids'] !== '' ? array_map('intval', explode(',', $r['cat_ids'])) : [];
-        unset($r['cat_ids']);
-    }
-    return $rows;
-}
-
-/** Récupère un article + catégories + auteur par id. */
-function getArticleById(PDO $conn, int $id): ?array {
-    $sql = "
-      SELECT a.id,
-             a.titre,
-             a.sujet       AS description,
-             a.types       AS type,
-             a.date_publication,
-             u.pseudo      AS auteur,
-             u.email       AS emailAuteur,
-             COALESCE(GROUP_CONCAT(ac.categorie_id, ','), '') AS cat_ids
-      FROM article a
-      JOIN user u ON u.id = a.user_id
-      LEFT JOIN article_categorie ac ON ac.article_id = a.id
-      WHERE a.id = ?
-      GROUP BY a.id
-      LIMIT 1
-    ";
-    $st = $conn->prepare($sql);
-    $st->execute([$id]);
-    $r = $st->fetch();
-    if (!$r) return null;
-    $r['categories'] = $r['cat_ids'] !== '' ? array_map('intval', explode(',', $r['cat_ids'])) : [];
-    unset($r['cat_ids']);
-    return $r;
-}
-
-/** Création d’article + liaisons catégories. */
-function addArticle(PDO $conn, string $pseudoAuteur, string $emailAuteur, string $titre, string $sujet, string $type, array $categories): bool {
-    // retrouver l'user_id depuis l’email
-    $st = $conn->prepare("SELECT id FROM user WHERE email = ?");
-    $st->execute([$emailAuteur]);
-    $userId = (int)($st->fetchColumn() ?: 0);
-    if ($userId <= 0) return false;
-
-    $conn->beginTransaction();
-    try {
-        $stA = $conn->prepare("INSERT INTO article(titre,sujet,user_id,types) VALUES(?,?,?,?)");
-        $stA->execute([trim($titre), trim($sujet), $userId, trim($type)]);
-        $articleId = (int)$conn->lastInsertId();
-
-        $stAC = $conn->prepare("INSERT INTO article_categorie(article_id,categorie_id) VALUES(?,?)");
-        foreach ($categories as $cid) {
-            $cid = (int)$cid;
-            if ($cid > 0) $stAC->execute([$articleId, $cid]);
-        }
-        $conn->commit();
-        return true;
-    } catch (Throwable $e) {
-        $conn->rollBack();
+    // Vérifier que l'utilisateur est connecté
+    if (!isset($_SESSION['username'])) {
         return false;
     }
+
+    $fichier = BDARTICLE;
+
+    // Si le fichier n'existe pas, le créer
+    if (!file_exists($fichier)) {
+        file_put_contents($fichier, json_encode([]));
+    }
+
+    // Créer la nouvelle entrée
+    $nouvelArticle = [
+        'id'           => getNewId($fichier),
+        'auteur'       => $auteur,
+        'emailAuteur'  => $emailAuteur,
+        'titre'        => $titre,
+        'description'  => $description,
+        'type'         => $type,
+        'categories'   => array_values($categories), // s’assurer que c’est un tableau numérique
+        'dateCreation' => date('Y-m-d H:i:s')
+    ];
+
+    // Ajouter à la liste
+    $articles[] = $nouvelArticle;
+
+    // Sauvegarder proprement (fonction commune à ajouterUser)
+    return sauvegarderHistorique($fichierArticles, $articles);
 }
 
-/** Suppression d’un article (cascade supprime les liaisons et commentaires). */
-function supprimerArticle(PDO $conn, int $id): bool {
-    $st = $conn->prepare("DELETE FROM article WHERE id = ?");
-    return $st->execute([$id]);
+
+
+/**
+ * Récupère les informations complètes d’un article à partir de son identifiant.
+ *
+ * Cette fonction lit le contenu du fichier JSON défini par la constante `BDARTICLE`
+ * et recherche l’article correspondant à l’identifiant fourni.
+ * Si trouvé, elle renvoie un tableau contenant toutes les informations de cet article.
+ *
+ * @param int $id  L’identifiant de l’article à récupérer.
+ *
+ * @return array|null  Retourne le tableau associatif de l’article si trouvé,
+ *                     sinon null si aucun article ne correspond.
+ */
+function getArticle(int $id) : ?array {
+    // Lire le contenu du fichier JSON
+    $jsonData = file_get_contents(BDARTICLE);
+    $articles = json_decode($jsonData, true); // true = tableau associatif
+
+    // Parcourir les articles pour trouver celui avec l'id demandé
+    foreach ($articles as $article) {
+        if ($article['id'] == $id) {
+            return $article; // retourne tout le tableau pour cet article
+        }
+    }
+
+    return null; // si aucun article ne correspond à l'id
 }
 
-/** Suppression d’un commentaire par id. */
-function supprimerCommentaire(PDO $conn, int $id): bool {
-    $st = $conn->prepare("DELETE FROM commentaire WHERE id = ?");
-    return $st->execute([$id]);
+/**
+ * Supprime un article du fichier JSON à partir de son identifiant.
+ *
+ * Cette fonction lit le fichier JSON spécifié, supprime l’article correspondant
+ * à l’identifiant fourni, puis réécrit le fichier sans cet article.
+ * Elle renvoie true si la suppression a bien eu lieu, sinon false.
+ *
+ * @param int $id         L’identifiant de l’article à supprimer.
+ * @param string     $fichierJSON Le chemin du fichier JSON contenant les articles.
+ *
+ * @return bool  Retourne true si l’article a été supprimé avec succès,
+ *               sinon false (fichier introuvable, JSON invalide ou ID inexistant).
+ */
+function supprimerArticle(int $id, string $fichierJSON) : bool{
+    // Lire le fichier JSON
+    if (!file_exists($fichierJSON)) {
+        return false; // fichier introuvable
+    }
+
+    $contenu = file_get_contents($fichierJSON);
+    $articles = json_decode($contenu, true);
+
+    if (!is_array($articles)) {
+        return false; // JSON invalide
+    }
+
+    // Chercher l'article à supprimer
+    $nouveauxArticles = [];
+    $supprime = false;
+
+    foreach ($articles as $article) {
+        if ((int)$article['id'] !== (int)$id) {
+            $nouveauxArticles[] = $article;
+        } else {
+            $supprime = true;
+        }
+    }
+
+    // Réécrire le fichier JSON sans l'article supprimé
+    if ($supprime) {
+        file_put_contents($fichierJSON, json_encode($nouveauxArticles, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+    }
+
+    return $supprime; // true si supprimé, false sinon
 }
+
+/**
+ * Récupère un extrait (les 10 premiers mots) de la description d’un article.
+ *
+ * Cette fonction lit le fichier JSON défini par `BDARTICLE`, recherche l’article
+ * correspondant à l’identifiant fourni, puis retourne les dix premiers mots
+ * de sa description suivis de "..." s’il y a plus de dix mots.
+ *
+ * @param int $id  L’identifiant de l’article dont on veut obtenir un aperçu.
+ *
+ * @return string  Retourne la description tronquée de l’article (ou une chaîne vide si non trouvé).
+ */
+function getDescriptionPreview(int $id): string {
+    // Charger la base des articles
+    $articles = readValuesFrom(BDARTICLE);
+
+    // Trouver l'article correspondant
+    foreach ($articles as $article) {
+        if ((int)$article['id'] === $id) {
+            // Séparer la description en mots
+            $words = preg_split('/\s+/', trim($article['description']));
+            if (!$words) {
+                return '';
+            }
+
+            // Si plus de 10 mots, couper et ajouter des points
+            if (count($words) > 10) {
+                $excerpt = implode(' ', array_slice($words, 0, 10)) . '...';
+            } else {
+                $excerpt = implode(' ', $words);
+            }
+
+            return $excerpt;
+        }
+    }
+
+    // Si aucun article trouvé
+    return '';
+}
+
+
+?>

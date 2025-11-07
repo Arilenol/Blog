@@ -1,59 +1,43 @@
 <?php
 $page_title = "Connexion";
 $css_file = "../style/connexion.css";
-
 require_once '../Components/header.php';
-require_once __DIR__ . '/../lib/user.php';    
+require_once '../lib/user.php';
+// require_once 'sql.php';
 
 $compte = false;
 $message = '';
-$username = '';
-
-// Étape 1 : vérification de l'email
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['checkAccount'])) {
-    $username = strtolower(trim((string)($_POST['username'] ?? '')));
-
-    if ($username === '') {
-        $message = "Merci de saisir une adresse e-mail.";
-    } else {
-        $user = getUserByEmail($conn, $username); 
-        if ($user) {
-            $compte = true; 
-        } else {
-            header("Location: inscription.php?email=" . urlencode($username));
-            exit;
-        }
-    }
+$users = readValuesFrom('../../testbdAuteur.json');
+$listemails = [];
+foreach ($users as $us) {
+    $listemails[] = $us['email'];
 }
 
-// Étape 2 : saisie et vérification du mot de passe
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['loginFinal'])) {
-    $password = (string)($_POST['password'] ?? '');
-    $username = strtolower(trim((string)($_POST['username'] ?? '')));
+$username ='';
 
-    if ($username === '' || $password === '') {
-        $message = "Email et mot de passe sont requis.";
+
+// Vérification POST
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['checkAccount'])) {
+    $username = strtolower(trim($_POST['username']));
+
+    if (in_array($username, $listemails)) {
         $compte = true;
     } else {
-        $user = getUserByEmail($conn, $username);
-        if (!$user) {
-            header("Location: inscription.php?email=" . urlencode($username));
-            exit;
-        }
-        if (!checkPasswordByEmail($conn, $username, $password)) {
-            $message = "mauvais mot de passe";
-            $compte = true;
-        } else {
-            session_regenerate_id(true);
-            $_SESSION['user'] = [
-                'id'     => (int)$user['id'],
-                'email'  => $user['email'],
-                'pseudo' => $user['pseudo'],
-            ];
-            header("Location: index.php");
-            exit;
-        }
+        header("Location: inscription.php?email=" . urlencode($username));
+        exit;
     }
+}
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['loginFinal'])){
+    $password = $_POST['password'];
+    $username = $_POST['username'];
+    if (checkPasswordByEmail($username, $password)){
+        $_SESSION['username'] = $username;
+        header("Location: index.php");
+        exit;
+    } else {
+        $message = "mauvais mot de passe";
+    }
+
 }
 ?>
 
@@ -65,14 +49,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['loginFinal'])) {
         <p>Adresse Mail :</p>
         <input type="text" id="username" name="username"
                placeholder="Saisissez votre adresse mail ou nom d'utilisateur"
-               value="<?= isset($_POST['username']) ? htmlspecialchars((string)$_POST['username'], ENT_QUOTES) : '' ?>"
+               value="<?= isset($_POST['username']) ? htmlspecialchars($_POST['username']) : '' ?>"
                <?= !$compte ? '' : 'readonly' ?>
                required autofocus>
         <br>
 
         <?php
         if ($compte) {
-            echo '<input type="hidden" name="username" value="' . htmlspecialchars($username, ENT_QUOTES) . '">';
             echo '<p>Mot de passe :</p>';
             echo '<input type="password" id="password" name="password" required autofocus>';
             echo '<br>';
@@ -82,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['loginFinal'])) {
         }
 
         if (!empty($message)) {
-            echo '<p style="color:red;">' . htmlspecialchars($message, ENT_QUOTES) . '</p>';
+            echo '<p style="color:red;">' . htmlspecialchars($message) . '</p>';
         }
         ?>
     </form>
