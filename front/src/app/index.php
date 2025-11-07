@@ -9,12 +9,33 @@ $articles_per_page = 6;
 
 //on charge les types
 $articles = readValuesFrom('../../testbdd.json');
+$categories = readValuesFrom('../../categorie.json');
 if (isset($_GET['type'])){
     $type = $_GET['type'] ;
 
 
 foreach ($articles as $article) {
         if (strtolower($article['type']) === strtolower($type)){
+            $resultat[] = $article;
+        }
+    }
+    $articles = $resultat;
+} 
+elseif (isset($_GET['auteur'])){
+    $auteur = $_GET['auteur'] ;
+
+
+foreach ($articles as $article) {
+        if (strtolower($article['emailAuteur']) === strtolower($auteur)){
+            $resultat[] = $article;
+        }
+    }
+    $articles = $resultat;
+} 
+elseif (isset($_GET['categorie'])){
+    $catId = $_GET['categorie'] ;
+    foreach ($articles as $article) {
+        if (in_array($catId, $article['categories'])){
             $resultat[] = $article;
         }
     }
@@ -41,20 +62,44 @@ $start = ($current_page - 1) * $articles_per_page;
 // Découpage des articles pour cette page
 $articles_to_show = array_slice($articles, $start, $articles_per_page);
 
-$categories = readValuesFrom('../../categorie.json');
+// Déterminer le titre de la page en fonction des filtres GET
+$heading = 'Bienvenue sur Cinéphilement Vôtre';
+
+if (!empty($_GET['type'])) {
+    $heading = 'Type : ' . htmlspecialchars($_GET['type']);
+} 
+elseif (!empty($_GET['categorie'])) {
+    $catId = (string)$_GET['categorie'];
+    // Cherche le nom de la catégorie à partir de son id
+    foreach ($categories as $cat) {
+        if ((string)($cat['id'] ?? '') === $catId) {
+            $heading = 'Catégorie : ' . htmlspecialchars($cat['nom'] ?? $catId);
+            break;
+        }
+    }
+}
+elseif (!empty($_GET['auteur'])) {
+    $heading = 'Auteur : ' . htmlspecialchars(getPseudo($_GET['auteur']));
+}
+
 ?>
-    <h1>Bienvenue sur Cinéphilement Vôtre</h1>
+    <h1><?= $heading; ?></h1>
+
     <div class="optArticle">
-        <select>
-            <option> Appliquer un filtre </option>
-            <?php
-            
-            foreach ($categories as $cat){
-                echo '<option> '.htmlspecialchars($cat['nom']);
-                echo '</option>';
-            }
-            ?>
-        </select>
+        <form method="GET" action="">
+            <select name="categorie" onchange="this.form.submit()">
+                <option value="">Appliquer un filtre</option>
+                <?php
+                foreach ($categories as $cat) {
+                    // Si une catégorie est déjà sélectionnée, on la garde cochée
+                    $selected = (isset($_GET['categorie']) && $_GET['categorie'] == $cat['id']) ? 'selected' : '';
+                    echo '<option value="' . htmlspecialchars($cat['id']) . '" ' . $selected . '>'
+                        . htmlspecialchars($cat['nom']) . '</option>';
+                }
+                ?>
+            </select>
+        </form>
+
         <button  link onclick=window.location.href='creationArticle.php';> Créer Article</button>
     </div>
 
@@ -65,7 +110,12 @@ $categories = readValuesFrom('../../categorie.json');
             echo '<article onclick=window.location.href="article.php?id=' . $article['id'] .'"';
             echo '>';
             echo '<p>' . htmlspecialchars($article['titre']) . '</p>';
-            echo '<p>Auteur : ' . htmlspecialchars($article['auteur']) . '</p>';
+            echo '<p>Auteur : <a href="index.php?auteur='.htmlspecialchars($article['emailAuteur']).'">' . htmlspecialchars($article['auteur']) . '</a></p>';
+            echo '<br>';
+            echo 'Description :';
+            echo getDescriptionPreview($article['id']);
+            echo '<br>';
+            echo '<br>';
             echo '<p>Type : ' . htmlspecialchars($article['type']) . '</p>';
 
             if (isset($_SESSION['username']) && ($_SESSION['username'] === $article['emailAuteur'])) {

@@ -97,14 +97,14 @@
         "nbArticles": 0,
         "dateCreation": "2025-11-05",
         "admin": 0
-    },    
+    },
     {
         "id": 12,
         "auteur": "Tom",
         "nbArticles": 2,
         "dateCreation": "2025-01-23",
         "email": "tom@cinephile.com",
-        "password":"Tom123",
+        "password": "Tom123",
         "admin": 0
     },
     {
@@ -115,5 +115,32 @@
         "email": "admin@localhost.fr",
         "password": "admin69IUT;",
         "admin": 1
+    },
+    {
+        "id": 14,
+        "auteur": "test",
+        "email": "test@gmail.com",
+        "password": "123",
+        "nbArticles": 0,
+        "dateCreation": "2025-11-07",
+        "admin": 0
+    },
+    {
+        "id": 15,
+        "auteur": "test2",
+        "email": "test2@mail.com",
+        "password": "1234",
+        "nbArticles": 0,
+        "dateCreation": "2025-11-07",
+        "admin": 0
+    },
+    {
+        "id": 16,
+        "auteur": "test3",
+        "email": "test3@mail.com",
+        "password": "123",
+        "nbArticles": 0,
+        "dateCreation": "2025-11-07",
+        "admin": 0
     }
 ]

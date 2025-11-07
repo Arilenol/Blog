@@ -1,7 +1,12 @@
 <?php
 require_once 'fonction.php';
 
-define('BDCATEGORIE', '../../categorie.json');
+
+if (isset($_GET['file']) && $_GET['file'] === 'CRUD'){
+    define('BDCATEGORIE', '../../../categorie.json');
+} else {
+    define('BDCATEGORIE', '../../categorie.json');
+}
 
 /**
  * Récupère la liste complète des catégories disponibles.
@@ -18,7 +23,7 @@ define('BDCATEGORIE', '../../categorie.json');
 function getCategories() : array {
 
     // Charger le fichier JSON
-    $categories = readValuesFrom('../../categorie.json');
+    $categories = readValuesFrom(BDCATEGORIE);
 
     $results = [];
 

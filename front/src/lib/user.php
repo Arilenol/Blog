@@ -1,6 +1,11 @@
 <?php
 require_once 'fonction.php';
-define('BDAUTEUR', '../../testbdAuteur.json');
+
+if (isset($_GET['file']) && $_GET['file'] === 'CRUD'){
+    define('BDAUTEUR', '../../../testbdAuteur.json');
+} else {
+    define('BDAUTEUR', '../../testbdAuteur.json');
+}
 
 /**
  * Vérifie si une adresse e-mail existe déjà dans le fichier bd test en json des utilisateurs.
@@ -107,10 +112,10 @@ function ajouterUser(string $pseudo, string $email, string $password, string $fi
     // Charger le fichier JSON 
     $users = readValuesFrom($fichierUsers);
 
-    // Vérifier que l'utilisateur est connecté
-    if (!isset($_SESSION['username'])) {
-        return false;
-    }
+    // // Vérifier que l'utilisateur est connecté
+    // if (!isset($_SESSION['username'])) {
+    //     return false;
+    // }
 
     $fichier = BDAUTEUR;
 
@@ -125,7 +130,8 @@ function ajouterUser(string $pseudo, string $email, string $password, string $fi
         'email'       => $email,
         'password'    => (string)$password,
         'nbArticles'  => 0,
-        'dateCreation'=> date('Y-m-d')
+        'dateCreation'=> date('Y-m-d'),
+        'admin'       => 0
     ];
 
     return sauvegarderHistorique($fichierUsers, $users);
