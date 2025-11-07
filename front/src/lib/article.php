@@ -217,5 +217,58 @@ function getDescriptionPreview(int $id): string {
     return '';
 }
 
+function deleteCategorieArticle($idCat,$idArticle){
+    $articles = readValuesFrom(BDARTICLE);
 
+    foreach($articles as &$article){
+        if(($article['id'] === $idArticle)){
+            if(isset($article['categories']) && is_array($article['categories'])){
+                $index = array_search($idCat, $article['categories']);
+                if($index !== false){
+                    unset($article['categories'][$index]);
+                    // Réindexer le tableau pour éviter les clés manquantes
+                    $article['categories'] = array_values($article['categories']);
+                }
+            }
+        }
+    }
+    return sauvegarderHistorique(BDARTICLE, $articles);
+}
+
+function insertCategorieArticle($idCat,$idArticle){
+    $articles = readValuesFrom(BDARTICLE);
+
+    foreach($articles as &$article){
+        if(($article['id'] === $idArticle)){
+            if(!in_array($idCat, $article['categories'])){
+                $article['categories'][] = $idCat;
+            }
+        }
+    }
+    return sauvegarderHistorique(BDARTICLE, $articles);
+}
+
+function modiftextArticle($nouvText,$idArticle){
+    $articles = readValuesFrom(BDARTICLE);
+
+    foreach($articles as &$article){
+        if(($article['id'] === $idArticle)){
+            $article['description'] = $nouvText;
+        }
+    }
+    return sauvegarderHistorique(BDARTICLE, $articles);
+}
+
+function deleteArticle($idArticle){
+    $articles = readValuesFrom(BDARTICLE);
+
+    foreach($articles as $key => $article){
+        if(($article['id'] === $idArticle)){
+            unset($articles[$key]);
+        }
+    }
+    // Réindexer le tableau pour éviter les clés manquantes
+    $articles = array_values($articles);
+    return sauvegarderHistorique(BDARTICLE, $articles);
+}
 ?>

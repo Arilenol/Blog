@@ -26,10 +26,10 @@
         echo '<div class= "error">Un problème est survenu</div>';
     } else{
         if (!empty($_POST['delCat'])){
-            //deleteCategorieArticle($conn,$_POST['delCat']);
+            deleteCategorieArticle($_POST['delCat'],$id);
         }
         if (!empty($_POST['insertCat'])){
-            //insertCategorieArticle($conn,$_POST['insertCat'],$id)
+            insertCategorieArticle($_POST['insertCat'],$id);
         }
         if(!empty($_POST['option'])){
             if ($_POST['option'] === 'modifier'){
@@ -38,12 +38,12 @@
             } else if ($_POST['option'] === 'validerModif'){
                 $_SESSION['option'] = 'afficher';
                 $nouvText = htmlspecialchars($_POST['description']);
-                //modifTextArticle($conn,$nouvText,$id); pour modifier dans la base de données
+                modifTextArticle($nouvText,$id);
 
             }else if ($_POST['option'] === 'annuler'){
                 $_SESSION['option'] = 'afficher';
             }else if ($_POST['option'] === 'ValiderSuppression'){
-                //DeleteArticle($conn,$id); pour supprimer dans la base de données
+                deleteArticle($id);
                 header("Location: CRUD_accueil.php?file=CRUD");
                 unset($_SESSION['option']);
                 exit;
@@ -74,21 +74,30 @@
         echo '<h1>Titre de l\'article : '.$titre.'</h1>';
         echo '<h2>Auteur de l\'article: '.$auteur.'</h2>';
         echo '<h3>Catégories : </h3>';
-        //$catArticle = getCategoriesOfArticle($conn,$id);
-        //$catNotArticle = getCategoriesNotArticle($conn,$id);
-        $catArticle = array(array('id' => 1, 'nom' => 'Aventure'),array('id' => 2, 'nom' => 'Fantaisie'));
-        $catNotArticle = array(array('id' => 3, 'nom' => 'Romance'),array('id' => 4, 'nom' => 'Policier'));
+
+
+        $cats = getCategories();
+        $articles = readValuesFrom("../../../testbdd.json");
+        foreach($articles as $art){
+            if($art['id'] === $id){
+                $catIds = $art['categories'];
+            }
+        }
         echo '<form method = "POST">';
         echo '<div class="categories">';
-        foreach ($catArticle as $cat){
-            echo '<div class ="categorie"><span>'.$cat['nom'].
-            '</span><button type = "submit" name = "delCat" value = "'.$cat['id'].'">×</button></div>';
+        foreach ($cats as $cat){
+            if(in_array($cat['id'],$catIds)){
+                echo '<div class ="categorie"><span>'.$cat['nom'].
+                '</span><button type = "submit" name = "delCat" value = "'.$cat['id'].'">×</button></div>';
+            }
             
         }
         echo '<h3>Ajouter des catégories : </h3>';
-        foreach ($catNotArticle as $cat){
-            echo '<div class ="categorie"><span>'.$cat['nom'].
-            '</span><button type = "submit" name = "insertCat" value = "'.$cat['id'].'">+</button></div>';
+        foreach ($cats as $cat){
+            if(!in_array($cat['id'],$catIds)){
+                echo '<div class ="categorie"><span>'.$cat['nom'].
+                '</span><button type = "submit" name = "insertCat" value = "'.$cat['id'].'">+</button></div>';
+            }
         }
         echo '</div>';
         echo '<form>';
