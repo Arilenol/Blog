@@ -39,7 +39,9 @@ elseif (isset($_GET['categorie'])){
             $resultat[] = $article;
         }
     }
-    $articles = $resultat;
+    if (isset($resultat)){
+        $articles = $resultat;
+    }
 }
 
 // ---------- PAGINATION ----------
