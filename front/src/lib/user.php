@@ -15,7 +15,7 @@ define('BDAUTEUR', '../../testbdAuteur.json');
  * @return bool  Retourne true si l’e-mail existe déjà, sinon false.
  */
 function emailExists(string $email, string $fichierUsers = BDAUTEUR): bool {
-    // Charger le fichier JSON 
+    // Charger le fichier JSON
     $users = readValuesFrom($fichierUsers);
     foreach ($users as $u) {
         if (isset($u['email']) && strtolower($u['email']) === strtolower($email)) {
