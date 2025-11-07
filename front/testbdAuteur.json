@@ -142,5 +142,14 @@
         "nbArticles": 0,
         "dateCreation": "2025-11-07",
         "admin": 0
+    },
+    {
+        "id": 17,
+        "auteur": "tbtbt",
+        "email": "nbtrbtbtbt@hghjf.com",
+        "password": "btbtbtbt",
+        "nbArticles": 0,
+        "dateCreation": "2025-11-07",
+        "admin": 0
     }
 ]
