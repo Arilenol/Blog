@@ -1,72 +1,29 @@
 <?php
-require_once 'fonction.php';
+/*
+ 
+Fonctions catégories — SQLite (PDO)
+Tables: categorie(id,nom), article_categorie(article_id,categorie_id)*/
 
 
-if (isset($_GET['file']) && $_GET['file'] === 'CRUD'){
-    define('BDCATEGORIE', '../../../categorie.json');
-} else {
-    define('BDCATEGORIE', '../../categorie.json');
+function getCategories(PDO $conn): array {
+    $st = $conn->query("SELECT id, nom FROM categorie ORDER BY nom ASC");
+    return $st->fetchAll(PDO::FETCH_ASSOC);
 }
 
-/**
- * Récupère la liste complète des catégories disponibles.
- *
- * Cette fonction lit le contenu du fichier JSON contenant les catégories
- * (situé à l’emplacement `../../categorie.json`), puis renvoie un tableau
- * contenant les identifiants et les noms de toutes les catégories.
- *
- * @return array  Un tableau associatif contenant toutes les catégories.
- *                Chaque élément inclut :
- *                - 'id' (int) : l’identifiant de la catégorie
- *                - 'nom' (string) : le nom de la catégorie
- */
-function getCategories() : array {
+/*
+ 
+Retourne uniquement les noms des catégories pour une liste d’IDs.
+Si $ids est vide → [].*/
 
-    // Charger le fichier JSON
-    $categories = readValuesFrom(BDCATEGORIE);
+function getCategoriesFromIds(PDO $conn, array $ids): array {
+    $ids = array_values(array_filter(array_map('intval', $ids), fn($v) => $v > 0));
+    if (empty($ids)) return [];
 
-    $results = [];
+    $in  = implode(',', array_fill(0, count($ids), '?'));
+    $sql = "SELECT nom FROM categorie WHERE id IN ($in) ORDER BY nom ASC";
+    $st  = $conn->prepare($sql);
+    $st->execute($ids);
 
-    foreach($categories as $cat){
-        $results[] = [
-            'id' => $cat['id'],
-            'nom' => $cat['nom']
-        ];
-    }
-
-    return $results;
+    // on renvoie un simple tableau de noms
+    return array_map(fn($row) => $row['nom'], $st->fetchAll(PDO::FETCH_ASSOC));
 }
-
-/**
- * Récupère les noms des catégories correspondant à une liste d'identifiants.
- *
- * Cette fonction lit le fichier JSON défini par la constante `BDCATEGORIE`
- * pour établir une correspondance entre les IDs et les noms des catégories.
- * Elle renvoie ensuite un tableau contenant uniquement les noms associés
- * aux identifiants fournis.
- *
- * @param array $ids  Tableau contenant les identifiants des catégories à rechercher.
- *
- * @return array  Un tableau contenant les noms des catégories correspondant aux IDs fournis.
- *                Si un ID ne correspond à aucune catégorie, il est ignoré.
- */
-function getCategoriesFromIds(array $ids): array {
-   
-    // Charger le fichier JSON
-    $categories = readValuesFrom(BDCATEGORIE);
-    $map = [];
-    foreach ($categories as $cat) {
-        $map[$cat['id']] = $cat['nom'];
-    }
-
-    // Récupération des noms correspondant aux IDs fournis
-    $noms = [];
-    foreach ($ids as $id) {
-        if (isset($map[$id])) {
-            $noms[] = $map[$id];
-        }
-    }
-
-    return $noms;
-}
-?>
