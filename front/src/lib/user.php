@@ -1,14 +1,13 @@
 <?php
-/**
- * Fonctions utilisateur — SQLite (PDO)
- * Tables: user(id,pseudo,email,mdp,admin,created_at), article(user_id)
- */
 
 function emailExists(PDO $conn, string $email): bool {
-    $st = $conn->prepare("SELECT 1 FROM user WHERE lower(email)=lower(?) LIMIT 1");
+    $email = trim($email);
+    $st = $conn->prepare("SELECT 1 FROM user WHERE TRIM(LOWER(email)) = LOWER(?) LIMIT 1");
     $st->execute([$email]);
-    return (bool)$st->fetchColumn();
+    return $st->fetchColumn() !== false;
 }
+
+
 
 /**
  * Recherche par pseudo (insensible à la casse).
@@ -95,16 +94,33 @@ function isAdmin(PDO $conn, string $username): bool {
     return (int)($st->fetchColumn() ?: 0) === 1;
 }
 
-/**
- 
-Récupère les infos utilisateur (id, pseudo, email, date de création) via son email.*/
 function getUserByEmail(PDO $conn, string $email): ?array {
-    $sql = "SELECT id, pseudo, email, created_at
-            FROM user
-            WHERE email = ?
-            LIMIT 1";
-    $st = $conn->prepare($sql);
+    $email = trim($email);
+    $st = $conn->prepare("
+        SELECT id, pseudo, email,
+               created_at AS dateCreation
+        FROM user
+        WHERE TRIM(LOWER(email)) = LOWER(?)
+        LIMIT 1
+    ");
     $st->execute([$email]);
-    $user = $st->fetch(PDO::FETCH_ASSOC);
-    return $user ?: null;
+    return $st->fetch(PDO::FETCH_ASSOC) ?: null;
+}
+
+function getUserById(PDO $conn, int $id): ?array {
+    $st = $conn->prepare("
+        SELECT id, pseudo, email,
+               created_at AS dateCreation
+        FROM user
+        WHERE id = ?
+        LIMIT 1
+    ");
+    $st->execute([$id]);
+    return $st->fetch(PDO::FETCH_ASSOC) ?: null;
+}
+
+function getArticleCountByUser(PDO $conn, int $userId): int {
+    $st = $conn->prepare("SELECT COUNT(*) FROM article WHERE user_id = ?");
+    $st->execute([$userId]);
+    return (int)$st->fetchColumn();
 }

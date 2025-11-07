@@ -5,27 +5,12 @@ Fonctions commentaires — SQLite (PDO)
 Table: commentaire(id,description,created_at,article_id,user_id)
 Nécessite $_SESSION['username'] = email connecté pour ajouter.*/
 
-function ajouterCommentaire(PDO $conn, int $article_id, string $texte): bool {
-    if (!isset($_SESSION['username'])) {
-        return false;
-    }
-
-    // Récupérer l'user_id et le pseudo de l’auteur
-    $st = $conn->prepare("SELECT id, pseudo FROM user WHERE email = ?");
-    $st->execute([$_SESSION['username']]);
-    $u = $st->fetch(PDO::FETCH_ASSOC);
-    if (!$u) return false;
-
-    // Vérifier que l’article existe
-    $stA = $conn->prepare("SELECT 1 FROM article WHERE id = ?");
-    $stA->execute([$article_id]);
-    if (!$stA->fetchColumn()) return false;
-
-    // Insérer le commentaire
-    $sql = "INSERT INTO commentaire (description, created_at, article_id, user_id)
-            VALUES (?, datetime('now'), ?, ?)";
-    $stC = $conn->prepare($sql);
-    return $stC->execute([trim($texte), $article_id, (int)$u['id']]);
+function ajouterCommentaire(PDO $conn, int $articleId, int $userId, string $texte): bool {
+    $st = $conn->prepare("
+        INSERT INTO commentaire(description, article_id, user_id)
+        VALUES (?, ?, ?)
+    ");
+    return $st->execute([trim($texte), $articleId, $userId]);
 }
 
 /*

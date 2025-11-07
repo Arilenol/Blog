@@ -4,8 +4,6 @@ $css_file   = "../style/connexion.css";
 require_once '../Components/header.php';
 require_once '../lib/user.php';
 
-$usersFile = '../../testbdAuteur.json';
-
 // Préremplissage depuis la redirection de connexion
 $email  = isset($_GET['email']) ? htmlspecialchars($_GET['email']) : '';
 
@@ -24,10 +22,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['inscriptionFinale']))
         $message = "Tous les champs sont obligatoires.";
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $message = "Adresse e-mail invalide.";
-    } elseif (emailExists($email, $usersFile)) {
+    } elseif (emailExists($conn,$email, $usersFile)) {
         $message = "Cette adresse e-mail est déjà utilisée.";
     } else {
-        if (ajouterUser($pseudo, $email, $pwd)) {
+        if (ajouterUser($conn,$pseudo, $email, $pwd)) {
             // Connexion directe après inscription
             $_SESSION['username'] = $email;
             header("Location: index.php");

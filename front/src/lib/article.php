@@ -74,19 +74,6 @@ function getArticle(PDO $conn, int $id): ?array {
     $article['categories'] = $cats; // ex: [['id'=>1,'nom'=>'Drame'], ...]
     return $article;
 }
-
-/**
- * Supprime un article par id.
- * Si les clés étrangères ON DELETE CASCADE sont actives, les liaisons/commentaires suivent.
- */
-function supprimerArticle(PDO $conn, int $id): bool {
-    // Optionnel : s’assurer que les FK sont actives (en général activées dans config.php)
-    $conn->exec("PRAGMA foreign_keys = ON;");
-
-    $st = $conn->prepare("DELETE FROM article WHERE id = ?");
-    return $st->execute([$id]);
-}
-
 /**
  * Retourne un extrait (10 premiers mots) du sujet d’un article.
  * Chaîne vide si introuvable.
@@ -193,29 +180,110 @@ function countArticlesByUser(PDO $conn, int $userId): int {
     return (int)$st->fetchColumn();
 }
 
-function addArticle(PDO $conn, int $userId, string $title, string $content, string $type, array $categories): bool {
+/* Fonctions Article — SQLite (PDO)
+   Tables: article(id,titre,sujet,date_publication,user_id,types)
+           user(id,pseudo,email)
+           article_categorie(article_id,categorie_id)
+           categorie(id,nom)
+*/
+
+/** Liste paginable optionnelle — index a besoin de: id,titre,type, auteur, emailAuteur, date_publication, categories[] */
+function getArticles(PDO $conn, int $limit = 0, int $offset = 0): array {
+    $sql = "
+      SELECT a.id,
+             a.titre,
+             a.types       AS type,
+             a.date_publication,
+             u.pseudo      AS auteur,
+             u.email       AS emailAuteur,
+             COALESCE(GROUP_CONCAT(ac.categorie_id, ','), '') AS cat_ids
+      FROM article a
+      JOIN user u ON u.id = a.user_id
+      LEFT JOIN article_categorie ac ON ac.article_id = a.id
+      GROUP BY a.id
+      ORDER BY a.date_publication DESC, a.id DESC
+    ";
+    if ($limit > 0) {
+        $sql .= " LIMIT :limit OFFSET :offset";
+    }
+    $st = $conn->prepare($sql);
+    if ($limit > 0) {
+        $st->bindValue(':limit',  $limit,  PDO::PARAM_INT);
+        $st->bindValue(':offset', $offset, PDO::PARAM_INT);
+    }
+    $st->execute();
+    $rows = $st->fetchAll();
+
+    // transforme "1,3,5" en [1,3,5]
+    foreach ($rows as &$r) {
+        $r['categories'] = $r['cat_ids'] !== '' ? array_map('intval', explode(',', $r['cat_ids'])) : [];
+        unset($r['cat_ids']);
+    }
+    return $rows;
+}
+
+/** Récupère un article + catégories + auteur par id. */
+function getArticleById(PDO $conn, int $id): ?array {
+    $sql = "
+      SELECT a.id,
+             a.titre,
+             a.sujet       AS description,
+             a.types       AS type,
+             a.date_publication,
+             u.pseudo      AS auteur,
+             u.email       AS emailAuteur,
+             COALESCE(GROUP_CONCAT(ac.categorie_id, ','), '') AS cat_ids
+      FROM article a
+      JOIN user u ON u.id = a.user_id
+      LEFT JOIN article_categorie ac ON ac.article_id = a.id
+      WHERE a.id = ?
+      GROUP BY a.id
+      LIMIT 1
+    ";
+    $st = $conn->prepare($sql);
+    $st->execute([$id]);
+    $r = $st->fetch();
+    if (!$r) return null;
+    $r['categories'] = $r['cat_ids'] !== '' ? array_map('intval', explode(',', $r['cat_ids'])) : [];
+    unset($r['cat_ids']);
+    return $r;
+}
+
+/** Création d’article + liaisons catégories. */
+function addArticle(PDO $conn, string $pseudoAuteur, string $emailAuteur, string $titre, string $sujet, string $type, array $categories): bool {
+    // retrouver l'user_id depuis l’email
+    $st = $conn->prepare("SELECT id FROM user WHERE email = ?");
+    $st->execute([$emailAuteur]);
+    $userId = (int)($st->fetchColumn() ?: 0);
+    if ($userId <= 0) return false;
+
+    $conn->beginTransaction();
     try {
-        $conn->beginTransaction();
-
-        // Insère l'article
-        $sql = "INSERT INTO article (titre, sujet, date_publication, user_id, type)
-                VALUES (?, ?, datetime('now'), ?, ?)";
-        $st = $conn->prepare($sql);
-        $st->execute([$title, $content, $userId, $type]);
-
+        $stA = $conn->prepare("INSERT INTO article(titre,sujet,user_id,types) VALUES(?,?,?,?)");
+        $stA->execute([trim($titre), trim($sujet), $userId, trim($type)]);
         $articleId = (int)$conn->lastInsertId();
 
-        // Associe les catégories
-        $sqlCat = "INSERT INTO article_categorie (article_id, categorie_id) VALUES (?, ?)";
-        $stCat = $conn->prepare($sqlCat);
-        foreach ($categories as $catId) {
-            $stCat->execute([$articleId, (int)$catId]);
+        $stAC = $conn->prepare("INSERT INTO article_categorie(article_id,categorie_id) VALUES(?,?)");
+        foreach ($categories as $cid) {
+            $cid = (int)$cid;
+            if ($cid > 0) $stAC->execute([$articleId, $cid]);
         }
-
         $conn->commit();
         return true;
     } catch (Throwable $e) {
-        if ($conn->inTransaction()) $conn->rollBack();
+        $conn->rollBack();
         return false;
     }
+}
+
+/** Suppression d’un article (cascade supprime les liaisons et commentaires). */
+function supprimerArticle(PDO $conn, int $id): bool {
+    $st = $conn->prepare("DELETE FROM article WHERE id = ?");
+    return $st->execute([$id]);
+}
+
+/** Suppression d’un commentaire par id. */
+function supprimerCommentaire(PDO $conn, int $id): bool {
+    $st = $conn->prepare("DELETE FROM commentaire WHERE id = ?");
+    return $st->execute([$id]);
 }
