@@ -1,0 +1,130 @@
+[
+    {
+        "id": 16,
+        "email": "charlie@cinephile.com",
+        "article_id": 2,
+        "auteur": "Charlie",
+        "commentaire": "GAI TRO KIFE",
+        "date": "2025-11-07"
+    },
+    {
+        "id": 1,
+        "email": "tom@cinephile.com",
+        "article_id": 1,
+        "auteur": "Tom",
+        "commentaire": "Un film incroyable avec une intrigue complexe et des effets visuels époustouflants.",
+        "date": "2025-11-03"
+    },
+    {
+        "id": 2,
+        "email": "lily@cinephile.com",
+        "article_id": 2,
+        "auteur": "Lily",
+        "commentaire": "J'adore cette série ! Les enfants et l'ambiance des années 80 sont super bien rendus.",
+        "date": "2025-11-02"
+    },
+    {
+        "id": 3,
+        "email": "marc@cinephile.com",
+        "article_id": 3,
+        "auteur": "Marc",
+        "commentaire": "Un classique de la fantasy, le début d'une saga légendaire.",
+        "date": "2025-10-30"
+    },
+    {
+        "id": 4,
+        "email": "sophie@cinephile.com",
+        "article_id": 4,
+        "auteur": "Sophie",
+        "commentaire": "Breaking Bad est juste exceptionnel, chaque épisode est intense et captivant.",
+        "date": "2025-10-28"
+    },
+    {
+        "id": 5,
+        "email": "alex@cinephile.com",
+        "article_id": 5,
+        "auteur": "Alex",
+        "commentaire": "L'univers de Pandora est magnifique et l'histoire est prenante.",
+        "date": "2025-10-25"
+    },
+    {
+        "id": 6,
+        "email": "emma@cinephile.com",
+        "article_id": 6,
+        "auteur": "Emma",
+        "commentaire": "Une série épique, parfaite pour les amateurs de complots et de batailles médiévales.",
+        "date": "2025-10-24"
+    },
+    {
+        "id": 7,
+        "email": "nico@cinephile.com",
+        "article_id": 7,
+        "auteur": "Nico",
+        "commentaire": "Interstellar mélange émotions et science de manière impressionnante.",
+        "date": "2025-10-23"
+    },
+    {
+        "id": 8,
+        "email": "clara@cinephile.com",
+        "article_id": 8,
+        "auteur": "Clara",
+        "commentaire": "The Mandalorian est génial, j'adore le personnage de l'enfant !",
+        "date": "2025-10-21"
+    },
+    {
+        "id": 9,
+        "email": "victor@cinephile.com",
+        "article_id": 9,
+        "auteur": "Victor",
+        "commentaire": "Parasite est un chef-d'œuvre, chaque scène est parfaite et la tension est palpable.",
+        "date": "2025-10-20"
+    },
+    {
+        "id": 10,
+        "email": "maya@cinephile.com",
+        "article_id": 10,
+        "auteur": "Maya",
+        "commentaire": "The Witcher est vraiment captivant, Geralt est un personnage fascinant.",
+        "date": "2025-10-18"
+    },
+    {
+        "id": 11,
+        "email": "paul@cinephile.com",
+        "article_id": 11,
+        "auteur": "Paul",
+        "commentaire": "Joker est intense et bouleversant, un vrai rôle magistral.",
+        "date": "2025-10-16"
+    },
+    {
+        "id": 12,
+        "email": "alice@cinephile.com",
+        "article_id": 12,
+        "auteur": "Alice",
+        "commentaire": "Westworld est fascinant, les androïdes et les complots sont très bien construits.",
+        "date": "2025-10-15"
+    },
+    {
+        "id": 13,
+        "email": "hugo@cinephile.com",
+        "article_id": 13,
+        "auteur": "Hugo",
+        "commentaire": "Titanic est toujours émouvant, une belle histoire d'amour tragique.",
+        "date": "2025-10-12"
+    },
+    {
+        "id": 14,
+        "email": "laura@cinephile.com",
+        "article_id": 14,
+        "auteur": "Laura",
+        "commentaire": "The Crown est très réaliste, j'apprends beaucoup sur la vie de la reine.",
+        "date": "2025-10-10"
+    },
+    {
+        "id": 15,
+        "email": "max@cinephile.com",
+        "article_id": 15,
+        "auteur": "Max",
+        "commentaire": "Avengers : Endgame est épique, une conclusion parfaite pour les fans des super-héros.",
+        "date": "2025-10-08"
+    }
+]

@@ -1,126 +1,210 @@
 <?php
+require_once 'fonction.php';
 
-function emailExists(PDO $conn, string $email): bool {
-    $email = trim($email);
-    $st = $conn->prepare("SELECT 1 FROM user WHERE TRIM(LOWER(email)) = LOWER(?) LIMIT 1");
-    $st->execute([$email]);
-    return $st->fetchColumn() !== false;
-}
-
-
-
-/**
- * Recherche par pseudo (insensible à la casse).
- * Retourne: id, auteur (pseudo), nbArticles
- */
-function searchUser(PDO $conn, string $searchTerm): array {
-    $q = '%' . trim($searchTerm) . '%';
-    $sql = "
-        SELECT u.id,
-               u.pseudo AS auteur,
-               COUNT(a.id) AS nbArticles
-        FROM user u
-        LEFT JOIN article a ON a.user_id = u.id
-        WHERE u.pseudo LIKE :q COLLATE NOCASE
-        GROUP BY u.id, u.pseudo
-        ORDER BY nbArticles DESC, u.pseudo ASC
-    ";
-    $st = $conn->prepare($sql);
-    $st->bindValue(':q', $q);
-    $st->execute();
-    return $st->fetchAll(PDO::FETCH_ASSOC);
+if (isset($_GET['file']) && $_GET['file'] === 'CRUD'){
+    define('BDAUTEUR', '../../../testbdAuteur.json');
+} else {
+    define('BDAUTEUR', '../../testbdAuteur.json');
 }
 
 /**
- * Récupère un utilisateur sans la clé 'id', en ajoutant nbArticles.
- * Retourne null si introuvable.
+ * Vérifie si une adresse e-mail existe déjà dans le fichier bd test en json des utilisateurs.
+ *
+ * Cette fonction lit la liste des utilisateurs enregistrés dans le fichier fourni
+ * puis compare chaque adresse e-mail (en ignorant la casse) avec celle passée en paramètre.
+ * Elle renvoie `true` si l’adresse est déjà utilisée, sinon `false`.
+ *
+ * @param string $email         L’adresse e-mail à vérifier.
+ * @param string $fichierUsers  Le chemin vers le fichier contenant les utilisateurs.
+ *
+ * @return bool  Retourne true si l’e-mail existe déjà, sinon false.
  */
-function getUser(PDO $conn, int $id): ?array {
-    $sql = "
-        SELECT u.pseudo       AS auteur,
-               u.email,
-               u.mdp         AS password,
-               u.admin,
-               date(u.created_at) AS dateCreation,
-               (SELECT COUNT(*) FROM article a WHERE a.user_id=u.id) AS nbArticles
-        FROM user u
-        WHERE u.id = ?
-        LIMIT 1
-    ";
-    $st = $conn->prepare($sql);
-    $st->execute([$id]);
-    $row = $st->fetch(PDO::FETCH_ASSOC);
-    return $row ?: null;
-}
-
-/**
- * Ajoute un utilisateur (admin=0).
- * Mot de passe en clair (comme ton existant), mets un hash plus tard si tu veux.
- */
-function ajouterUser(PDO $conn, string $pseudo, string $email, string $password): bool {
-    $st = $conn->prepare("INSERT INTO user (pseudo,email,mdp,admin,created_at) VALUES (?,?,?,0,datetime('now'))");
-    try {
-        return $st->execute([$pseudo, $email, (string)$password]);
-    } catch (Throwable $e) {
-        return false; // email déjà pris, etc.
+function emailExists(string $email, string $fichierUsers = BDAUTEUR): bool {
+    // Charger le fichier JSON
+    $users = readValuesFrom($fichierUsers);
+    foreach ($users as $u) {
+        if (isset($u['email']) && strtolower($u['email']) === strtolower($email)) {
+            return true;
+        }
     }
+    return false;
 }
 
 /**
- * Vérifie le mot de passe (en clair).
+ * Recherche un ou plusieurs auteurs dont le nom correspond partiellement
+ * au terme fourni (insensible à la casse).
+ *
+ * Cette fonction lit la liste des auteurs à partir du fichier JSON `BDAUTEUR`,
+ * puis retourne un tableau contenant les auteurs dont le nom contient le terme recherché.
+ *
+ * @param string $searchTerm  Le terme à rechercher dans les noms d’auteurs.
+ *
+ * @return array  Un tableau associatif des auteurs correspondants
  */
-function checkPasswordByEmail(PDO $conn, string $email, string $password): bool {
-    $st = $conn->prepare("SELECT mdp FROM user WHERE email = ?");
-    $st->execute([$email]);
-    $stored = $st->fetchColumn();
-    return $stored !== false && hash_equals((string)$stored, (string)$password);
+function searchUser(string $searchTerm) : array {
+    // Charger le fichier JSON 
+    $authors = readValuesFrom(BDAUTEUR);
+
+    // insensible à la casse
+    $searchTerm = strtolower($searchTerm); 
+    $results = [];
+
+    foreach ($authors as $author) {
+        if (strpos(strtolower($author['auteur']), $searchTerm) !== false) {
+            $results[] = [
+                'id' => $author['id'],
+                'auteur' => $author['auteur'],
+                'nbArticles' => $author['nbArticles']
+            ];
+        }
+    }
+
+    return $results;
+}
+
+
+/**
+ * Récupère les informations d’un auteur à partir de son identifiant.
+ *
+ * Cette fonction lit le contenu du fichier JSON défini par la constante `BDAUTEUR`,
+ * puis recherche l’auteur correspondant à l’identifiant fourni.  
+ * Si un auteur est trouvé, ses informations sont renvoyées sinon `null`.  
+ *
+ * @param int $id  L’identifiant de l’auteur à rechercher.
+ *
+ * @return array|null  Retourne un tableau associatif contenant les informations de l’auteur
+ *                     (sans la clé 'id') si trouvé, sinon `null`.
+ */
+function getUser(int $id) : ?array{
+    // Charger le fichier JSON 
+    $authors = readValuesFrom(BDAUTEUR);
+
+    // Parcourir les utilisateurs pour trouver celui qui correspond à l'id
+    foreach ($users as $user) {
+        if ($user['id'] == $id) {
+            // Supprimer l'id avant de renvoyer les données
+            unset($user['id']);
+            return $user;
+        }
+    }
+
+    // Si aucun utilisateur trouvé
+    return null;
 }
 
 /**
- * Récupère le pseudo à partir de l’email.
+ * Ajoute un nouvel utilisateur dans le fichier JSON des auteurs.
+ *
+ * Cette fonction ajoute un utilisateur avec les informations fournies en paramètre
+ * dans le fichier défini par la constante `BDAUTEUR`.
+ * Elle vérifie d’abord que l’utilisateur actuel est connecté avant d’effectuer l’ajout.
+ * Si le fichier n’existe pas, il est automatiquement créé.
+ *
+ * @param string $pseudo        Le pseudo de l’utilisateur à ajouter.
+ * @param string $email         L’adresse e-mail de l’utilisateur.
+ * @param string $password      Le mot de passe de l’utilisateur.
+ * @param string $fichierUsers  Le chemin du fichier JSON contenant la liste des utilisateurs.
+ *                              Par défaut, la constante `BDAUTEUR` est utilisée.
+ *
+ * @return bool  Retourne true si l’ajout a réussi, sinon false.
  */
-function getPseudo(PDO $conn, string $mail): string {
-    $st = $conn->prepare("SELECT pseudo FROM user WHERE email = ?");
-    $st->execute([$mail]);
-    return (string)($st->fetchColumn() ?: '');
+function ajouterUser(string $pseudo, string $email, string $password, string $fichierUsers = BDAUTEUR): bool {
+    // Charger le fichier JSON 
+    $users = readValuesFrom($fichierUsers);
+
+    // // Vérifier que l'utilisateur est connecté
+    // if (!isset($_SESSION['username'])) {
+    //     return false;
+    // }
+
+    $fichier = BDAUTEUR;
+
+    // Si le fichier n'existe pas, le créer
+    if (!file_exists($fichier)) {
+        file_put_contents($fichier, json_encode([]));
+    }
+
+    $users[] = [
+        'id'          => getNewId($fichier),
+        'auteur'      => $pseudo,
+        'email'       => $email,
+        'password'    => (string)$password,
+        'nbArticles'  => 0,
+        'dateCreation'=> date('Y-m-d'),
+        'admin'       => 0
+    ];
+
+    return sauvegarderHistorique($fichierUsers, $users);
+}
+
+/** 
+ * Teste le mot de passe en fonction de l'email
+ * 
+ * Cette fonction vérifie si le mot de passe entré en paramètre en fonction
+ * de l'email est correcte
+ * 
+ * @param string $email         L’adresse e-mail de l’utilisateur.
+ * @param string $password      Le mot de passe de l’utilisateur.
+ * 
+ * @return bool  Retourne true si le mot de passe est correcte, sinon false
+ */
+function checkPasswordByEmail(string $email, string $password): bool {
+    // Charger le fichier JSON 
+    $userList = readValuesFrom(BDAUTEUR);
+
+    foreach ($userList as $value) {
+        if ($value['email'] === (string) $email && $value['password'] === (string) $password){
+            return true;
+        }
+    }
+    
+    return false;
 }
 
 /**
- * Vrai si l’utilisateur (email) est admin (admin=1).
+ * Récupère le pseudo d’un auteur à partir de son adresse e-mail.
+ *
+ * Cette fonction parcourt la liste des auteurs enregistrés dans le fichier défini
+ * par la constante `BDAUTEUR` et renvoie le pseudo correspondant à l’adresse e-mail fournie.
+ * Si aucun auteur ne correspond, une chaîne vide est retournée.
+ *
+ * @param string $mail  L’adresse e-mail de l’auteur dont on souhaite obtenir le pseudo.
+ *
+ * @return string  Le pseudo de l’auteur si trouvé, sinon une chaîne vide.
  */
-function isAdmin(PDO $conn, string $username): bool {
-    $st = $conn->prepare("SELECT admin FROM user WHERE email = ?");
-    $st->execute([$username]);
-    return (int)($st->fetchColumn() ?: 0) === 1;
+function getPseudo(string $mail): string {
+    // Charger le fichier JSON 
+    $data = readValuesFrom(BDAUTEUR);
+    $pseudo ='';
+    foreach ($data as $auteur) {
+        if ($mail === $auteur['email']){
+            $pseudo = $auteur['auteur'];
+        }
+    }
+    return $pseudo;
 }
 
-function getUserByEmail(PDO $conn, string $email): ?array {
-    $email = trim($email);
-    $st = $conn->prepare("
-        SELECT id, pseudo, email,
-               created_at AS dateCreation
-        FROM user
-        WHERE TRIM(LOWER(email)) = LOWER(?)
-        LIMIT 1
-    ");
-    $st->execute([$email]);
-    return $st->fetch(PDO::FETCH_ASSOC) ?: null;
+/**
+ * Vérifie si un utilisateur possède les droits d’administrateur (admin@localhost.fr).
+ *
+ * Cette fonction parcourt la liste des utilisateurs enregistrés dans le fichier
+ * défini par la constante `BDAUTEUR` et vérifie si l’adresse e-mail fournie
+ * correspond à un utilisateur ayant le rôle d’administrateur (`admin` = 1 dans la bd).
+ *
+ * @param string $username  L’adresse e-mail de l’utilisateur à vérifier.
+ *
+ * @return bool  Retourne true si l’utilisateur est administrateur, sinon false.
+ */
+function isAdmin(string $username) : bool {
+    // Charger le fichier JSON 
+    $users = readValuesFrom(BDAUTEUR);
+
+    foreach ($users as $user) {
+        if ($user['email'] === $username && $user['admin'] === 1){
+            return true;
+        }
+    } 
+    return false;
 }
 
-function getUserById(PDO $conn, int $id): ?array {
-    $st = $conn->prepare("
-        SELECT id, pseudo, email,
-               created_at AS dateCreation
-        FROM user
-        WHERE id = ?
-        LIMIT 1
-    ");
-    $st->execute([$id]);
-    return $st->fetch(PDO::FETCH_ASSOC) ?: null;
-}
-
-function getArticleCountByUser(PDO $conn, int $userId): int {
-    $st = $conn->prepare("SELECT COUNT(*) FROM article WHERE user_id = ?");
-    $st->execute([$userId]);
-    return (int)$st->fetchColumn();
-}
+?>

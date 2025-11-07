@@ -1,0 +1,183 @@
+[
+    {
+        "id": 1,
+        "auteur": "Alice",
+        "emailAuteur": "alice@cinephile.com",
+        "titre": "Inception",
+        "description": "Un thriller de science-fiction où un voleur spécialisé dans l'infiltration des rêves doit réaliser l'impossible : implanter une idée dans l'esprit d'une cible.",
+        "type": "Film",
+        "categories": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+        ]
+    },
+    {
+        "id": 2,
+        "auteur": "Bob",
+        "emailAuteur": "bob@cinephile.com",
+        "titre": "Stranger Things",
+        "description": "Plongée au cœur des années 1980, cette série captivante retrace les aventures d’un groupe d’enfants inséparables vivant dans une petite ville paisible des États-Unis. Leur quotidien bascule lorsqu’un de leurs amis disparaît mystérieusement, déclenchant une série d’événements étranges et terrifiants. En menant leur propre enquête, ils découvrent l’existence d’expériences secrètes menées par le gouvernement, de créatures venues d’un autre monde et d’une mystérieuse fillette dotée de pouvoirs psychiques. Entre nostalgie des années 80, suspense haletant, horreur surnaturelle et liens d’amitié indestructibles, la série explore les thèmes de la peur, du courage et de la solidarité face à l’inconnu. Portée par une atmosphère rétro envoûtante, une bande-son électrisante et une esthétique inspirée des grands classiques de la science-fiction et du fantastique, elle transporte le spectateur dans un univers aussi effrayant que profondément émouvant.",
+        "type": "Série",
+        "categories": [
+            1,
+            5,
+            6,
+            7
+        ]
+    },
+    {
+        "id": 3,
+        "auteur": "Charlie",
+        "emailAuteur": "charlie@cinephile.com",
+        "titre": "Le Seigneur des Anneaux : La Communauté de l'Anneau",
+        "description": "Le début d'une épopée fantastique où un jeune hobbit doit détruire un anneau maléfique tout en affrontant des forces obscures.",
+        "type": "Film",
+        "categories": [
+            1,
+            6
+        ]
+    },
+    {
+        "id": 4,
+        "auteur": "Alice",
+        "emailAuteur": "alice@cinephile.com",
+        "titre": "Breaking Bad",
+        "description": "Un professeur de chimie se transforme en fabricant de méthamphétamine pour assurer l'avenir de sa famille, plongeant dans le monde dangereux de la drogue et de la criminalité.",
+        "type": "Série",
+        "categories": [
+            2,
+            8
+        ]
+    },
+    {
+        "id": 5,
+        "auteur": "Bob",
+        "emailAuteur": "bob@cinephile.com",
+        "titre": "Avatar",
+        "description": "Sur Pandora, une planète lointaine, un humain plongé dans un corps d’avatar doit choisir entre servir les intérêts humains ou protéger le peuple indigène Na'vi.",
+        "type": "Film",
+        "categories": [
+            1,
+            5,
+            6
+        ]
+    },
+    {
+        "id": 7,
+        "auteur": "Alice",
+        "emailAuteur": "alice@cinephile.com",
+        "titre": "Interstellar",
+        "description": "Dans un futur où la Terre devient inhabitable, un groupe d'explorateurs spatiaux part chercher une nouvelle planète habitable, mêlant émotion, science et aventures spatiales.",
+        "type": "Film",
+        "categories": [
+            2,
+            5
+        ]
+    },
+    {
+        "id": 8,
+        "auteur": "David",
+        "emailAuteur": "david@cinephile.com",
+        "titre": "The Mandalorian",
+        "description": "Une série située dans l'univers Star Wars, suivant un chasseur de primes solitaire et ses aventures à travers la galaxie avec un mystérieux enfant à ses côtés.",
+        "type": "Série",
+        "categories": [
+            1,
+            5,
+            6
+        ]
+    },
+    {
+        "id": 9,
+        "auteur": "Eve",
+        "emailAuteur": "eve@cinephile.com",
+        "titre": "Parasite",
+        "description": "Un film coréen sur une famille pauvre qui s'immisce dans la vie d'une famille riche, explorant les inégalités sociales avec suspense, humour noir et retournements inattendus.",
+        "type": "Film",
+        "categories": [
+            2,
+            4
+        ]
+    },
+    {
+        "id": 10,
+        "auteur": "Frank",
+        "emailAuteur": "frank@cinephile.com",
+        "titre": "The Witcher",
+        "description": "Une série fantastique centrée sur Geralt de Riv, un chasseur de monstres solitaire, mêlant magie, monstres et intrigues politiques complexes.",
+        "type": "Série",
+        "categories": [
+            1,
+            6,
+            2
+        ]
+    },
+    {
+        "id": 11,
+        "auteur": "Grace",
+        "emailAuteur": "grace@cinephile.com",
+        "titre": "Joker",
+        "description": "Un film dramatique explorant l'origine du célèbre personnage de Batman, offrant un portrait sombre et intense d'un homme en marge de la société.",
+        "type": "Film",
+        "categories": [
+            2,
+            4
+        ]
+    },
+    {
+        "id": 12,
+        "auteur": "Henry",
+        "emailAuteur": "henry@cinephile.com",
+        "titre": "Westworld",
+        "description": "Une série de science-fiction où un parc d'attractions peuplé d'androïdes permet aux visiteurs de vivre des fantasmes, mais des secrets et révoltes bouleversent le système.",
+        "type": "Série",
+        "categories": [
+            4,
+            5,
+            6
+        ]
+    },
+    {
+        "id": 13,
+        "auteur": "Isabelle",
+        "emailAuteur": "isabelle@cinephile.com",
+        "titre": "Titanic",
+        "description": "Une romance tragique à bord du célèbre paquebot, combinant amour interdit et catastrophe historique dans un film dramatique et émotionnel.",
+        "type": "Film",
+        "categories": [
+            2,
+            9
+        ]
+    },
+    {
+        "id": 14,
+        "auteur": "Jack",
+        "emailAuteur": "jack@cinephile.com",
+        "titre": "The Crown",
+        "description": "Une série retraçant la vie de la reine Élisabeth II et les événements politiques et personnels qui ont marqué son règne à travers les décennies.",
+        "type": "Série",
+        "categories": [
+            2,
+            10
+        ]
+    },
+    {
+        "id": 15,
+        "auteur": "Alice",
+        "emailAuteur": "alice@cinephile.com",
+        "titre": "Avengers : Endgame",
+        "description": "Le film épique concluant l’histoire des Avengers, où les super-héros se battent pour inverser les actions de Thanos et sauver l’univers.",
+        "type": "Film",
+        "categories": [
+            1,
+            5
+        ]
+    }
+]
