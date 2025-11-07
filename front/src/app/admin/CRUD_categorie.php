@@ -20,7 +20,6 @@
     }
 
     if(isset($_POST['supprimerCat'])){
-        deleteCategorie($_POST['supprimerCat']);
         header("Location: CRUD_confirm_suppressionCat.php?id={$_POST['supprimerCat']}&file=CRUD");
         exit;
     }

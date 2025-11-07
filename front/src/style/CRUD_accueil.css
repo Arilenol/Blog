@@ -30,7 +30,7 @@ article {
     cursor: pointer;
 }
 
-article button:nth-child(2n+1) {
+article button[name="supprimerArticle"] {
     padding: 12px 20px;
     border-radius: 50px;
     border: none;
@@ -41,7 +41,7 @@ article button:nth-child(2n+1) {
     transition: all 0.3s ease;
 }
 
-article button:nth-child(2n){
+article button[name="modifierArticle"]{
     padding: 12px 20px;
     border-radius: 50px;
     border: none;
@@ -51,16 +51,45 @@ article button:nth-child(2n){
     cursor: pointer;
     transition: all 0.3s ease;
 }
-article button:nth-child(2n):hover{
+article button[name="modifierArticle"]:hover{
     background-color: #006eff;
     transform: scale(1.05);
 }
 
-article button:nth-child(2n+1):hover{
+article button[name="supprimerArticle"]:hover{
     background-color: #c0392b;
     transform: scale(1.05);
 }
+article button[name="supprimerUser"] {
+    padding: 12px 20px;
+    border-radius: 50px;
+    border: none;
+    background:  #ed0505;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
 
+article button[name="modifierUser"]{
+    padding: 12px 20px;
+    border-radius: 50px;
+    border: none;
+    color: #cccccc;
+    background-color: #1100ff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+article button[name="modifierUser"]:hover{
+    background-color: #006eff;
+    transform: scale(1.05);
+}
+
+article button[name="supprimerUser"]:hover{
+    background-color: #c0392b;
+    transform: scale(1.05);
+}
 
 .opt{
     display: flex;

@@ -204,7 +204,7 @@ function isAdmin(string $username) : bool {
 
 function createUser($conn, string $auteur, string $email, string $password, string $date, int $nbArticles) : void {
     // Lire les utilisateurs existants depuis le fichier JSON
-    $users = readValuesFrom('../../../users.json'); // adapte le chemin si nécessaire
+    $users = readValuesFrom(BDAUTEUR); // adapte le chemin si nécessaire
 
     // Générer un nouvel ID unique
     $newId = 1;
@@ -225,8 +225,46 @@ function createUser($conn, string $auteur, string $email, string $password, stri
     ];
 
     // Sauvegarder les modifications dans le fichier JSON
-    sauvegarderHistorique('../../../users.json', $users);
+    sauvegarderHistorique(BDAUTEUR, $users);
 }
 
+function deleteUser(int $id) : bool {
+    // Lire le fichier JSON contenant les utilisateurs
+    $users = readValuesFrom(BDAUTEUR);
 
+    // Parcourir le tableau pour trouver l'utilisateur à supprimer
+    foreach ($users as $key => $user) {
+        if ((int)$user['id'] === $id) {
+            // Supprimer cet utilisateur
+            unset($users[$key]);
+            // Réécrire le fichier JSON
+            return sauvegarderHistorique(BDAUTEUR, $users);
+        }
+    }
+
+    // Si l'utilisateur n'existe pas, renvoyer false
+    return false;
+}
+
+function modifUser(string $nouvAuteur, string $nouvEmail, string $nouvPassword, string $nouvDate, int $id): bool {
+    // Lire le fichier JSON contenant les utilisateurs
+    $users = readValuesFrom(BDAUTEUR); // BDAUTEUR est le chemin vers le fichier JSON
+
+    // Parcourir les utilisateurs pour trouver celui avec l'id correspondant
+    foreach ($users as $key => $user) {
+        if ($user['id'] === $id) {
+            // Modifier les informations
+            $users[$key]['auteur'] = $nouvAuteur;
+            $users[$key]['email'] = $nouvEmail;
+            $users[$key]['password'] = $nouvPassword;
+            $users[$key]['dateCreation'] = $nouvDate;
+
+            // Sauvegarder les modifications dans le fichier JSON
+            return sauvegarderHistorique(BDAUTEUR, $users); // renvoie true si succès
+        }
+    }
+
+    // Si aucun utilisateur trouvé avec cet id
+    return false;
+}
 ?>

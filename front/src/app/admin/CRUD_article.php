@@ -59,7 +59,6 @@
         if (isset($_POST['supprimerCom'])){
             unset($_SESSION['option']);
             header("Location: CRUD_confirmation_suppression_com.php?id={$_POST["supprimerCom"]}&idArticle={$id}&file=CRUD");
-            //deleteCom($conn,$_POST['supprimerCom']);
             exit;
         }
         $article = getArticle($id);
